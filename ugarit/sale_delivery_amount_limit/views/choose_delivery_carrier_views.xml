@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="choose_delivery_carrier_view_form_sale_delivery_amount_limit" model="ir.ui.view">
+        <field name="name">choose.delivery.carrier.form.sale.delivery.amount.limit</field>
+        <field name="model">choose.delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.choose_delivery_carrier_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_price']" position="attributes">
+                <attribute name="readonly">not context.get('allow_manual_delivery_price')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

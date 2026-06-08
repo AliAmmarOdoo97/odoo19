@@ -1,0 +1,33 @@
+<odoo>
+    <menuitem id="menu_contacts_machines_config" name="Machines" parent="contacts.res_partner_menu_config"
+              sequence="7"/>
+    <menuitem id="menu_machines" name="Machines" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_machines" sequence="1"/>
+    <menuitem id="menu_machine_tags" name="Machines Tags" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_machine_tags" sequence="2"/>
+    <menuitem id="menu_machine_project_type" name="Project Types"
+              parent="customize_flexo.menu_contacts_machines_config" action="action_machine_project_type" sequence="3"/>
+    <menuitem id="menu_machine_lpi" name="Machines LPI" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_machine_lpi" sequence="4"/>
+    <menuitem id="menu_cylinders" name="Cylinders" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_cylinders" sequence="5"/>
+    <menuitem id="menu_cylinder_tags" name="Cylinders Tags" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_cylinder_tags" sequence="6"/>
+    <menuitem id="menu_aniloxs" name="Aniloxs" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_aniloxs" sequence="7"/>
+    <menuitem id="menu_displacement_values" name="Displacement Values"
+              parent="customize_flexo.menu_contacts_machines_config" action="action_displacement_values" sequence="8"/>
+    <menuitem id="menu_machine_edge_beads" name="Edge Beads" parent="customize_flexo.menu_contacts_machines_config"
+              action="action_machine_edge_beads" sequence="9"/>
+
+    <menuitem id="menu_sale_order_pantone_color" name="Pantone Colors" parent="sale.menu_sale_config"
+              action="action_sale_order_pantone_color" sequence="55"/>
+
+    <menuitem id="menu_account_report_partner_ledger_without_currency" name="Partner Ledger Without Currency"
+              parent="account.account_reports_partners_reports_menu"
+              action="action_account_report_partner_ledger_without_currency" groups="account.group_account_readonly"/>
+
+    <menuitem id="menu_account_report_sub_customer_ledger" name="Sub Customer Ledger"
+              parent="account.account_reports_partners_reports_menu"
+              action="action_account_report_sub_customer_ledger" groups="account.group_account_readonly"/>
+</odoo>

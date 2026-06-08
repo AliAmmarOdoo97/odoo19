@@ -1,0 +1,34 @@
+<odoo>
+    <record id="view_customize_flexo_res_users_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.res.users.form</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']/.." position="after">
+                <group>
+                    <group>
+                        <field name="allowed_project_ids" widget="many2many_tags"
+                               options="{'no_open':True,'no_create':True}"/>
+                        <field name="allowed_stage_ids" widget="many2many_tags"
+                               options="{'no_open':True,'no_create':True}"/>
+                    </group>
+                    <group>
+                        <field name="allowed_istanbul_tasks"/>
+                        <field name="allowed_gazi_antep_tasks"/>
+                        <field name="allowed_erbil_tasks"/>
+                        <field name="allowed_cairo_tasks"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_recompute_delivery_cities_user_server" model="ir.actions.server">
+        <field name="name">Recompute delivery Cities</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.recompute_delivery_cities()</field>
+    </record>
+</odoo>

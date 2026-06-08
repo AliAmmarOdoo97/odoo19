@@ -1,0 +1,23 @@
+<odoo>
+    <record id="partner_ledger_report_job_code" model="account.report.column">
+        <field name="name">Job Code</field>
+        <field name="expression_label">job_code</field>
+        <field name="figure_type">string</field>
+        <field name="report_id" ref="account_reports.partner_ledger_report"/>
+    </record>
+
+    <record id="partner_ledger_report_job_name" model="account.report.column">
+        <field name="name">Job Name</field>
+        <field name="expression_label">job_name</field>
+        <field name="figure_type">string</field>
+        <field name="report_id" ref="account_reports.partner_ledger_report"/>
+    </record>
+
+    <record id="partner_ledger_report_total_cm" model="account.report.column">
+        <field name="name">Total CM</field>
+        <field name="expression_label">total_cm</field>
+        <field name="figure_type">float</field>
+        <field name="blank_if_zero" eval="False"/>
+        <field name="report_id" ref="account_reports.partner_ledger_report"/>
+    </record>
+</odoo>

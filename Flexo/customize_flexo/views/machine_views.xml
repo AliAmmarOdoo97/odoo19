@@ -1,0 +1,316 @@
+<odoo>
+    <record id="view_machine_project_type_filter" model="ir.ui.view">
+        <field name="name">view.machine.project.type.filter</field>
+        <field name="model">machine.project.type</field>
+        <field name="arch" type="xml">
+            <search string="Machines Project Types">
+                <field name="name"/>
+                <field name="product_id"/>
+
+                <group>
+                    <filter name="group_by_type" string="Type" context="{'group_by': 'type'}"/>
+                    <filter name="group_by_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_by_product_template" string="Product Template"
+                            context="{'group_by': 'product_template_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_machine_project_type_tree" model="ir.ui.view">
+        <field name="name">view.machine.project.type.tree</field>
+        <field name="model">machine.project.type</field>
+        <field name="arch" type="xml">
+            <list string="Machines Project Types" editable="bottom">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="product_id" options="{'no_open':True,'no_create':True}"/>
+                <field name="product_template_id" options="{'no_open':True,'no_create':True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_machine_project_type" model="ir.actions.act_window">
+        <field name="name">Project Types</field>
+        <field name="res_model">machine.project.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_machine_lpi_filter" model="ir.ui.view">
+        <field name="name">view.machine.lpi.filter</field>
+        <field name="model">machine.lpi</field>
+        <field name="arch" type="xml">
+            <search string="Machines LPI">
+                <field name="value"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_machine_lpi_tree" model="ir.ui.view">
+        <field name="name">view.machine.lpi.tree</field>
+        <field name="model">machine.lpi</field>
+        <field name="arch" type="xml">
+            <list string="Machines LPI" editable="bottom">
+                <field name="value"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_machine_lpi" model="ir.actions.act_window">
+        <field name="name">Machines LPI</field>
+        <field name="res_model">machine.lpi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_machine_tag_filter" model="ir.ui.view">
+        <field name="name">view.machine.tag.filter</field>
+        <field name="model">machine.tag</field>
+        <field name="arch" type="xml">
+            <search string="Machines Tags">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_machine_tag_tree" model="ir.ui.view">
+        <field name="name">view.machine.tag.tree</field>
+        <field name="model">machine.tag</field>
+        <field name="arch" type="xml">
+            <list string="Machines Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_machine_tag_form" model="ir.ui.view">
+        <field name="name">view.machine.tag.form</field>
+        <field name="model">machine.tag</field>
+        <field name="arch" type="xml">
+            <form string="Machines Tags">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_machine_tags" model="ir.actions.act_window">
+        <field name="name">Machines Tags</field>
+        <field name="res_model">machine.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_machine_edge_bead_tree" model="ir.ui.view">
+        <field name="name">view.machine.edge.bead.tree</field>
+        <field name="model">machine.edge.bead</field>
+        <field name="arch" type="xml">
+            <list string="Machines Edge Beads" editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_machine_edge_bead_form" model="ir.ui.view">
+        <field name="name">view.edge.bead.form</field>
+        <field name="model">machine.edge.bead</field>
+        <field name="arch" type="xml">
+            <form string="Machines Edge Beads">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_machine_edge_beads" model="ir.actions.act_window">
+        <field name="name">Edge Beads</field>
+        <field name="res_model">machine.edge.bead</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_machine_filter" model="ir.ui.view">
+        <field name="name">view.machine.filter</field>
+        <field name="model">machine.machine</field>
+        <field name="arch" type="xml">
+            <search string="Machines">
+                <field name="name"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="tag_ids"/>
+                <field name="product_variant_line_ids"/>
+
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+
+                <group>
+                    <filter name="group_by_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_by_project_type" string="Project Type"
+                            context="{'group_by': 'project_type_id'}"/>
+                    <separator/>
+                    <filter name="group_by_product_variants" string="Product Variants"
+                            context="{'group_by': 'product_variant_line_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_machine_tree" model="ir.ui.view">
+        <field name="name">view.machine.tree</field>
+        <field name="model">machine.machine</field>
+        <field name="arch" type="xml">
+            <list string="Machines">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_machine_form" model="ir.ui.view">
+        <field name="name">view.machine.form</field>
+        <field name="model">machine.machine</field>
+        <field name="arch" type="xml">
+            <form string="Machines">
+                <sheet>
+                    <widget name="web_ribbon" text="Archived" bg_color="bg-danger"
+                            invisible="active"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="partner_delivery_address_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="project_type_id" options="{'no_open':True,'no_create':True}" widget="radio"/>
+                            <field name="delivery_city" widget="radio"/>
+                            <field name="print_side" widget="radio"
+                                   invisible="project_type != 'label'"/>
+                            <field name="microdot" invisible="project_type != 'digital'"/>
+                            <field name="logo" invisible="project_type == 'label'"/>
+                            <field name="prova" invisible="project_type != 'montage'"/>
+                            <field name="silicon" invisible="project_type != 'montage'"/>
+                            <field name="cut_mask" invisible="project_type in ['montage', 'analog']"/>
+                            <field name="cut_line" invisible="project_type != 'digital'"/>
+                            <field name="separation"/>
+                            <field name="cromalin" invisible="project_type in ['label', 'montage']"/>
+                            <field name="web_guide"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                        </group>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="thickness_id" options="{'no_open':True,'no_create':True}"
+                                   context="{'show_attribute': False}"/>
+                            <field name="print_width"/>
+                            <field name="color_count"/>
+                            <field name="distortion"/>
+                            <field name="margin_width"/>
+                            <field name="margin_length"/>
+                            <field name="displacement_type" widget="radio"
+                                   invisible="project_type != 'digital'"/>
+                            <field name="displacement_value_id"
+                                   invisible="(displacement_type not in ['gradual', 'serial'] or project_type != 'digital')"/>
+                            <field name="lpi_value"
+                                   invisible="project_type not in ['label', 'montage']"/>
+                            <field name="acetate_height" invisible="project_type != 'montage'"/>
+                            <field name="edge_bead_id" invisible="project_type != 'montage'"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="notes" placeholder="Type down your notes here..."/>
+                        <field name="active" invisible="1"/>
+                        <field name="project_type" invisible="1"/>
+                    </group>
+
+                    <notebook>
+                        <page name="machine_product_variant_lines" string="Product Variants">
+                            <field name="product_variant_line_ids">
+                                <list string="Machine's Product Variants" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_variant_id"/>
+                                    <field name="name"/>
+                                    <field name="product_template_id" invisible="1"/>
+                                    <field name="thickness_id" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="product_variant_vendor_pricelists" string="Vendor Pricelists">
+                            <field name="product_variant_vendor_pricelist_ids">
+                                <list string="Machine's Vendor Pricelists" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_variant_id" options="{'no_open':True,'no_create':True}"/>
+                                    <field name="vendor_pricelist_id" options="{'no_open':True,'no_create':True}"/>
+                                    <field name="vendor_designer_id" options="{'no_open':True,'no_create':True}"/>
+                                    <field name="vendor_production_id" options="{'no_open':True,'no_create':True}"/>
+                                    <field name="suitable_product_variant_ids" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="machine_cylinder_lines" string="Cylinders"
+                              invisible="project_type == 'montage'">
+                            <field name="cylinder_line_ids">
+                                <list string="Machine's Cylinders" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="cylinder_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="machine_lpi_lines" string="Machine's LPI"
+                              invisible="project_type in ['label', 'montage']">
+                            <field name="lpi_line_ids">
+                                <list string="Machine's LPI" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="lpi_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="machine_anilox_lines" string="Aniloxs"
+                              invisible="project_type in ['analog', 'montage']">
+                            <field name="anilox_line_ids">
+                                <list string="Machine's Aniloxs" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="anilox_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_machine_map" model="ir.ui.view">
+        <field name="name">view.machine.map</field>
+        <field name="model">machine.machine</field>
+        <field name="arch" type="xml">
+            <map res_partner="partner_id" string="Machines">
+                <field name="partner_id" string="Customer"/>
+            </map>
+        </field>
+    </record>
+
+    <record id="action_machines" model="ir.actions.act_window">
+        <field name="name">Machines</field>
+        <field name="res_model">machine.machine</field>
+        <field name="view_mode">list,form,map</field>
+        <field name="context">{'show_attribute': False}</field>
+    </record>
+</odoo>

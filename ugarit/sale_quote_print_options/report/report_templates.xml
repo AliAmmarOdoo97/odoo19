@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_header_toggle" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-call][1]" position="attributes">
+            <attribute name="t-call">web.external_layout</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.external_layout']" position="inside">
+            <style t-if="doc.print_quote_without_header" type="text/css">
+                .o_report_layout_background {
+                    background-image: none !important;
+                }
+                .header,
+                .footer {
+                    background: #fff !important;
+                    background-image: none !important;
+                }
+                .header > *,
+                .footer > * {
+                    visibility: hidden !important;
+                }
+            </style>
+        </xpath>
+    </template>
+
+    <template id="report_saleorder_document_line_images" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_product_image" class="text-center align-middle" style="width: 64px;">Image</th>
+        </xpath>
+        <xpath expr="//tr[@name='tr_section']/td[@name='td_section_name']" position="before">
+            <td class="align-middle border-0"/>
+        </xpath>
+        <xpath expr="//tr[@name='tr_note']/td[@name='td_note_name']" position="before">
+            <td class="align-middle border-0"/>
+        </xpath>
+        <xpath expr="//tr[@name='tr_combo']/td[@name='td_combo_name']" position="before">
+            <td class="align-middle border-0"/>
+        </xpath>
+        <xpath expr="//tr[@name='tr_product']/td[@name='td_product_name']" position="before">
+            <td name="td_product_image" class="text-center align-middle" style="background-color: #fff;">
+                <t t-if="line.product_id">
+                    <t t-set="line_image_src" t-value="quote_report_line_image_src(line)"/>
+                    <img t-if="line_image_src" t-att-src="line_image_src" style="max-height: 50px; max-width: 50px; background-color: #fff; object-fit: contain;"/>
+                </t>
+            </td>
+        </xpath>
+        <xpath expr="//tr[@name='tr_section_group']/td[@name='td_section_group_name']" position="before">
+            <td class="align-middle border-0"/>
+        </xpath>
+    </template>
+</odoo>

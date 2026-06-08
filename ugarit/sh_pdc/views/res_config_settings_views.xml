@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!--  Accounting setting -->
+    <record id="sh_pdc_account_setting_inherit" model="ir.ui.view">
+        <field name="name">sh.pdc.account.setting.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='fiscal_localization_setting_container']" position="inside">
+                <!--                <h2>PDC Payment</h2>-->
+                <setting title="PDC Payment" help="Settings for PDC Payment">
+                    <field name="pdc_customer"/>
+                    <div class="text-muted" id="pdc_customer_live">Specify the customer for PDC Payment.
+                    </div>
+
+                    <field name="pdc_vendor"/>
+                    <div class="text-muted" id="pdc_vendor_live">Specify the vendor for PDC Payment.
+                    </div>
+
+                    <field name="pdc_journal_id"/>
+                    <div class="text-muted" id="pdc_journal_id_live">Specify the Journal for PDC Entries
+                    </div>
+
+                    <field name="endorsement_journal_id"/>
+                    <div class="text-muted" id="endorsement_journal_id_live">Specify the endorsement journal for PDC
+                        Payment.
+                    </div>
+                </setting>
+            </xpath>
+
+            <!-- FOR EMAIL NOTIFICATION -->
+            <xpath expr="//block[@id='analytic']" position="after">
+                <block string="Due Notification">
+                    <!-- CUSTOMER -->
+                    <setting string="Customer">
+                        <field name="is_cust_due_notify"/>
+                        <field name="is_notify_to_customer" invisible="not is_cust_due_notify"/>
+                        <label for='is_notify_to_customer' invisible="not is_cust_due_notify"/>
+                        <field name="is_notify_to_user" invisible="not is_cust_due_notify"/>
+                        <label for='is_notify_to_user' invisible="not is_cust_due_notify"/>
+
+                        <div class="text-muted" invisible="not is_cust_due_notify">
+                            Select user to receive email notification.
+                        </div>
+
+                        <field name="sh_user_ids" widget="many2many_tags" class="col-md-6 pull-left"
+                               invisible="not is_cust_due_notify or not is_notify_to_user"
+                               domain="[('share', '=', False)]"/>
+                        <label for='sh_user_ids' invisible="not is_cust_due_notify or not is_notify_to_user"/>
+                    </setting>
+
+                    <setting string="Notify Options">
+
+                        <label for='notify_on_1' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                        <field name='notify_on_1' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+
+                        <label for='notify_on_2' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                        <field name='notify_on_2' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+
+                        <label for='notify_on_3' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                        <field name='notify_on_3' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+
+                        <label for='notify_on_4' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                        <field name='notify_on_4' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+
+                        <label for='notify_on_5' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                        <field name='notify_on_5' invisible="not is_notify_to_customer or not is_notify_to_user"/>
+                    </setting>
+
+                    <!-- VENDOR -->
+                    <setting string="Vendor">
+                        <field name="is_vendor_due_notify"/>
+                        <field name="is_notify_to_vendor" invisible="not is_vendor_due_notify"/>
+                        <label for='is_notify_to_vendor' invisible="not is_vendor_due_notify"/>
+
+                        <field name="is_notify_to_user_vendor" invisible="not is_vendor_due_notify"/>
+                        <label for='is_notify_to_user_vendor' invisible="not is_vendor_due_notify"/>
+
+                        <field name="sh_user_ids_vendor" widget="many2many_tags" class="col-md-6 pull-left"
+                               invisible="not is_vendor_due_notify or not is_notify_to_user_vendor"
+                               domain="[('share', '=', False)]"/>
+                        <label for='sh_user_ids_vendor'
+                               invisible="not is_vendor_due_notify or not is_notify_to_user_vendor"/>
+                    </setting>
+
+                    <setting string="Notify Options Vendor">
+                        <label for='notify_on_1_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                        <field name='notify_on_1_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+
+                        <label for='notify_on_2_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                        <field name='notify_on_2_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+
+                        <label for='notify_on_3_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                        <field name='notify_on_3_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+
+                        <label for='notify_on_4_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                        <field name='notify_on_4_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+
+                        <label for='notify_on_5_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                        <field name='notify_on_5_vendor'
+                               invisible="not is_notify_to_vendor and not is_notify_to_user_vendor"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

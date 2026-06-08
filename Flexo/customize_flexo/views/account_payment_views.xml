@@ -1,0 +1,16 @@
+<odoo>
+    <record id="view_customize_flexo_account_payment_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.account.payment.form</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id" widget="res_partner_many2one"
+                       context="{'default_type':'sub_customer','default_customer_type':'sub_customer','default_agent_id': partner_id,'default_customer_rank': 1}"
+                       options='{"always_reload": True}'
+                       invisible="partner_type != 'customer'"/>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,116 @@
+.slidein {
+  animation-duration: 3s;
+  animation-name: slidein;
+  color: #ffffff;
+}
+
+@keyframes slidein {
+  0% {
+    margin-right: 300px;
+  }
+
+  50% {
+    margin-left: 150px;
+  }
+
+  100% {
+    margin-left: 0%;
+  }
+}
+
+.custom_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin-bottom: 16px;
+  border-bottom: none;
+  list-style: none;
+  border-radius: 7px;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.custom_tab_link {
+  margin-bottom: 0;
+  background: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding: 12px;
+  display: inline-block;
+  text-decoration: none !important;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.custom_tab_link.active {
+  color: #fff;
+  background-color: #019bac;
+  border-color: #dee2e6 #dee2e6 #ffffff;
+}
+
+.nav-item.test button.active {
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+.o_portal_pager {
+  margin-top: 16px;
+}
+
+.o_portal_search_panel .input-group .btn.btn-secondary.dropdown-toggle {
+  background-color: #019bac !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.collapse.navbar-collapse .small.me-1.navbar-text {
+  color: #fff !important;
+}
+
+.o_portal_search_panel .input-group .form-control {
+  height: 40px;
+  border: none;
+  box-shadow: none !important;
+  padding-inline-start: 16px !important;
+  color: #000;
+}
+
+.o_portal_search_panel .input-group input.form-control::placeholder {
+  font-weight: 500;
+  color: rgb(104, 102, 102);
+}
+
+.o_portal_search_panel .input-group .btn.btn-secondary {
+  background-color: #019bac !important;
+  box-shadow: none !important;
+}
+
+.collapse.navbar-collapse #portal_searchbar_filters .small.me-1.navbar-text {
+  color: #000 !important;
+}
+
+#portal_searchbar_sortby,
+#portal_searchbar_groupby {
+  color: #fff !important;
+}
+
+.navbar-collapse td,
+.navbar-collapse tr {
+  border: none;
+}
+
+.navbar-collapse td {
+  padding: 0;
+}
+
+.navbar-collapse tr {
+  display: flex;
+  gap: 6px;
+}
+
+.banner-row {
+  min-height: 350px !important;
+  background-image: url("/website_enhancement/static/images/main_banner.jpg") !important;
+  background-position: center !important;
+  background-size: cover !important;
+}

@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_reject_reason_task_form" model="ir.ui.view">
+        <field name="name">view.reject.reason.task.form</field>
+        <field name="model">reject.reason.task</field>
+        <field name="arch" type="xml">
+            <form string="Reject Reason Task">
+                <sheet>
+                    <group>
+                        <field name="reject_reason" />
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_reject" string="Reject" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_reject_reason_task_wizard" model="ir.actions.act_window">
+        <field name="name">Reject Reason Task</field>
+        <field name="res_model">reject.reason.task</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="project_checklist.view_reject_reason_task_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

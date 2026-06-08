@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- External layout with STANDARD formatting but NO header/footer -->
+        <!-- This mimics the body ("article") of web.external_layout_standard, without its header/footer blocks.
+             We also reproduce the company resolution logic from web.external_layout so that 'company' is always defined. -->
+        <template id="external_layout_no_header_footer">
+            <!-- Ensure 'o' and 'company' are available, same as in web.external_layout -->
+            <t t-if="not o" t-set="o" t-value="doc"/>
+            <t t-if="not company">
+                <!-- Multicompany logic -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+
+            <!-- Body only: no company/address header block, reduced top margin -->
+            <div t-attf-class="article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}"
+                 t-attf-style="{{ ('background-image: url(%s);' % ('data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/demo_logo_report.png' if company.layout_background == 'Demo logo' else '') if (company.layout_background != 'Blank') else '') + 'margin-top: 10px; padding-top: 0;' }}"
+                 t-att-data-oe-model="o and o._name"
+                 t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <!-- Removed web.address_layout to drop the company/address header -->
+                <h2 t-out="layout_document_title"/>
+                <t t-out="0"/>
+            </div>
+        </template>
+
+        <!-- Sale Order: use our no-header/no-footer external layout -->
+        <template id="report_saleorder_document_no_header_footer"
+                  inherit_id="sale.report_saleorder_document">
+            <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+                <attribute name="t-call">report_no_header_footer.external_layout_no_header_footer</attribute>
+            </xpath>
+        </template>
+
+        <!-- Invoice: use our no-header/no-footer external layout -->
+        <template id="report_invoice_document_no_header_footer"
+                  inherit_id="account.report_invoice_document">
+            <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+                <attribute name="t-call">report_no_header_footer.external_layout_no_header_footer</attribute>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

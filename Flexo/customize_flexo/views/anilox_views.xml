@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_anilox_filter" model="ir.ui.view">
+        <field name="name">view.anilox.filter</field>
+        <field name="model">anilox.anilox</field>
+        <field name="arch" type="xml">
+            <search string="Aniloxs">
+                <field name="name"/>
+
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_anilox_tree" model="ir.ui.view">
+        <field name="name">view.anilox.tree</field>
+        <field name="model">anilox.anilox</field>
+        <field name="arch" type="xml">
+            <list string="Aniloxs">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_anilox_form" model="ir.ui.view">
+        <field name="name">view.anilox.form</field>
+        <field name="model">anilox.anilox</field>
+        <field name="arch" type="xml">
+            <form string="Aniloxs">
+                <sheet>
+                    <widget name="web_ribbon" text="Archived" bg_color="bg-danger"
+                            invisible="active"/>
+
+                    <field class="oe_avatar" widget="image" name="image"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <field name="notes" placeholder="Type down your notes here..." />
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aniloxs" model="ir.actions.act_window">
+        <field name="name">Aniloxs</field>
+        <field name="res_model">anilox.anilox</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

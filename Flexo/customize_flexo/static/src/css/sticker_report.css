@@ -1,0 +1,90 @@
+.sticker_page {
+    width: 80mm;
+    height: 100mm;
+    text-align: center;
+    margin: auto;
+    background: #fff;
+    padding: 4px 16px;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.sticker_page .sticker_wrapper {
+    height: 100%;
+    font-size: 12px;
+}
+.sticker_page .sticker_wrapper .sticker_header {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #000;
+    text-align: left;
+}
+.sticker_page .sticker_wrapper .sticker_header .company_logo, .sticker_page .sticker_wrapper .sticker_header .job_qr_code {
+    background: #eee;
+    width: 23mm;
+    height: 23mm;
+}
+.sticker_page .sticker_wrapper .sticker_header .company_logo img, .sticker_page .sticker_wrapper .sticker_header .job_qr_code img {
+    width: 100%;
+    height: 100%;
+}
+.sticker_page .sticker_wrapper .sticker_header .company_logo {
+    float: left;
+    margin-right: 10px;
+    width: 38mm;
+    height: 20mm;
+    margin-top: 1mm;
+    background-color: transparent;
+}
+.sticker_page .sticker_wrapper .sticker_header .job_qr_code {
+    float: right;
+    width: 20mm;
+    height: 20mm;
+    margin-top: 1.5mm;
+}
+.sticker_page .sticker_wrapper .job_wrapper {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #000;
+}
+.sticker_page .sticker_wrapper .job_wrapper div {
+    margin-bottom: 4px;
+}
+.sticker_page .sticker_wrapper .job_wrapper .job_code {
+    font-size: 22px;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+.sticker_page .sticker_wrapper .customer {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #000;
+}
+.sticker_page .sticker_wrapper .customer div {
+    margin-bottom: 4px;
+}
+.sticker_page .sticker_wrapper .batch {
+    width: 100%;
+    overflow: hidden;
+}
+.sticker_page .sticker_wrapper .batch .batch_data {
+    float: left;
+    width: calc(100% - 30mm);
+    text-align: left;
+    margin-top: 10px;
+}
+.sticker_page .sticker_wrapper .batch .batch_data div {
+    margin-bottom: 4px;
+}
+.sticker_page .sticker_wrapper .batch .batch_qr {
+    float: right;
+    width: 20mm;
+    height: 20mm;
+    text-align: right;
+    background-color: #eee;
+}
+.color_count, .batch_number {
+    font-size: 14px;
+    font-weight: 700;
+}

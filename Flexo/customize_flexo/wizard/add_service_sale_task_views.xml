@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_add_service_sale_task_form" model="ir.ui.view">
+        <field name="name">view.add.service.sale.task.line.form</field>
+        <field name="model">add.service.sale.task</field>
+        <field name="arch" type="xml">
+            <form string="Add Service Sale Order Task">
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+
+                    <notebook>
+                        <page name="services" string="Services">
+                            <field name="line_ids">
+                                <list name="lines" string="Lines" editable="bottom">
+                                    <field name="product_id" options="{'no_open':True,'no_create':True}"/>
+                                    <field name="quantity"/>
+                                    <field name="company_id" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <footer>
+                    <button name="action_add_services" string="Add Services" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_add_service_sale_task_wizard" model="ir.actions.act_window">
+        <field name="name">Add Services</field>
+        <field name="res_model">add.service.sale.task</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="customize_flexo.view_add_service_sale_task_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

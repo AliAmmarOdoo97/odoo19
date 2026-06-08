@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_sale_bom_required" model="ir.ui.view">
+        <field name="name">product.template.form.sale.bom.required</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@name='sale_option']" position="after">
+                <span class="d-inline-flex ms-3" invisible="not sale_ok">
+                    <field name="sale_line_bom_required"/>
+                    <label for="sale_line_bom_required"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

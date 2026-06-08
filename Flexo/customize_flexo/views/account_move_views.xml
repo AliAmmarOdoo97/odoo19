@@ -1,0 +1,84 @@
+<odoo>
+    <record id="view_customize_flexo_account_move_filter" model="ir.ui.view">
+        <field name="name">view.customize.flexo.account.move.filter</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">['|','|', '|' , '|', '|',('name', 'ilike', self), ('invoice_origin',
+                    'ilike', self),('ref', 'ilike', self), ('payment_reference', 'ilike', self), ('partner_id',
+                    'child_of', self),('job_code', 'ilike', self)]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_account_move_tree" model="ir.ui.view">
+        <field name="name">view.customize.flexo.account.move.tree</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_code" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='amount_untaxed_in_currency_signed']" position="after">
+                <field name="total_cm" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_account_move_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.account.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_info_group']" position="inside">
+                <field name="job_code"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id" widget="res_partner_many2one"
+                       context="{'default_type':'sub_customer','default_customer_type':'sub_customer','default_agent_id': partner_id,'default_customer_rank': 1}"
+                       options='{"always_reload": True}'
+                       readonly="state != 'draft'"
+                       invisible="move_type not in ['out_invoice', 'out_refund']"/>
+
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/list/field[@name='partner_id']" position="after">
+                <field name="sub_customer_id" optional="show"
+                       column_invisible="parent.move_type != 'entry'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/form/group/field[@name='partner_id']" position="after">
+                <field name="sub_customer_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_recompute_job_code_invoices_server" model="ir.actions.server">
+        <field name="name">Recompute Job Code</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.recompute_job_code()</field>
+    </record>
+
+    <record id="view_customize_flexo_account_move_line_filter" model="ir.ui.view">
+        <field name="name">view.customize.flexo.account.move.line.filter</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id"/>
+            </xpath>
+
+            <xpath expr="//filter[@name='group_by_partner']" position="after">
+                <filter string="Sub Customer" name="group_by_sub_customer" domain="[]"
+                        context="{'group_by': 'sub_customer_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

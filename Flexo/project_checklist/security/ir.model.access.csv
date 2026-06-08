@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_checklist_option_project_user,project.checklist.option.project.user,model_project_checklist_option,project.group_project_user,1,0,0,0
+access_project_checklist_project_user,project.checklist.project.user,model_project_checklist,project.group_project_user,1,0,0,0
+access_project_checklist_line_project_user,project.checklist.line.project.user,model_project_checklist_line,project.group_project_user,1,0,0,0
+access_project_task_checklist_line_project_user,project.task.checklist.line.project.user,model_project_task_checklist_line,project.group_project_user,1,1,0,0
+access_project_task_separation_document_project_user,project.task.separation.document.project.user,model_project_task_separation_document,project.group_project_user,1,1,1,1
+
+access_project_checklist_category_project_manager,project.checklist.category.project.manager,model_project_checklist_category,project.group_project_manager,1,1,1,1
+access_project_checklist_option_project_manager,project.checklist.option.project.manager,model_project_checklist_option,project.group_project_manager,1,1,1,1
+access_project_checklist_project_manager,project.checklist.project.manager,model_project_checklist,project.group_project_manager,1,1,1,1
+access_project_checklist_line_project_manager,project.checklist.line.project.manager,model_project_checklist_line,project.group_project_manager,1,1,1,1
+access_project_task_checklist_line_project_manager,project.task.checklist.line.project.manager,model_project_task_checklist_line,project.group_project_manager,1,1,1,1
+
+
+access_reject_reason_task_wizard_group_user,reject.reason.task.wizard.group.user,model_reject_reason_task,base.group_user,1,1,1,1

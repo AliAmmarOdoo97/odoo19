@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_customize_flexo_product_normal_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.product.normal.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='upsell']" position="inside">
+                <field name="hide_in_invoice_print"/>
+                <field name="has_total_cm"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

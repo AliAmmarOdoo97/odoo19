@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_fleet" model="ir.ui.view">
+        <field name="name">mrp.bom.form.fleet</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]/group[1]" position="inside">
+                <field name="color_code"/>
+                <field name="vehicle_brand_id"/>
+                <field name="vehicle_model_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

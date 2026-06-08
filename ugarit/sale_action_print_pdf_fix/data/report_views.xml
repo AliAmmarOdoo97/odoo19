@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restore Odoo defaults if a previous version forced extension mode. -->
+    <record id="l10n_gcc_invoice.l10n_gcc_report_invoice_document" model="ir.ui.view">
+        <field name="mode">primary</field>
+    </record>
+    <record id="l10n_ae.l10n_ae_report_invoice_document" model="ir.ui.view">
+        <field name="mode">primary</field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="menuitem_action_print_daily_tasks_gazi_antep_mains" model="ir.actions.server">
+            <field name="name">Print Mains Report Gaziantep</field>
+            <field name="model_id" ref="model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">action = model.print_daily_mains_all_tasks_report("gaziantep")
+            </field>
+        </record>
+        <record id="menuitem_action_print_daily_tasks_istanbul_mains" model="ir.actions.server">
+            <field name="name">Print Mains Report Istanbul</field>
+            <field name="model_id" ref="model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">action = model.print_daily_mains_all_tasks_report("istanbul")
+            </field>
+        </record>
+        <record id="menuitem_action_print_daily_tasks_erbil_mains" model="ir.actions.server">
+            <field name="name">Print Mains Report Erbil</field>
+            <field name="model_id" ref="model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">action = model.print_daily_mains_all_tasks_report("erbil")
+            </field>
+        </record>
+        <record id="menuitem_action_print_daily_tasks_cairo_mains" model="ir.actions.server">
+            <field name="name">Print Mains Report Cairo</field>
+            <field name="model_id" ref="model_project_task"/>
+            <field name="state">code</field>
+            <field name="code">action = model.print_daily_mains_all_tasks_report("cairo")
+            </field>
+        </record>
+        <menuitem id="menuitem_print_mains_tasks_istanbul" name="Istanbul Mains"
+                  parent="project.menu_project_report"
+                  action="image_in_pdf_report.menuitem_action_print_daily_tasks_istanbul_mains"
+                  groups="customize_flexo.group_see_istanbul_daily_reports"
+                  sequence="17"/>
+        <menuitem id="menuitem_print_mains_tasks_gazi_antep" name="Gaziantep Mains"
+                  parent="project.menu_project_report"
+                  action="image_in_pdf_report.menuitem_action_print_daily_tasks_gazi_antep_mains"
+                  groups="customize_flexo.group_see_gazi_antep_daily_reports"
+                  sequence="18"/>
+        <menuitem id="menuitem_print_mains_tasks_erbil" name="Erbil Mains"
+                  parent="project.menu_project_report"
+                  action="image_in_pdf_report.menuitem_action_print_daily_tasks_erbil_mains"
+                  groups="customize_flexo.group_see_erbil_daily_reports"
+                  sequence="19"/>
+        <menuitem id="menuitem_print_mains_tasks_cairo" name="Cairo Mains"
+                  parent="project.menu_project_report"
+                  action="image_in_pdf_report.menuitem_action_print_daily_tasks_cairo_mains"
+                  groups="customize_flexo.group_see_cairo_daily_reports"
+                  sequence="20"/>
+
+    </data>
+</odoo>

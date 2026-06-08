@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_stage_view_tree" model="ir.ui.view">
+        <field name="name">project.task.stage.view.list</field>
+        <field name="model">project.task.stage</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="key"/>
+                <field name="all_stage"/>
+                <field name="stage_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="project_task_stage_action" model="ir.actions.act_window">
+        <field name="name">Website Task Stages</field>
+        <field name="res_model">project.task.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="project_task_stage_menu"
+              name="Website Task Stages"
+              parent="project.menu_project_config"
+              action="project_task_stage_action"
+              sequence="200"/>
+</odoo>

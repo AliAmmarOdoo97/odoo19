@@ -1,0 +1,87 @@
+<odoo>
+    <record id="view_customize_flexo_stock_picking_batch_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.stock.picking.batch.form</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock_picking_batch.stock_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_invoices" string="Create Invoices" type="object"
+                        class="oe_highlight"
+                        invisible="(not product_id or (not vendor_id or (invoice_ids != [] or state != 'done')))"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="invoice_ids" invisible="1"/>
+                <button class="oe_stat_button" type="object" name="action_get_invoices" icon="fa-list"
+                        invisible="invoice_ids == []" string="Invoices"
+                        groups="project.group_project_user"/>
+            </xpath>
+
+            <xpath expr="//field[@name='scheduled_date']" position="after">
+                <field name="validation_date" invisible="state != 'done'"/>
+                <field name="carrier_id" options="{'no_create': True, 'no_open': True}"/>
+
+                <label for="carrier_tracking_ref"/>
+                <div name="tracking">
+                    <field name="carrier_tracking_ref" class="oe_inline text-break"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='picking_type_id']" position="before">
+                <field name="partner_id"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="financial" string="Financial">
+                    <field name="show_shipping_2" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="vendor_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_id" options="{'no_open':True,'no_create':True}"/>
+                        </group>
+                        <group>
+                            <field name="vendor_1_pricing_method"
+                                   invisible="not show_shipping_2" required="show_shipping_2"
+                            />
+                            <field name="price_per_kg_1"
+                                   invisible="(vendor_1_pricing_method != 'weight' or not show_shipping_2)"/>
+                            <field name="shipping_weight_1"
+                                   invisible="(vendor_1_pricing_method != 'weight' or not show_shipping_2)"/>
+                            <field name="price_per_piece_1"
+                                   invisible="(vendor_1_pricing_method != 'piece' or not show_shipping_2)"/>
+                            <field name="shipping_pieces_1"
+                                   invisible="(vendor_1_pricing_method != 'piece' or not show_shipping_2)"/>
+
+                            <field name="purchase_price" readonly="show_shipping_2"
+                                   force_save="1"/>
+                            <field name="sales_price"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group invisible="not show_shipping_2">
+                            <field name="vendor_2_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_2_id" options="{'no_open':True,'no_create':True}"/>
+                        </group>
+                        <group invisible="not show_shipping_2">
+                            <field name="vendor_2_pricing_method"
+                                   invisible="not show_shipping_2" required="show_shipping_2"
+                            />
+                            <field name="price_per_kg_2"
+                                   invisible="(vendor_2_pricing_method != 'weight' or not show_shipping_2)"/>
+                            <field name="shipping_weight_2"
+                                   invisible="(vendor_2_pricing_method != 'weight' or not show_shipping_2)"/>
+                            <field name="price_per_piece_2"
+                                   invisible="(vendor_2_pricing_method != 'piece' or not show_shipping_2)"/>
+                            <field name="shipping_pieces_2"
+                                   invisible="(vendor_2_pricing_method != 'piece' or not show_shipping_2)"/>
+
+                            <field name="purchase_price_2" readonly="show_shipping_2"
+                                   force_save="1"/>
+                            <field name="sales_price_2"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

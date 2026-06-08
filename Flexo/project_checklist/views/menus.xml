@@ -1,0 +1,10 @@
+<odoo>
+    <menuitem id="menu_project_checklist_config" name="Checklists" parent="project.menu_project_config" sequence="15"/>
+    <menuitem id="menu_project_checklist" name="Checklists" parent="project_checklist.menu_project_checklist_config"
+              action="action_project_checklist" sequence="1"/>
+    <menuitem id="menu_project_checklist_option" name="Options" parent="project_checklist.menu_project_checklist_config"
+              action="action_project_checklist_option" sequence="2"/>
+    <menuitem id="menu_project_checklist_category" name="Categories"
+              parent="project_checklist.menu_project_checklist_config" action="action_project_checklist_category"
+              sequence="3"/>
+</odoo>

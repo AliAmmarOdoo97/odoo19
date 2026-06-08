@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Account invoices only (do NOT inherit document_tax_totals_template — sale uses it too). -->
+    <template id="document_tax_totals_fallback" inherit_id="account.document_tax_totals" priority="50">
+        <xpath expr="//t[@t-set='same_tax_base']" position="before">
+            <t t-set="tax_totals" t-value="tax_totals or o.tax_totals"/>
+            <t t-set="currency" t-value="currency or o.currency_id"/>
+        </xpath>
+    </template>
+
+    <template id="document_tax_totals_company_currency_fallback" inherit_id="account.document_tax_totals_company_currency_template" priority="50">
+        <xpath expr="//t[@t-set='same_tax_base']" position="before">
+            <t t-set="tax_totals" t-value="tax_totals or o.tax_totals"/>
+        </xpath>
+    </template>
+
+
+    <!-- Never t-call primary l10n_gcc / l10n_ae invoice documents. -->
+    <template id="report_invoice_force_standard_document" inherit_id="account.report_invoice" priority="2000">
+        <xpath expr="//t[@t-foreach='docs']" position="replace">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang"/>
+                <t t-call="account.report_invoice_document" t-lang="lang"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Cleanup views from earlier versions. -->
+    <delete model="ir.ui.view" search="[('key', 'in', [
+        'sale_action_print_pdf_fix.report_invoice_tax_totals_fix',
+        'sale_action_print_pdf_fix.report_invoice_document_origin_ensure',
+        'sale_action_print_pdf_fix.l10n_gcc_report_invoice_origin_fix',
+        'sale_action_print_pdf_fix.report_invoice_localization_print_fix',
+        'sale_action_print_pdf_fix.report_invoice_uae_print_fix',
+    ])]"/>
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_task_id_report">
+            <t t-call="web.html_container">
+
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <style>
+                            span,
+                            strong {
+                                font-size: 12px;
+                            }
+                        </style>
+                        <br></br><br></br>
+                        <table class="table table-condensed" style="border: 0.0px solid gray !important;margin-top: 40px;">
+                            <thead class="border-black" style="border-bottom: 2px solid black;padding-bottom: 10px;">
+                                <th class="text-left">
+                                    <strong>Date</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Customer</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Job Name</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Job Code</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>C</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Product</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>City</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Vendor</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Total CM</strong>
+                                </th>
+                                <th class="text-left">
+                                    <strong>Vendor CM</strong>
+                                </th>
+                            </thead>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr style="border-bottom: 0.5px solid gray;">
+                                    <td>
+                                        <span t-esc="doc.processing_date.date()"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.partner_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.job_name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.job_code"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.color_count"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.product_variant_line_id.product_variant_id.display_name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.delivery_city"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.po_vendor_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="doc.total_cm"/>
+                                    </td>
+                                    <td>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+

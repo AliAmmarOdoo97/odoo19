@@ -1,0 +1,88 @@
+<odoo>
+    <record id="view_customize_flexo_partner_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="customer_type"
+                       invisible="customer_rank &lt;= 0" required="customer_rank &gt; 0"/>
+                <field name="agent_id" options="{'no_open':True,'no_create':True}"
+                       invisible="customer_type != 'sub_customer'" required="customer_type == 'sub_customer'"/>
+                <field name="customer_rank" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="job_number"/>
+            </xpath>
+
+            <xpath expr="//field[@name='child_ids']/form/sheet/field[@name='lang']"
+                   position="after">
+                <group groups="base.group_erp_manager">
+                    <group>
+                        <field name="show_tasks_as_vendor" invisible="supplier_rank &lt;= 0"/>
+                        <field name="invoices_access"/>
+                        <field name="shipments_access"/>
+                        <field name="tracking_shipments_access"/>
+                        <field name="orders_access"/>
+                        <field name="account_statements_access"/>
+                        <field name="invoice_without_currency_symbol"/>
+                        <field name="supplier_rank" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="invoices_emails" invisible="type != 'contact'"/>
+                        <field name="shipments_emails" invisible="type != 'contact'"/>
+                        <field name="separations_emails" invisible="type != 'contact'"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="machines" string="Machines"
+                      invisible="customer_type not in ['sub_customer', 'direct_customer']">
+                    <field name="machine_ids" context="{'show_attribute': False}">
+                        <list string="Machines" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="machine_id"/>
+                            <field name="machine_print_width" optional="hide"/>
+                            <field name="machine_color_count" optional="hide"/>
+                            <field name="machine_distortion" optional="hide"/>
+                            <field name="machine_thickness_id" options="{'no_open':True,'no_create':True}"
+                                   optional="hide"/>
+                            <field name="machine_displacement_type" optional="hide"/>
+                            <field name="machine_displacement_value_id" options="{'no_open':True,'no_create':True}"
+                                   optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="access_rights" string="Access Rights" groups="base.group_erp_manager">
+                    <group>
+                        <group>
+                            <field name="show_tasks_as_vendor" invisible="supplier_rank &lt;= 0"/>
+                            <field name="invoices_access"/>
+                            <field name="shipments_access"/>
+                            <field name="tracking_shipments_access"/>
+                            <field name="orders_access"/>
+                            <field name="account_statements_access"/>
+                            <field name="invoice_without_currency_symbol"/>
+                            <field name="supplier_rank" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="invoices_emails" invisible="type != 'contact'"/>
+                            <field name="shipments_emails" invisible="type != 'contact'"/>
+                            <field name="separations_emails" invisible="type != 'contact'"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='property_product_pricelist']" position="after">
+                <field name="shipping_vendor_id"/>
+                <field name="shipping_product_id"/>
+                <field name="show_shipping_2" invisible="1"/>
+                <field name="shipping_vendor_2_id" invisible="not show_shipping_2"/>
+                <field name="shipping_product_2_id" invisible="not show_shipping_2"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

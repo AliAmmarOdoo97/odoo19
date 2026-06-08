@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add Production UoM on the product template form (shared by all variants) -->
+        <record id="view_product_template_form_ugarit_production_uom" model="ir.ui.view">
+            <field name="name">product.template.form.ugarit.production.uom</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
+                    <label for="production_uom_id" />
+                    <div >
+                        <field name="production_uom_id" string="Production UoM"/>
+                    </div>
+                </xpath>
+
+                </field>
+        </record>
+
+        <record id="view_product_product_form_ugarit_production_uom" model="ir.ui.view">
+            <field name="name">product.product.form.ugarit.production.uom</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
+                    <label for="production_uom_id" />
+                    <div >
+                        <field name="production_uom_id" string="Production UoM"/>
+                    </div>
+                </xpath>
+
+                </field>
+        </record>
+
+
+
+    </data>
+</odoo>

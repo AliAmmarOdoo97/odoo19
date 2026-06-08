@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_customize_flexo_project_checklist_option_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.project.checklist.option.form</field>
+        <field name="model">project.checklist.option</field>
+        <field name="inherit_id" ref="project_checklist.view_project_checklist_option_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='upload_file_type']" position="after">
+                <field name="received_po"/>
+                <field name="set_quantities"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,178 @@
+<odoo>
+    <record id="view_project_checklist_category_filter" model="ir.ui.view">
+        <field name="name">view.project.checklist.category.filter</field>
+        <field name="model">project.checklist.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <group>
+                    <filter string="Parent" name="group_by_parent" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_category_tree" model="ir.ui.view">
+        <field name="name">view.project.checklist.category.tree</field>
+        <field name="model">project.checklist.category</field>
+        <field name="arch" type="xml">
+            <list string="Project Checklist Category">
+                <field name="complete_name"/>
+                <field name="parent_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_category_form" model="ir.ui.view">
+        <field name="name">view.project.checklist.category.form</field>
+        <field name="model">project.checklist.category</field>
+        <field name="arch" type="xml">
+            <form string="Project Checklist Category">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="parent_id"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_checklist_category" model="ir.actions.act_window">
+        <field name="name">Checklist Categories</field>
+        <field name="res_model">project.checklist.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_project_checklist_option_filter" model="ir.ui.view">
+        <field name="name">view.project.checklist.option.filter</field>
+        <field name="model">project.checklist.option</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <group>
+                    <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_option_tree" model="ir.ui.view">
+        <field name="name">view.project.checklist.option.tree</field>
+        <field name="model">project.checklist.option</field>
+        <field name="arch" type="xml">
+            <list string="Project Checklist Option">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="hide"/>
+                <field name="category_id" optional="show"/>
+                <field name="available_checked" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_option_form" model="ir.ui.view">
+        <field name="name">view.project.checklist.option.form</field>
+        <field name="model">project.checklist.option</field>
+        <field name="arch" type="xml">
+            <form string="Project Checklist Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="upload_file_type"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="available_checked"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_checklist_option" model="ir.actions.act_window">
+        <field name="name">Checklist Options</field>
+        <field name="res_model">project.checklist.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_project_checklist_filter" model="ir.ui.view">
+        <field name="name">view.project.checklist.filter</field>
+        <field name="model">project.checklist</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sequence"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_tree" model="ir.ui.view">
+        <field name="name">view.project.checklist.tree</field>
+        <field name="model">project.checklist</field>
+        <field name="arch" type="xml">
+            <list string="Project Checklist">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="option_ids" widget="many2many_tags" optional="hide"/>
+                <field name="available_check_all" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_form" model="ir.ui.view">
+        <field name="name">view.project.checklist.form</field>
+        <field name="model">project.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Project Checklist">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="option_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="available_check_all"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_checklist" model="ir.actions.act_window">
+        <field name="name">Checklists</field>
+        <field name="res_model">project.checklist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

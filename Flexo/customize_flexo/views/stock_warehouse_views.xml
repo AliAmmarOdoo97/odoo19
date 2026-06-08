@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_customize_flexo_stock_warehouse_tree" model="ir.ui.view">
+        <field name="name">view.customize.flexo.stock.warehouse.tree</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_city" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_stock_warehouse_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.stock.warehouse.form</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='delivery_steps']" position="after">
+                <field name="delivery_city" widget="radio"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

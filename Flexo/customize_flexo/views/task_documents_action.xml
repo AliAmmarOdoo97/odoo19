@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 19 replacement for documents_project.action_view_documents_project_task -->
+    <record id="action_view_documents_project_task" model="ir.actions.server">
+        <field name="name">Task Documents</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_view_documents_project_task()</field>
+    </record>
+
+    <!-- Legacy xml id removed from Odoo 19 documents_project (used in task form xpath). -->
+    <record id="alias_documents_project_action_view_documents_project_task" model="ir.model.data">
+        <field name="name">action_view_documents_project_task</field>
+        <field name="module">documents_project</field>
+        <field name="model">ir.actions.server</field>
+        <field name="res_id" ref="action_view_documents_project_task"/>
+    </record>
+</odoo>

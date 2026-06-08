@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_stock_picking_batch_sticker_document">
+        <t t-set="tasks"
+           t-value="o.picking_ids.mapped('move_ids.sale_line_id').filtered(lambda l: l.product_variant_machine).mapped('order_id.order_line').task_id"/>
+        <t t-set="task_index" t-value="0"/>
+        <t t-foreach="tasks" t-as="task">
+            <t t-call="web.basic_layout">
+                <div class="page sticker_page">
+                    <div class="sticker_wrapper">
+                        <style type="text/css">
+                            .sticker_page {
+                            width: 80mm;
+                            height: 100mm;
+                            text-align: center;
+                            margin: auto;
+                            background: #fff;
+                            padding: 4px 16px;
+                            box-sizing: border-box;
+                            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                            }
+                            .sticker_page .sticker_wrapper {
+                            height: 100%;
+                            font-size: 12px;
+                            }
+                            .sticker_page .sticker_wrapper .sticker_header {
+                            width: 100%;
+                            overflow: hidden;
+                            margin-bottom: 8px;
+                            padding-bottom: 8px;
+                            border-bottom: 1px solid #000;
+                            text-align: left;
+                            }
+                            .sticker_page .sticker_wrapper .sticker_header .company_logo, .sticker_page .sticker_wrapper
+                            .sticker_header .job_qr_code {
+                            background: #eee;
+                            width: 23mm;
+                            height: 23mm;
+                            }
+                            .sticker_page .sticker_wrapper .sticker_header .company_logo img, .sticker_page
+                            .sticker_wrapper
+                            .sticker_header .job_qr_code img {
+                            width: 100%;
+                            height: 100%;
+                            }
+                            .sticker_page .sticker_wrapper .sticker_header .company_logo {
+                            float: left;
+                            margin-right: 10px;
+                            width: 35mm;
+                            height: 14mm;
+                            margin-top: 1mm;
+                            background-color: transparent;
+                            }
+                            .sticker_page .sticker_wrapper .sticker_header .job_qr_code {
+                            float: right;
+                            width: 20mm;
+                            height: 20mm;
+                            margin-top: 1.5mm;
+                            }
+                            .sticker_page .sticker_wrapper .job_wrapper {
+                            padding-bottom: 8px;
+                            margin-bottom: 8px;
+                            border-bottom: 1px solid #000;
+                            }
+                            .sticker_page .sticker_wrapper .job_wrapper div {
+                            margin-bottom: 4px;
+                            }
+                            .sticker_page .sticker_wrapper .job_wrapper .job_code {
+                            font-size: 22px;
+                            margin-bottom: 4px;
+                            font-weight: 700;
+                            }
+                            .sticker_page .sticker_wrapper .customer {
+                            padding-bottom: 8px;
+                            margin-bottom: 8px;
+                            border-bottom: 1px solid #000;
+                            }
+                            .sticker_page .sticker_wrapper .customer div {
+                            margin-bottom: 4px;
+                            }
+                            .sticker_page .sticker_wrapper .batch {
+                            width: 100%;
+                            overflow: hidden;
+                            }
+                            .sticker_page .sticker_wrapper .batch .batch_data {
+                            float: left;
+                            width: calc(100% - 30mm);
+                            text-align: left;
+                            margin-top: 10px;
+                            }
+                            .sticker_page .sticker_wrapper .batch .batch_data div {
+                            margin-bottom: 4px;
+                            }
+                            .sticker_page .sticker_wrapper .batch .batch_qr {
+                            float: right;
+                            width: 20mm;
+                            height: 20mm;
+                            text-align: right;
+                            background-color: #eee;
+                            }
+                            .sticker_page .sticker_wrapper .batch .batch_qr img{
+                            width:100%;
+                            height: 100%;
+                            }
+                            .color_count, .batch_number {
+                            font-size: 14px;
+                            font-weight: 700;
+                            }
+
+                        </style>
+
+                        <!-- header -->
+                        <div class="sticker_header">
+                            <div class="company_logo">
+                                <img src="/customize_flexo/static/src/images/flexo_new_logo.png" alt="logo"/>
+                            </div>
+                            <div class="job_qr_code">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', task.get_portal_url(), 130, 130)"/>
+                            </div>
+                        </div>
+
+                        <!-- job details -->
+                        <div class="job_wrapper">
+                            <div class="job_code">
+                                <span t-field="task.job_code"/>
+                            </div>
+                            <div class="job_name">
+                                <span t-field="task.job_name"/>
+                            </div>
+                            <div class="color_count">
+                                <span t-field="task.color_count"/>
+                                PLATES
+                            </div>
+
+                        </div>
+                        <div class="customer">
+                            <t t-set="partner_delivery_address"
+                               t-value="task.machine_id.partner_delivery_address_id or o.partner_id"/>
+                            <div class="contact_name">
+                                <span t-field="partner_delivery_address.name"/>
+                            </div>
+                            <div class="contact_number">
+                                <span t-field="partner_delivery_address.phone"/>
+                            </div>
+                            <div class="location">
+                                <span t-esc="partner_delivery_address._display_address(without_company=True)"/>
+                            </div>
+                        </div>
+                        <!-- batch details -->
+                        <div class="batch">
+                            <div class="batch_data">
+                                <div class="batch_number">
+                                    <span t-field="o.name"/>
+                                </div>
+                                <div class="job_orders">
+                                    <span t-esc="len(tasks)"/>
+                                    /
+                                    <t t-esc="task_index + 1"/>
+                                    <t t-set="task_index" t-value="task_index + 1"/>
+                                </div>
+                                <div class="label_printing_date">
+                                    <span style="font-weight:bold" t-field="o.validation_date"/>
+                                </div>
+                            </div>
+                            <div class="batch_qr">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', o.get_portal_url(), 130, 130)"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_stock_picking_batch_sticker">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="customize_flexo.report_stock_picking_batch_sticker_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_stock_picking_batch_sticker" model="ir.actions.report">
+        <field name="name">Batch Sticker</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">customize_flexo.report_stock_picking_batch_sticker</field>
+        <field name="report_file">customize_flexo.report_stock_picking_batch_sticker</field>
+        <field name="binding_model_id" ref="model_stock_picking_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

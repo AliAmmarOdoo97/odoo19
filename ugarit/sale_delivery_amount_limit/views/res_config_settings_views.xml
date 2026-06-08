@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sale_delivery_amount_limit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sale.delivery.amount.limit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='sale_shipping_setting_container']/setting[@id='delivery']" position="after">
+                <setting
+                    id="sale_delivery_amount_limit_alert"
+                    string="Maximum Amount Alert for Delivery"
+                    company_dependent="1"
+                    help="Show a warning before confirming sale orders below this amount when no delivery is added."
+                >
+                    <field name="max_so_amount_for_delivery_alert"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

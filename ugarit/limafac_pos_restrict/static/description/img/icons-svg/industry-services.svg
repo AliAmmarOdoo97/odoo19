@@ -1,0 +1,26 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="#E0F7FA"/>
+  
+  <!-- Briefcase body -->
+  <rect x="30" y="50" width="60" height="40" rx="4" fill="white" stroke="#20B0A5" stroke-width="3"/>
+  
+  <!-- Briefcase handle -->
+  <path d="M45 50V45C45 42 47 40 50 40H70C73 40 75 42 75 45V50" stroke="#20B0A5" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Briefcase lock/clasp -->
+  <rect x="57" y="65" width="6" height="10" rx="1" fill="#20B0A5"/>
+  <circle cx="60" cy="68" r="2" fill="white"/>
+  
+  <!-- Service tools -->
+  <!-- Wrench -->
+  <path d="M25 35L30 30C32 28 35 28 37 30L40 33L35 38L32 35C30 33 30 30 32 28L27 33L25 35Z" fill="#20B0A5" opacity="0.8"/>
+  
+  <!-- Gear -->
+  <circle cx="85" cy="35" r="8" fill="none" stroke="#20B0A5" stroke-width="2.5"/>
+  <circle cx="85" cy="35" r="4" fill="#20B0A5"/>
+  <path d="M85 27V30M85 40V43M77 35H80M90 35H93M79 29L81 31M89 39L91 41M91 29L89 31M81 39L79 41" stroke="#20B0A5" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Checkmark on briefcase -->
+  <path d="M50 70L55 75L70 60" stroke="#20B0A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

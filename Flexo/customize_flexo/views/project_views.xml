@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_customize_flexo_edit_project_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.edit.project.form</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='credit_limit_stage_id']" position="after">
+                <field name="processing_stage_id" options="{'no_open':True,'no_create':True}"
+                       domain="[('user_id', '=', False),('project_ids', 'in', [id])]"/>
+                <field name="vendor_follower_removal_stage_id" options="{'no_open':True,'no_create':True}"
+                       domain="[('user_id', '=', False),('project_ids', 'in', [id])]"/>
+            </xpath>
+
+            <xpath expr="//field[@name='hold_current_stage_id']" position="after">
+                <separator string="Delivered Tasks"/>
+                <field name="delivered_after_days" string="After Days"/>
+                <field name="delivered_current_stage_id" string="Current Stage"
+                       options="{'no_open':True,'no_create':True}"
+                       domain="[('user_id', '=', False),('project_ids', 'in', [id])]"/>
+                <field name="delivered_stage_id" options="{'no_open':True,'no_create':True}"
+                       domain="[('user_id', '=', False),('project_ids', 'in', [id])]"/>
+
+                <separator string="Done Tasks"/>
+                <field name="done_after_days" string="After Days"/>
+                <field name="done_current_stage_id" string="Current Stage"
+                       options="{'no_open':True,'no_create':True}"
+                       domain="[('user_id', '=', False),('project_ids', 'in', [id])]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

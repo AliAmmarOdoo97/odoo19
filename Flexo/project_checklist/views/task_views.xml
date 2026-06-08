@@ -1,0 +1,144 @@
+<odoo>
+    <record id="view_project_task_separation_document_form" model="ir.ui.view">
+        <field name="name">view.project.task.separation.document.form</field>
+        <field name="model">project.task.separation.document</field>
+        <field name="arch" type="xml">
+            <form string="Separation Document">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approve,reject"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="document_id"/>
+                    </group>
+                    <group invisible="state != 'reject'">
+                        <field name="reject_reason"/>
+                        <field name="reject_reason_file" filename="reject_reason_file_name"/>
+                        <field name="reject_reason_file_name" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_task_checklist_line_form" model="ir.ui.view">
+        <field name="name">view.project.task.checklist.line.form</field>
+        <field name="model">project.task.checklist.line</field>
+        <field name="arch" type="xml">
+            <form string="Project Task CheckList Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="option_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="stage_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="checklist_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="next_checklist_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_task_filter" model="ir.ui.view">
+        <field name="name">view.project.checklist.task.filter</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='closed_tasks']" position="after">
+                <separator/>
+                <filter string="Hold Tasks" name="tasks_is_hold" domain="[('is_hold', '=', True)]"/>
+                <filter string="Package Not Downloaded" name="package_not_downloaded"
+                        domain="[('package_download_pending', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_task_kanban" model="ir.ui.view">
+        <field name="name">view.project.checklist.task.kanban</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban_inherit_my_task"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="personal_stage_type_ids" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_task_form" model="ir.ui.view">
+        <field name="name">view.project.checklist.task.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="options">{'fold_field': 'fold'}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='personal_stage_type_id']" position="attributes">
+                <attribute name="options">{'fold_field': 'fold'}</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <field name="project_use_documents" invisible="1"/>
+                <field name="show_approve_reject_buttons" invisible="1"/>
+                <button name="action_approve" string="Approve" type="object" class="oe_highlight"
+                        groups="project.group_project_user"
+                        invisible="not show_approve_reject_buttons"/>
+                <button name="action_reject" string="Reject" type="object"
+                        groups="project.group_project_user"
+                        invisible="not show_approve_reject_buttons"/>
+                <button name="action_upload_main_image" string="Main Image" type="object" class="oe_highlight"
+                        groups="project.group_project_user"/>
+                <button name="action_upload_separation_document" string="Separation Document" type="object"
+                        class="oe_highlight" groups="project.group_project_user"/>
+                <button name="action_upload_package_document" string="Package Document" type="object"
+                        class="oe_highlight" groups="project.group_project_user"/>
+
+                <!--                <button name="action_generate_checklist" string="Generate CheckList" type="object" class="oe_highlight"-->
+                <!--                        invisible="not project_id" groups="project.group_project_manager"/>-->
+            </xpath>
+
+            <xpath expr="//page[@name='description_page']" position="before">
+                <page name="checklist" string="CheckList" invisible="not current_checklist_id">
+                    <button name="action_check_all" string="Check All" type="object" class="oe_highlight oe_right"
+                            groups="project.group_project_manager"
+                            invisible="not available_check_all or not current_checklist_line_ids"/>
+
+                    <field name="current_checklist_id" invisible="1"/>
+                    <field name="available_check_all" invisible="1"/>
+                    <field name="current_checklist_line_ids">
+                        <list name="checkList Lines" string="CheckList Lines">
+                            <field name="option_id"/>
+                            <field name="checklist_id"/>
+                            <field name="is_checked"/>
+                            <field name="available_checked" invisible="1"/>
+
+                            <button name="action_checked" string="Checked" type="object" class="oe_highlight"
+                                    invisible="not available_checked or is_checked"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+            <xpath expr="//page[@name='extra_info']" position="after">
+                <page name="separation_documents" string="Separation Documents"
+                      invisible="not project_use_documents"
+                      groups="project.group_project_manager">
+                    <field name="separation_document_ids">
+                        <list name="separation_documents" string="Separation Documents">
+                            <field name="document_id"/>
+                            <field name="state"/>
+                            <field name="reject_reason_file_name" invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='date_last_stage_update']" position="after">
+                <field name="is_hold" groups="base.group_no_one"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

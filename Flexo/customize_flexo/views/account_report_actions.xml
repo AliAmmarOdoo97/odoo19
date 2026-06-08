@@ -1,0 +1,13 @@
+<odoo>
+    <record id="action_account_report_partner_ledger_without_currency" model="ir.actions.client">
+        <field name="name">Partner Ledger Without Currency</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('customize_flexo.partner_ledger_without_currency_report')}"/>
+    </record>
+
+    <record id="action_account_report_sub_customer_ledger" model="ir.actions.client">
+        <field name="name">Sub Customer Ledger</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('customize_flexo.sub_customer_ledger_report')}"/>
+    </record>
+</odoo>

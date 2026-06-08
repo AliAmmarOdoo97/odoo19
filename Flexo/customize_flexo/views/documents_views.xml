@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_customize_flexo_document_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.document.form</field>
+        <field name="model">documents.document</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Document">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="send_notification_first_time"/>
+                        <field name="datas" filename="name" widget="binary" invisible="type == 'folder'"/>
+                        <field name="folder_id" invisible="1"/>
+                        <field name="type" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_document_upload_cromalin_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.document.upload.cromalin.form</field>
+        <field name="model">documents.document</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Upload Cromalin">
+                <sheet>
+                    <group>
+                        <field name="datas" filename="name" widget="binary"
+                               options="{'accepted_file_extensions': '.psd'}"/>
+                        <field name="name" invisible="1"/>
+                        <field name="task_file_type" invisible="1"/>
+                        <field name="res_model" invisible="1"/>
+                        <field name="res_id" invisible="1"/>
+                        <field name="partner_id" invisible="1"/>
+                        <field name="folder_id" invisible="1"/>
+                        <field name="tag_ids" invisible="1"/>
+                        <field name="type" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button special="save" string="Upload" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

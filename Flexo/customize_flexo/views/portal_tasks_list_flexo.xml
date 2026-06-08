@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_tasks_list_flexo" name="Portal: My Tasks with Project Flexo"
+              inherit_id="project.portal_tasks_list" primary="True">
+        <xpath expr="." position="replace">
+            <t t-if="grouped_tasks">
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <t t-set="group_by_in_header_list" t-value="['project_id', 'stage_id', 'milestone_id']"/>
+                            <t t-set="number_of_header" t-value="9"/>
+                            <t t-set="grouped_tasks_colspan"
+                               t-value="number_of_header - 1 if groupby in group_by_in_header_list else number_of_header"/>
+                            <t t-set="grouped_tasks_colspan"
+                               t-if="not allow_milestone" t-value="grouped_tasks_colspan - 1"/>
+                            <t t-set="grouped_tasks_colspan"
+                               t-if="not multiple_projects" t-value="grouped_tasks_colspan - 1"/>
+                            <t t-set="grouped_tasks_colspan" t-value="grouped_tasks_colspan + 2"/>
+                            <th t-attf-colspan="1"/>
+                            <th class="text-center">Job Code</th>
+                            <th class="text-center">Job Name</th>
+                            <th class="text-center">Machine</th>
+                            <th class="text-center">Thickness</th>
+                            <th class="text-center">Color Count</th>
+                            <th class="text-center">Total CM</th>
+                            <th t-if="groupby != 'milestone_id' and allow_milestone" name="project_portal_milestones">
+                                Milestone
+                            </th>
+                            <th t-if="groupby != 'stage_id'" class="text-end">Stage</th>
+                            <th class="text-center">Approve</th>
+                            <th class="text-center">Reject</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="grouped_tasks" t-as="tasks">
+                        <tbody t-if="tasks">
+                            <tr name="grouped_tasks_groupby_columns" t-if="groupby != 'none'" class="table-light">
+                                <th name="groupby_name_col" t-att-colspan="grouped_tasks_colspan">
+                                    <t t-if="groupby == 'project_id' and multiple_projects">
+                                        <div name="project_name" class="d-flex w-100 align-items-center">
+                                            <span t-if="tasks[0].sudo().project_id" t-field="tasks[0].sudo().project_id.name"/>
+                                            <span t-else="">No Project</span>
+                                        </div>
+                                    </t>
+                                    <t t-elif="groupby == 'milestone_id'">
+                                        <span t-if="tasks[0].sudo().milestone_id and tasks[0].sudo().allow_milestones"
+                                              class="text-truncate" t-field="tasks[0].sudo().milestone_id.name"/>
+                                        <span t-else="">No Milestone</span>
+                                    </t>
+                                    <t t-if="groupby == 'stage_id'">
+                                        <div name="stage_name" class="d-flex w-100 align-items-center">
+                                            <span class="text-truncate" t-field="tasks[0].sudo().stage_id.name"/>
+                                        </div>
+                                    </t>
+                                    <t t-if="groupby == 'priority'">
+                                        <span class="text-truncate" t-field="tasks[0].sudo().priority"/>
+                                    </t>
+                                    <t t-if="groupby == 'state'">
+                                        <span class="text-truncate" t-field="tasks[0].sudo().state"/>
+                                    </t>
+                                    <t t-if="groupby == 'partner_id'">
+                                        <span t-if="tasks[0].sudo().partner_id"
+                                              class="text-truncate" t-field="tasks[0].sudo().partner_id.name"/>
+                                        <span t-else="">No Customer</span>
+                                    </t>
+                                    <t t-if="groupby == 'sale_line_id'">
+                                        <span t-if="tasks[0].sudo().sale_line_id" class="text-truncate" t-field="tasks[0].sudo().sale_line_id"/>
+                                        <span t-else="">Not Billed</span>
+                                    </t>
+                                </th>
+                                <th name="state_col" t-if="groupby != 'state'"/>
+                                <th name="stage_id_col" t-if="groupby != 'stage_id'"/>
+                                <th colspan="2"/>
+                            </tr>
+                        </tbody>
+                        <tbody t-if="tasks">
+                            <t t-foreach="tasks" t-as="task">
+                                <tr>
+                                    <td>
+                                        <a t-attf-href="/my/#{task_url}/#{task.id}?{{ keep_query() }}">
+                                            <span t-field="task.job_code"/>
+                                        </a>
+                                    </td>
+                                    <td style="white-space: normal;">
+                                        <span t-field="task.job_name"/>
+                                    </td>
+                                    <td style="white-space: normal;">
+                                        <span t-field="task.machine_id"/>
+                                    </td>
+                                    <td style="white-space: normal;">
+                                        <span t-field="task.machine_thickness_name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="task.color_count"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="int(task.total_cm)"/>
+                                    </td>
+                                    <td t-if="groupby != 'milestone_id' and allow_milestone" name="project_portal_milestones">
+                                        <t t-if="task.milestone_id and task.allow_milestones">
+                                            <span t-esc="task.milestone_id.name"/>
+                                        </t>
+                                    </td>
+                                    <td t-if="groupby != 'stage_id'" class="text-end lh-1">
+                                        <span t-attf-class="badge #{'text-bg-primary' if task.stage_id.fold else 'text-bg-light'}"
+                                              title="Current stage of the task" t-esc="task.stage_id.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <t t-if="task.show_approve_reject_portal_buttons()">
+                                            <a t-attf-href="/task/approve?token=#{task.access_token}" title="Approve">
+                                                <button type="button" class="btn btn-primary btn-sm">Approve</button>
+                                            </a>
+                                        </t>
+                                    </td>
+                                    <td class="text-center">
+                                        <t t-if="task.show_approve_reject_portal_buttons()">
+                                            <a t-attf-href="/task/reject?token=#{task.access_token}" title="Reject">
+                                                <button type="button" class="btn btn-secondary btn-sm">Reject</button>
+                                            </a>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </t>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_tasks_list_flexo_timesheet" inherit_id="customize_flexo.portal_tasks_list_flexo"
+              name="Portal: My Tasks with Timesheets Flexo">
+        <xpath expr="//thead" position="before">
+            <t t-set="allow_timesheets" t-value="any(task.allow_timesheets for group in grouped_tasks for task in group)"/>
+            <t t-set="show_portal_timesheets" t-value="grouped_tasks[0][0].env['account.analytic.line']._show_portal_timesheets()"/>
+        </xpath>
+        <xpath expr="//t[@t-foreach='tasks']/tr" position="before">
+            <t t-set="timesheet_ids" t-value="task.sudo().timesheet_ids"/>
+            <t t-set="is_uom_day" t-value="False"/>
+        </xpath>
+        <xpath expr="//thead/tr/th[@name='project_portal_milestones']" position="after">
+            <t t-if="(not project or project.allow_timesheets) and show_portal_timesheets">
+                <th class="text-end">Time Spent</th>
+            </t>
+        </xpath>
+        <xpath expr="//th[@name='state_col']" position="before">
+            <th t-if="not project or project.allow_timesheets" class="text-end text-muted fw-normal">
+                <t t-set="total_hours_dict" t-value="tasks._get_portal_total_hours_dict()"/>
+                <t t-if="total_hours_dict">
+                    <t t-set="total_allocated_hours" t-value="tasks.project_id.allocated_hours if groupby == 'project_id' else total_hours_dict['allocated_hours']"/>
+                    <t t-set="total_effective_hours" t-value="total_hours_dict['effective_hours']"/>
+                    <span>
+                        Total:
+                        <t t-out="total_effective_hours" t-options='{"widget": "float_time"}'/>
+                        <t t-if="total_allocated_hours"> /
+                            <t t-out="total_allocated_hours" t-options='{"widget": "float_time"}'/>
+                        </t>
+                    </span>
+                </t>
+            </th>
+        </xpath>
+        <xpath expr="//tbody/t/tr/td[@name='project_portal_milestones']" position="after">
+            <td t-if="(not project or project.allow_timesheets) and show_portal_timesheets" class="text-end">
+                <t t-if="task.allow_timesheets">
+                    <span t-field="task.total_hours_spent" t-options='{"widget": "float_time"}'/>
+                    <t t-if="task.allocated_hours > 0">
+                        /
+                        <span t-field="task.allocated_hours" t-options='{"widget": "float_time"}'/>
+                    </t>
+                </t>
+            </td>
+        </xpath>
+    </template>
+</odoo>

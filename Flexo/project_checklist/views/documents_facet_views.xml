@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_project_checklist_documents_tag_form" model="ir.ui.view">
+        <field name="name">view.checklist.documents.tag.form</field>
+        <field name="model">documents.tag</field>
+        <field name="inherit_id" ref="documents.tag_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='tooltip']" position="before">
+                <group>
+                    <field name="task_tag_type"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_checklist_documents_tag_list" model="ir.ui.view">
+        <field name="name">view.checklist.documents.tag.list</field>
+        <field name="model">documents.tag</field>
+        <field name="inherit_id" ref="documents.tag_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="task_tag_type" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

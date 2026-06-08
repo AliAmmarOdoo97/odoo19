@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_customize_flexo_document_folder_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.document.folder.form</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_form_new_folder"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="logo_customers"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

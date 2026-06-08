@@ -1,0 +1,471 @@
+<odoo>
+    <record id="view_sale_order_color_tree" model="ir.ui.view">
+        <field name="name">view.sale.order.color.tree</field>
+        <field name="model">sale.order.color</field>
+        <field name="arch" type="xml">
+            <list string="Sale Order Colors">
+                <field name="name"/>
+                <field name="value" widget="color" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_order_color_line_form" model="ir.ui.view">
+        <field name="name">view.sale.order.color.line.form</field>
+        <field name="model">sale.order.color.line</field>
+        <field name="arch" type="xml">
+            <form string="Color Lines">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="color_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="is_checked"/>
+                        </group>
+                        <group>
+                            <field name="color_value" widget="color"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sale_order_pantone_color_filter" model="ir.ui.view">
+        <field name="name">view.sale.order.pantone.color.filter</field>
+        <field name="model">sale.order.pantone.color</field>
+        <field name="arch" type="xml">
+            <search string="Pantone Colors">
+                <field name="name"/>
+                <field name="value"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_sale_order_pantone_color_tree" model="ir.ui.view">
+        <field name="name">view.sale.order.pantone.color.tree</field>
+        <field name="model">sale.order.pantone.color</field>
+        <field name="arch" type="xml">
+            <list string="Pantone Colors" editable="bottom">
+                <field name="name"/>
+                <field name="value" widget="color"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_order_pantone_color_readonly_tree" model="ir.ui.view">
+        <field name="name">view.sale.order.pantone.color.readonly.tree</field>
+        <field name="model">sale.order.pantone.color</field>
+        <field name="arch" type="xml">
+            <list string="Pantone Colors">
+                <field name="name"/>
+                <field name="value" widget="color" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sale_order_pantone_color" model="ir.actions.act_window">
+        <field name="name">Pantone Colors</field>
+        <field name="res_model">sale.order.pantone.color</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="customize_flexo.view_sale_order_pantone_color_tree"/>
+    </record>
+
+    <record id="view_sale_order_pantone_line_form" model="ir.ui.view">
+        <field name="name">view.sale.order.pantone.line.form</field>
+        <field name="model">sale.order.pantone.line</field>
+        <field name="arch" type="xml">
+            <form string="Pantone Lines">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="color_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="color_value" widget="color"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_quotation_tree" model="ir.ui.view">
+        <field name="name">view.customize.flexo.quotation.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_code" optional="show"/>
+                <field name="project_type" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_sale_order_tree" model="ir.ui.view">
+        <field name="name">view.customize.flexo.sale.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_code" optional="show"/>
+                <field name="project_type" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_sale_order_filter" model="ir.ui.view">
+        <field name="name">view.customize.flexo.sale.order.filter</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">['|','|', '|',('name', 'ilike', self), ('client_order_ref', 'ilike',
+                    self), ('partner_id', 'child_of', self),('job_code', 'ilike', self)]
+                </attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_sale_order_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.sale.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="reorder_of"/>
+                <field name="attachment_link" widget="url" readonly="state != 'draft'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="job_code"/>
+                <field name="project_type"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sub_customer_id"
+                       invisible="customer_type not in ['agent_by_name', 'agent_by_commission']" required="customer_type in ['agent_by_name', 'agent_by_commission']"
+                       context="{'default_type':'sub_customer','default_customer_type':'sub_customer','default_agent_id': partner_id,'default_customer_rank': 1}"
+                       options='{"always_reload": True}'/>
+                <field name="customer_type" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="context">{'default_type':'invoice','default_parent_id': partner_id}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="context">{'default_type':'delivery','default_parent_id': partner_id}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                <field name="partner_separation_id"
+                       context="{'default_type':'contact','default_separations_emails': True,'default_parent_id': partner_id}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="context">{'show_attribute': False}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="editable">bottom</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/form" position="replace">
+                <form>
+                    <group string="Order Info" name="order_info" invisible="display_type">
+                        <group>
+                            <field name="machine_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_id"
+                                   domain="[('sale_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                                   context="{'default_uom_id': product_uom_id, 'partner_id': parent.partner_id, 'quantity': product_uom_qty, 'pricelist': parent.pricelist_id, 'company_id': parent.company_id}"
+                                   readonly="not product_updatable" required="not display_type"
+                                   force_save="1" widget="many2one_barcode"/>
+
+                            <label for="product_uom_qty" invisible="machine_id"/>
+
+                            <div class="o_row" name="ordered_qty" invisible="machine_id">
+                                <field name="product_uom_qty"/>
+                                <field name="product_uom_id" invisible="1" groups="!uom.group_uom"/>
+                                <field name="product_uom_id" force_save="1" groups="uom.group_uom" class="oe_no_button"
+                                       widget="many2one_uom"
+                                       readonly="product_uom_readonly" required="not display_type"/>
+                            </div>
+                            <label for="qty_delivered" string="Delivered"
+                                   invisible="(parent.state not in ['sale', 'done'] or machine_id)"/>
+                            <div name="delivered_qty"
+                                 invisible="(parent.state not in ['sale', 'done'] or machine_id)">
+                                <field name="qty_delivered"
+                                       readonly="qty_delivered_method != 'manual'"/>
+                            </div>
+                            <label for="qty_invoiced" string="Invoiced"
+                                   invisible="(parent.state not in ['sale', 'done'] or machine_id)"/>
+                            <div name="invoiced_qty"
+                                 invisible="(parent.state not in ['sale', 'done'] or machine_id)">
+                                <field name="qty_invoiced"
+                                       invisible="parent.state not in ['sale', 'done']"/>
+                            </div>
+                            <field name="allowed_uom_ids" invisible="1"/>
+                            <field name="product_packaging_id"
+                                   string="Packaging"
+                                   invisible="(not product_id or machine_id)"
+                                   domain="[('id', 'in', allowed_uom_ids)]"
+                                   widget="many2one_uom"
+                                   groups="product.group_stock_packaging"/>
+                            <field name="price_unit" invisible="machine_id"/>
+                            <field name="tax_ids" widget="many2many_tax_tags" options="{'no_create': True}"
+                                   context="{'search_view_ref': 'account.account_tax_view_search'}"
+                                   domain="[('type_tax_use','=','sale'), ('company_id','=',parent.company_id), ('country_id', '=', parent.tax_country_id)]"
+                                   invisible="machine_id" readonly="qty_invoiced &gt; 0"/>
+                            <label for="discount" groups="product.group_discount_per_so_line"
+                                   invisible="machine_id"/>
+                            <div name="discount" groups="product.group_discount_per_so_line"
+                                 invisible="machine_id">
+                                <field name="discount" class="oe_inline"/>
+                                %
+                            </div>
+                            <field name="sequence" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="customer_lead" invisible="machine_id"/>
+                            <div name="lead" invisible="machine_id">
+                                <field name="customer_lead" class="oe_inline"/>
+                                days
+                            </div>
+                            <field name="analytic_distribution" widget="analytic_distribution"
+                                   groups="analytic.group_analytic_accounting"
+                                   invisible="machine_id"
+                                   options="{'product_field': 'product_id', 'business_domain': 'sale_order'}"/>
+                            <field name="job_name" invisible="not machine_id"/>
+                            <field name="display_type" invisible="1"/>
+                            <field name="sequence" invisible="1"/>
+                            <field name="product_type" invisible="1"/>
+                            <field name="invoice_status" invisible="1"/>
+                            <field name="qty_to_invoice" invisible="1"/>
+                            <field name="qty_delivered_method" invisible="1"/>
+                            <field name="price_total" invisible="1"/>
+                            <field name="price_tax" invisible="1"/>
+                            <field name="price_subtotal" invisible="1"/>
+                            <field name="product_uom_readonly" invisible="1"/>
+                            <field name="product_updatable" invisible="1"/>
+                            <field name="state" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="suitable_machine_ids" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <label for="name" string="Description"
+                           invisible="(display_type or machine_id)"/>
+                    <label for="name" string="Section Name (eg. Products, Services)"
+                           invisible="(display_type != 'line_section' or machine_id)"/>
+                    <label for="name" string="Note"
+                           invisible="(display_type != 'line_note' or machine_id)"/>
+                    <field name="name" invisible="machine_id"/>
+
+                    <group string="Info" name="info"
+                           invisible="(not machine_id or display_type)">
+                        <group>
+                            <field name="print_side" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['label', 'montage']"/>
+                            <field name="print_material_kind" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="lamination_material_kind" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['label', 'analog', 'montage']"/>
+                            <field name="left_photocell"
+                                   invisible="project_type in ['analog', 'montage']"/>
+
+                            <field name="left_photocell_mark" placeholder="Select Left Photocell Mark"
+                                   invisible="(not left_photocell or project_type in ['analog', 'montage'])" required="left_photocell"/>
+                            <field name="left_photocell_path" placeholder="Select Left Photocell Path"
+                                   invisible="(not left_photocell or project_type in ['analog', 'montage'])" required="left_photocell"/>
+                            <field name="right_photocell"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="right_photocell_mark" placeholder="Select Right Photocell Mark"
+                                   invisible="(not right_photocell or project_type in ['analog', 'montage'])" required="right_photocell"/>
+                            <field name="right_photocell_path" placeholder="Select Right Photocell Path"
+                                   invisible="(not right_photocell or project_type in ['analog', 'montage'])" required="right_photocell"/>
+                            <field name="barcode" invisible="project_type in ['analog', 'montage']"/>
+                            <field name="barcode_number" placeholder="Enter Barcode Number"
+                                   invisible="(not barcode or project_type in ['analog', 'montage'])" required="barcode"/>
+                            <field name="material_color" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type != 'montage'"/>
+                        </group>
+                    </group>
+
+                    <group string="Colors" name="colors"
+                           invisible="(not machine_id or display_type)">
+                        <field name="color_line_ids">
+                            <list string="Color Lines" editable="bottom" create="0" delete="0">
+                                <field name="color_id" options="{'no_open':True,'no_create':True}" force_save="1"/>
+                                <field name="color_value" widget="color" optional="show"/>
+                                <field name="is_checked"/>
+                                <field name="width_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="height_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="cm2"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                            </list>
+                        </field>
+
+                        <group>
+                            <field name="color_pantone" string="Pantone"/>
+                            <field name="no_copies" invisible="project_type != 'analog'"/>
+                        </group>
+                        <group>
+                            <field name="color_count"/>
+                        </group>
+                    </group>
+
+                    <group invisible="(not machine_id or not color_pantone)">
+                        <field name="pantone_line_ids">
+                            <list string="Pantone Lines" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="color_id" options="{'no_open':True,'no_create':True}"
+                                       context="{'tree_view_ref': 'customize_flexo.view_sale_order_pantone_color_readonly_tree'}"/>
+                                <field name="color_value" widget="color" optional="show"/>
+                                <field name="width_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="height_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="cm2"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <group string="Dimensions" name="dimensions"
+                           invisible="(not machine_id or display_type)">
+                        <group>
+                            <field name="print_material_size" invisible="project_type != 'label'"/>
+                            <field name="label_width" invisible="project_type != 'label'"/>
+                            <field name="line_repeat" invisible="project_type != 'label'"/>
+                            <label for="line_width" string="Label Width + Gap"
+                                   invisible="project_type != 'label'"/>
+
+                            <label for="line_width" invisible="project_type != 'digital'"/>
+                            <div class="o_row" invisible="project_type in ['analog', 'montage']">
+                                <field name="line_width"/>
+                            </div>
+
+                            <field name="line_repeat" invisible="project_type != 'digital'"/>
+                            <field name="print_width"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="full_print_width"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="print_material_size" invisible="project_type != 'digital'"/>
+                            <field name="length_mm" invisible="project_type != 'montage'"/>
+                            <field name="width_mm"
+                                   invisible="project_type not in ['analog', 'montage']"/>
+                            <field name="height_mm" invisible="project_type != 'montage'"/>
+                        </group>
+                        <group>
+                            <field name="cylinder_line_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="label_height" invisible="project_type != 'label'"/>
+                            <field name="cylinder_repeat"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <label for="row_height" string="Label Height + Gap"
+                                   invisible="project_type != 'label'"/>
+                            <label for="row_height" invisible="project_type != 'digital'"/>
+                            <div class="o_row" invisible="project_type in ['analog', 'montage']">
+                                <field name="row_height"/>
+                            </div>
+                            <field name="plate_height"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="full_print_height"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="height_mm" invisible="project_type != 'analog'"/>
+                        </group>
+                        <group>
+                            <field name="cm_discount"/>
+                            <field name="discount_value" invisible="not cm_discount"/>
+                            <field name="total_cm"/>
+                        </group>
+                    </group>
+
+                    <group invisible="not machine_id" string="Machine Info">
+                        <group>
+                            <field name="project_type_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="machine_thickness_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_variant_line_id" options="{'no_open':True,'no_create':True}"
+                                   required="machine_id"/>
+                            <field name="product_variant_vendor_pricelist_id"
+                                   options="{'no_open':True,'no_create':True}"
+                                   required="machine_id"/>
+                            <field name="machine_print_width"/>
+                            <field name="machine_color_count"/>
+                            <field name="distortion"/>
+                            <field name="machine_notes"/>
+                            <field name="product_variant_id" invisible="1"/>
+                            <field name="project_type" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="delivery_city" widget="radio" options="{'horizontal': true}"/>
+                            <field name="print_side" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type != 'label'"/>
+                            <field name="displacement_type" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type != 'digital'"/>
+                            <field name="displacement_value_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="(displacement_type not in ['gradual', 'serial'] or project_type != 'digital')"/>
+                            <field name="lpi_line_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type in ['label', 'montage']"/>
+                            <field name="lpi_value"
+                                   invisible="project_type not in ['label', 'montage']"/>
+                            <field name="microdot" invisible="project_type != 'digital'"/>
+                            <field name="logo" invisible="project_type == 'label'"/>
+                            <field name="prova" invisible="project_type != 'montage'"/>
+                            <field name="silicon" invisible="project_type != 'montage'"/>
+                            <field name="cut_mask" invisible="project_type in ['montage', 'analog']"/>
+                            <field name="cut_line" invisible="project_type != 'digital'"/>
+                            <field name="separation"/>
+                            <field name="cromalin" invisible="project_type in ['label', 'montage']"/>
+                            <field name="web_guide"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="acetate_height" invisible="project_type != 'montage'"/>
+                            <field name="edge_bead_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type != 'montage'"/>
+                            <field name="machine_lpi_line_ids" invisible="1"/>
+                            <field name="machine_product_variant_line_ids" invisible="1"/>
+                            <field name="machine_cylinder_line_ids" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Order Notes" name="order_notes"
+                           invisible="(not machine_id or display_type)">
+                        <field name="customer_notes" options="{'collaborative': true, 'resizable': false}"
+                               placeholder="Customer Notes..."/>
+                    </group>
+                </form>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_sale_order_stock_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.sale.order.stock.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='route_ids']" position="attributes">
+                <attribute name="invisible">machine_id</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_re_order_sale_orders_server" model="ir.actions.server">
+        <field name="name">Re-order</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sale_reorder()</field>
+    </record>
+</odoo>

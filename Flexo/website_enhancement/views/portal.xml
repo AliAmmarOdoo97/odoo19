@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_enhancement_portal_my_home_layout" inherit_id="portal.portal_my_home"
+              name="Portal Layout Inherit">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="before">
+            <div class="row banner-row">
+                <center>
+                    <h1 class="mt-5 slidein">How can we help ...</h1>
+                    <div class="col-4 mt-5">
+                        <t t-call="website.website_search_box_input" t-if="not request.env.user.show_tasks_as_vendor">
+                            <t t-set="_form_classes" t-valuef=""/>
+                            <t t-set="search_type" t-valuef="all"/>
+                            <t t-set="action" t-valuef="/website/search"/>
+                            <t t-set="display_description" t-value="'false'"/>
+                        </t>
+                    </div>
+                </center>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="website_enhancement_portal_searchbar" inherit_id="portal.portal_searchbar"
+              name="Portal Search Bar Inherit">
+        <xpath expr="//nav" position="replace">
+            <div class="row col-12 bg-white rounded mb-2 mt-3 text-start" style="margin-left:0px!important">
+                <div class="col-6">
+                    <t t-if="breadcrumbs_searchbar">
+                        <t t-call="portal.portal_breadcrumbs"/>
+                    </t>
+                    <span t-else="" class="navbar-brand mb-0 h1 me-auto" t-esc="title or 'No title'"/>
+                </div>
+            </div>
+            <nav t-attf-class="navbar navbar-expand-lg mb-3 mt-3 p-0 h-100">
+                <div class="row collapse navbar-collapse show">
+                    <div class="col-4">
+                        <form t-if="searchbar_inputs" class="o_portal_search_panel col-12 rounded">
+                            <div class="input-group w-100">
+                                <button type="button" class="btn btn-secondary dropdown-toggle"
+                                        data-bs-toggle="dropdown"/>
+                                <div class="dropdown-menu" role="menu">
+                                    <t t-foreach="searchbar_inputs" t-as="input">
+                                        <a t-att-href="'#' + input_value['input']"
+                                           t-attf-class="dropdown-item#{search_in == input_value['input'] and ' active' or ''}">
+                                            <span t-out="input_value['label']"/>
+                                        </a>
+                                    </t>
+                                </div>
+                                <input type="search" class="form-control" placeholder="Search" t-att-value="search"
+                                       name="search"/>
+                                <button id="searching_btn" class="btn btn-secondary" type="submit">
+                                    <span class="fa fa-search"/>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-2" t-if="searchbar_sortings">
+                        <center>
+                            <div class="row btn-group col-10">
+                                <button id="portal_searchbar_sortby" data-bs-toggle="dropdown"
+                                        class="btn btn-light dropdown-toggle text-dark">
+                                    <i class="me-1 fa fa-sort"/>
+                                    <span class="small me-1 navbar-text">Sort by</span>
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="portal_searchbar_sortby">
+                                    <t t-foreach="searchbar_sortings" t-as="option">
+                                        <a t-att-href="request.httprequest.path + '?' + keep_query('*', sortby=option)"
+                                           t-attf-class="dropdown-item#{sortby == option and ' active' or ''}">
+                                            <span t-esc="searchbar_sortings[option].get('label')"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </center>
+                    </div>
+                    <div class="col-2" t-if="searchbar_filters">
+                        <center>
+                            <div class="btn-group col-10">
+                                <button id="portal_searchbar_filters" data-bs-toggle="dropdown"
+                                        class="btn btn-light dropdown-toggle text-dark">
+                                    <i class="me-1 fa fa-filter"/>
+                                    <span class="small me-1 navbar-text">Filter by</span>
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="portal_searchbar_filters">
+                                    <t t-foreach="searchbar_filters" t-as="option">
+                                        <a t-att-href="default_url + '?' + keep_query('*', filterby=option)"
+                                           t-attf-class="dropdown-item#{filterby == option and ' active' or ''}">
+                                            <span t-esc="searchbar_filters[option].get('label')"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </center>
+                    </div>
+                    <div class="col-2" t-if="searchbar_groupby">
+                        <center>
+                            <div class="btn-group col-10">
+                                <button id="portal_searchbar_groupby" data-bs-toggle="dropdown"
+                                        class="btn btn-light dropdown-toggle text-dark">
+                                    <i class="me-1 oi oi-group"/>
+                                    <span class="small me-1 navbar-text">Group by</span>
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="portal_searchbar_groupby">
+                                    <t t-foreach="searchbar_groupby" t-as="option">
+                                        <a t-att-href="default_url + '?' + keep_query('*', groupby=option)"
+                                           t-attf-class="dropdown-item#{groupby == option and ' active' or ''}">
+                                            <span t-esc="searchbar_groupby[option].get('label')"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </center>
+                    </div>
+                    <div class="col-2" t-if="default_url == '/my/tasks' and not request.env.user.show_tasks_as_vendor">
+                        <table>
+                            <tr>
+                                <td>
+                                    <form action="/my/quotes/create" class="form-inline">
+                                        <button class="btn btn-success text-light">
+                                            <i class="me-1 fa fa-plus"/>
+                                            <span class="small me-1 navbar-text">New</span>
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form action="/my/tasks/print_main" class="form-inline">
+                                        <button class="btn btn-primary text-light">
+                                            <i class="me-1 fa fa-print"/>
+                                            <span class="small me-1 navbar-text">Print</span>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </nav>
+        </xpath>
+    </template>
+
+    <template id="website_enhancement_portal_my_home_inherit" inherit_id="portal.portal_my_home"
+              name="My Portal Inherit">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="attributes">
+            <attribute name="style">display: none !important</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="inside">
+            <div class="container row mt-5">
+                    <t t-if="request.env.user.orders_access">
+                        <div class="col-md-4 mb-3">
+                            <a href="/my/quotes/create" style="text-decoration: none;">
+                                <div class="col">
+                                    <div class="card h-150">
+                                        <center>
+                                            <img src="/website_enhancement/static/images/icons/icon-1.png"
+                                                 class="card-img-top mt-3" style="width: 55px;" alt="Icon"/>
+                                            <div class="card-body">
+                                                <h5 class="card-title">NEW ORDER</h5>
+                                                <p class="card-text">Description</p>
+                                            </div>
+                                        </center>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </t>
+                    <div class="col-md-4 mb-3">
+                        <a href="/my/tasks" style="text-decoration: none;">
+                            <div class="col">
+                                <div class="card h-150">
+                                    <center>
+                                        <img src="/website_enhancement/static/images/icons/icon-5.png"
+                                             class="card-img-top mt-3" style="width: 55px;" alt="Icon"/>
+                                        <div class="card-body">
+                                            <h5 class="card-title">ORDERS</h5>
+                                            <p class="card-text">Description</p>
+                                        </div>
+                                    </center>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <t t-if="request.env.user.shipments_access">
+                        <div class="col-md-4 mb-3">
+                            <a href="/my/shipments" style="text-decoration: none;">
+                                <div class="col">
+                                    <div class="card h-150">
+                                        <center>
+                                            <img src="/website_enhancement/static/images/icons/icon-5.png"
+                                                 class="card-img-top mt-3" style="width: 55px;" alt="Icon"/>
+                                            <div class="card-body">
+                                                <h5 class="card-title">SHIPMENTS</h5>
+                                                <p class="card-text">Description</p>
+                                            </div>
+                                        </center>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </t>
+                    <t t-if="request.env.user.invoices_access">
+                        <div class="col-md-4 mb-3">
+                            <a href="/my/invoices" style="text-decoration: none;">
+                                <div class="col">
+                                    <div class="card h-150">
+                                        <center>
+                                            <img src="/website_enhancement/static/images/icons/icon-4.png"
+                                                 class="card-img-top mt-3" style="width: 55px;" alt="Icon"/>
+                                            <div class="card-body">
+                                                <h5 class="card-title">INVOICES</h5>
+                                                <p class="card-text">Description</p>
+                                            </div>
+                                        </center>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </t>
+                    <div class="col-md-4 mb-3" t-if="request.env.user.account_statements_access">
+                        <a href="/my/account_statements" style="text-decoration: none;">
+                            <div class="col">
+                                <div class="card h-150">
+                                    <center>
+                                        <img src="/website_enhancement/static/images/icons/icon-2.png"
+                                             class="card-img-top mt-3" style="width: 55px;" alt="Icon"/>
+                                        <div class="card-body">
+                                            <h5 class="card-title">ACCOUNT STATEMENTS</h5>
+                                            <p class="card-text">Description</p>
+                                        </div>
+                                    </center>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+        </xpath>
+    </template>
+
+    <template id="portal_my_stock_picking_batches_tabs"
+              inherit_id="customize_flexo.portal_my_stock_picking_batches"
+              name="Shipments Tabs">
+        <xpath expr="//t[@t-if='not picking_batches']" position="before">
+            <ul class="custom_tabs test" id="shipments_status_tabs">
+                <t t-set="number_batches" t-value="len(picking_batches) if picking_batches else 0"/>
+                <li draggable="true" ondragend="dragEnd()" ondragover="dragOver(event)"
+                    ondragstart="dragStart(event)" class="tab-item test" role="presentation">
+                    <a data-stage="all" t-attf-href="/my/shipments?{{ keep_query('*', stage='all') }}"
+                       t-attf-class="custom_tab_link" t-attf-id="tab-all">All
+                        <t t-if="stage == 'all'">(<t t-esc="number_batches"/>)</t>
+                    </a>
+                </li>
+                <li draggable="true" ondragend="dragEnd()" ondragover="dragOver(event)"
+                    ondragstart="dragStart(event)" class="tab-item test" role="presentation">
+                    <a data-stage="under_shipment"
+                       t-attf-href="/my/shipments?{{ keep_query('*', stage='under_shipment') }}"
+                       t-attf-class="custom_tab_link" t-attf-id="tab-under_shipment">Under Shipment
+                        <t t-if="stage == 'under_shipment'">(<t t-esc="number_batches"/>)</t>
+                    </a>
+                </li>
+                <li draggable="true" ondragend="dragEnd()" ondragover="dragOver(event)"
+                    ondragstart="dragStart(event)" class="tab-item test" role="presentation">
+                    <a data-stage="sent"
+                       t-attf-href="/my/shipments?{{ keep_query('*', stage='sent') }}"
+                       t-attf-class="custom_tab_link" t-attf-id="tab-sent">Sent
+                        <t t-if="stage == 'sent'">(<t t-esc="number_batches"/>)</t>
+                    </a>
+                </li>
+                <li draggable="true" ondragend="dragEnd()" ondragover="dragOver(event)"
+                    ondragstart="dragStart(event)" class="tab-item test" role="presentation">
+                    <a data-stage="cancel"
+                       t-attf-href="/my/shipments?{{ keep_query('*', stage='cancel') }}"
+                       t-attf-class="custom_tab_link" t-attf-id="tab-cancelled">Canceled
+                        <t t-if="stage == 'cancel'">(<t t-esc="number_batches"/>)</t>
+                    </a>
+                </li>
+            </ul>
+            <script src="/website_enhancement/static/src/js/handle_active.js"/>
+        </xpath>
+    </template>
+
+    <template id="tasks_custom_tabs" inherit_id="project.portal_my_tasks" name="Custom Tabs">
+        <xpath expr="//t[@t-if='not grouped_tasks']" position="before">
+            <t t-set="task_status" t-value="request.env['project.task.stage'].search([]).get_all_stages()"/>
+            <t t-if="task_status">
+                <ul class="custom_tabs test" id="task_status_tabs">
+                    <t t-foreach="task_status" t-as="status">
+                        <li draggable="true" ondragend="dragEnd()" ondragover="dragOver(event)"
+                            ondragstart="dragStart(event)" class="tab-item test" role="presentation">
+                            <a t-attf-data-stage="#{status.key}"
+                               t-attf-href="/my/tasks?{{ keep_query('*', stage=status.key) }}"
+                               t-attf-class="custom_tab_link" t-attf-id="tab-#{status.id}">
+                                <t t-if="grouped_tasks">
+                                    <t t-set="number_tasks" t-value="0"/>
+                                    <t t-foreach="grouped_tasks" t-as="tasks">
+                                        <t t-set="number_tasks" t-value="number_tasks + len(tasks)"/>
+                                    </t>
+                                </t>
+                                <t t-esc="status.name"/>
+                                <t t-if="stage == status.key">(<t t-esc="number_tasks"/>)</t>
+                            </a>
+                        </li>
+                    </t>
+                </ul>
+                <script src="/website_enhancement/static/src/js/handle_active.js"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_tasks_list_website_enhancement"
+              inherit_id="customize_flexo.portal_tasks_list_flexo"
+              name="Portal: My Tasks with Website Enhancement">
+        <xpath expr="//td[@t-if=&quot;groupby != 'stage_id'&quot;]/span" position="replace">
+            <t t-set="current_stage"
+               t-value="request.env['project.task.stage'].search([('key', '=', stage)], limit=1)"/>
+            <t t-if="current_stage and current_stage.all_stage">
+                <t t-set="task_stage"
+                   t-value="request.env['project.task.stage'].search([('id', '!=', current_stage.id), ('stage_ids', 'in', task.stage_id.ids)], limit=1)"/>
+                <span t-attf-class="badge #{'text-bg-primary' if task.stage_id.fold else 'text-bg-light'}"
+                      title="Current stage of the task" t-esc="task_stage.name"/>
+            </t>
+            <t t-else="">
+                <span t-attf-class="badge #{'text-bg-primary' if task.stage_id.fold else 'text-bg-light'}"
+                      title="Current stage of the task" t-esc="task.stage_id.name"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

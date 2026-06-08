@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_stage_time_tracking_edit_task_type_form" model="ir.ui.view">
+        <field name="name">view.task.stage.time.tracking.edit.task.type.form</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="time_tracking"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

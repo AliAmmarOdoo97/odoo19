@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <record id="purchase_order_view_tree_inherit_create_invoice_purchase_only" model="ir.ui.view">
+            <field name="name">purchase.order.view.form.create.invoice.purchase_only</field>
+            <field name="model">purchase.order</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//header" position="inside">
+                    <button name="action_create_invoice_purchase_only"
+                            type="object"
+                            string="Create Bills"
+                            invisible="state != 'purchase'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

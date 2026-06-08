@@ -1,0 +1,23 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shopping cart -->
+  <circle cx="60" cy="60" r="55" fill="#E0F7FA"/>
+  
+  <!-- Cart body -->
+  <rect x="35" y="45" width="50" height="35" rx="3" fill="white" stroke="#20B0A5" stroke-width="3"/>
+  
+  <!-- Cart handle -->
+  <path d="M30 45L35 30H85L80 45" stroke="#20B0A5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Cart wheels -->
+  <circle cx="45" cy="85" r="5" fill="#20B0A5"/>
+  <circle cx="75" cy="85" r="5" fill="#20B0A5"/>
+  
+  <!-- Shopping items in cart -->
+  <rect x="42" y="52" width="12" height="18" rx="2" fill="#20B0A5" opacity="0.6"/>
+  <rect x="58" y="48" width="12" height="22" rx="2" fill="#20B0A5" opacity="0.8"/>
+  <rect x="74" y="55" width="8" height="15" rx="2" fill="#20B0A5" opacity="0.7"/>
+  
+  <!-- Price tag accent -->
+  <path d="M70 35L75 30L80 35L75 40L70 35Z" fill="#20B0A5"/>
+  <circle cx="75" cy="35" r="2" fill="white"/>
+</svg>

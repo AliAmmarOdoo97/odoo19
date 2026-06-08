@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Partner Form View to Modify it -->
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">Task image in res partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="customize_flexo.view_customize_flexo_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="after">
+                <field name="main_logo_document_id" options="{'no_open':True,'no_create':True}"
+                       invisible="not customer_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <template id="demo_image_report_document">
+        <style type="text/css">
+            body {
+            padding: 0 !important;
+            }
+            table { border-collapse: collapse; }
+            td , th, tr {
+            border: 0px ;
+            text-align: center;
+            white-space: nowrap;
+            }
+            td {
+            padding: 0.13rem !important;
+            text-align: left;
+            }
+            table, tbody {
+            border: 0px !important;
+            }
+            .info {color: #07748a;text-transform: uppercase;font-weight: bold;}
+            span{color: black;}
+            ul &gt; li {
+            display: inline-block;
+            }
+        </style>
+
+        <div class="page">
+            <div style="position: absolute; top: 3%; right: 36px; width: 744px !important; z-index: 100;">
+                <img style="width:100%;" t-if="task.main_image" t-att-src="image_data_uri(task.main_image)"
+                     alt="Not found"/>
+            </div>
+
+            <img t-attf-src="data:image/png;base64,{{task.partner_id.main_logo_document_id.datas}}"
+                 style="position: absolute; top: 0; left: 0; width: 99.9% !important; max-width: 100% !important;"/>
+
+            <img style="position: absolute; top: 585px!important; right: 40px; width:120px;"
+                 t-attf-src="data:image/png;base64,{{task.generate_qrcode_portal_task()}}"/>
+
+            <table style="width:70%; margin-left:21px; position: absolute; left: 35px; top: 585px;">
+                <tbody t-if="task.project_type == 'analog'">
+                    <tr class="info">
+                        <td style="border-left: none;">CUSTOMER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <t t-if="task.sub_customer_id">
+                                <span t-field="task.sub_customer_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="task.partner_id"/>
+                            </t>
+                        </td>
+
+                        <td>THICKNESS</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.machine_thickness_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB DATE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-esc="task.create_date.date()"/>
+                        </td>
+
+                        <td>JOB SIZE</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-field="task.width_mm"/>
+                            <span style="font-size:12px">x</span>
+                            <span t-field="task.height_mm"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB NAME</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_name"/>
+                        </td>
+
+                        <td>PRINT SIDE</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-field="task.print_side"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB CODE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_code"/>
+                        </td>
+
+                        <td>TOTAL CM</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="int(task.total_cm)"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;border-bottom: none;margin-top:-15px!important">COLORS (<t
+                                t-esc="task.color_count"/>)
+                        </td>
+                        <td class="text-left" style="margin-top:-15px!important">:</td>
+                        <td class="text-left" colspan="5"
+                            style="border-right: none;border-left: none;border-bottom: none;margin:0px;padding:0px">
+                            <ul style="display: inline-block;margin:0px;padding:0px">
+                                <t t-foreach="task.color_line_ids.filtered(lambda cl: cl.is_checked)" t-as="color_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{color_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="color_line.color_id"/>
+                                    </li>
+                                </t>
+
+                                <t t-foreach="task.pantone_line_ids" t-as="pantone_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{pantone_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="pantone_line.color_id"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody t-if="task.project_type == 'montage'">
+                    <tr class="info">
+                        <td style="border-left: none;">CUSTOMER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <t t-if="task.sub_customer_id">
+                                <span t-field="task.sub_customer_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="task.partner_id"/>
+                            </t>
+                        </td>
+
+                        <td>THICKNESS</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.machine_thickness_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB DATE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-esc="task.create_date.date()"/>
+                        </td>
+
+                        <td>MAT. SIZE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-esc="int(task.length_mm)"/>
+                            <span style="font-size:12px">x</span>
+                            <span t-esc="int(task.width_mm)"/>
+                            <span style="font-size:12px">x</span>
+                            <span t-esc="int(task.height_mm)"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB NAME</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_name"/>
+                        </td>
+
+                        <td>MAT. COLOR</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-field="task.material_color"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB CODE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_code"/>
+                        </td>
+
+                        <td>TOTAL CM</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="int(task.total_cm)"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;border-bottom: none;margin-top:-15px!important">COLORS (<t
+                                t-esc="task.color_count"/>)
+                        </td>
+                        <td class="text-left" style="margin-top:-15px!important">:</td>
+                        <td class="text-left" colspan="5"
+                            style="border-right: none;border-left: none;border-bottom: none;margin:0px;padding:0px">
+                            <ul style="display: inline-block;margin:0px;padding:0px">
+                                <t t-foreach="task.color_line_ids.filtered(lambda cl: cl.is_checked)" t-as="color_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{color_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="color_line.color_id"/>
+                                    </li>
+                                </t>
+
+                                <t t-foreach="task.pantone_line_ids" t-as="pantone_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{pantone_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="pantone_line.color_id"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody t-if="task.project_type == 'digital'">
+                    <tr class="info">
+                        <td style="border-left: none;">CUSTOMER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <t t-if="task.sub_customer_id">
+                                <span t-field="task.sub_customer_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="task.partner_id"/>
+                            </t>
+                        </td>
+
+                        <td>THICKNESS</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.machine_thickness_id.name"/>
+                        </td>
+
+                        <td>PRINT SIDE</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-field="task.print_side"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB DATE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-esc="task.create_date.date()"/>
+                        </td>
+
+                        <td>FULL WIDTH</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.print_width"/>
+                        </td>
+
+                        <td>PLATE KIND</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="task.product_variant_line_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB NAME</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_name"/>
+                        </td>
+
+                        <td>CYLINDER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.cylinder_id"/>
+                        </td>
+
+                        <td>TRAM/LPI</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <t t-if="task.project_type not in ['label','montage']">
+                                <span t-field="task.lpi_line_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="task.lpi_value"/>
+                            </t>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB CODE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_code"/>
+                        </td>
+
+                        <td>MATERIAL SIZE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.print_material_size"/>
+                        </td>
+
+                        <td>TOTAL CM</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="int(task.total_cm)"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;border-bottom: none;margin-top:-15px!important">COLORS (<t
+                                t-esc="task.color_count"/>)
+                        </td>
+                        <td class="text-left" style="margin-top:-15px!important">:</td>
+                        <td class="text-left" colspan="7"
+                            style="border-right: none;border-left: none;border-bottom: none;margin:0px;padding:0px">
+                            <ul style="display: inline-block;margin:0px;padding:0px">
+                                <t t-foreach="task.color_line_ids.filtered(lambda cl: cl.is_checked)" t-as="color_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{color_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="color_line.color_id"/>
+                                    </li>
+                                </t>
+
+                                <t t-foreach="task.pantone_line_ids" t-as="pantone_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{pantone_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="pantone_line.color_id"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+
+                <tbody t-if="task.project_type == 'label'">
+                    <tr class="info">
+                        <td style="border-left: none;">CUSTOMER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <t t-if="task.sub_customer_id">
+                                <span t-field="task.sub_customer_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="task.partner_id"/>
+                            </t>
+                        </td>
+
+                        <td>THICKNESS</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.machine_thickness_id.name"/>
+                        </td>
+
+                        <td>PRINT SIDE</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-field="task.print_side"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB DATE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-esc="task.create_date.date()"/>
+                        </td>
+
+                        <td>FULL WIDTH</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.print_width"/>
+                        </td>
+
+                        <td>PLATE KIND</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="task.product_variant_line_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB NAME</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_name"/>
+                        </td>
+
+                        <td>CYLINDER</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.cylinder_id"/>
+                        </td>
+
+                        <td>TRAM/LPI</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <t t-if="task.project_type not in ['label','montage']">
+                                <span t-field="task.lpi_line_id"/>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="task.lpi_value"/>
+                            </t>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;">JOB CODE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.job_code"/>
+                        </td>
+
+                        <td>MATERIAL SIZE</td>
+                        <td class="text-left">:</td>
+                        <td>
+                            <span t-field="task.print_material_size"/>
+                        </td>
+
+                        <td>TOTAL CM</td>
+                        <td class="text-left">:</td>
+                        <td style="border-right: none;">
+                            <span t-esc="int(task.total_cm)"/>
+                        </td>
+                    </tr>
+
+                    <tr class="info">
+                        <td style="border-left: none;border-bottom: none;margin-top:-15px!important">COLORS (<t
+                                t-esc="task.color_count"/>)
+                        </td>
+                        <td class="text-left" style="margin-top:-15px!important">:</td>
+                        <td class="text-left" colspan="7"
+                            style="border-right: none;border-left: none;border-bottom: none;margin:0px;padding:0px">
+                            <ul style="display: inline-block;margin:0px;padding:0px">
+                                <t t-foreach="task.color_line_ids.filtered(lambda cl: cl.is_checked)" t-as="color_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{color_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="color_line.color_id"/>
+                                    </li>
+                                </t>
+
+                                <t t-foreach="task.pantone_line_ids" t-as="pantone_line">
+                                    <li>
+                                        <span t-attf-style="width: 15px;height: 15px;display: inline-block;box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.9) 0px 0px 0px 1px;border-radius: 8px;margin: 0 10px;white-space: nowrap;background:{{pantone_line.color_value}}"/>
+                                    </li>
+                                    <li>
+                                        <span t-field="pantone_line.color_id"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <template id="demo_image_report_layout">
+        <div class="article"
+             t-att-data-oe-model="task and task._name"
+             t-att-data-oe-id="task and task.id"
+             t-att-data-oe-lang="task and task.env.context.get('lang')">
+            <main>
+                <t t-out="0"/>
+            </main>
+        </div>
+    </template>
+
+    <template id="demo_image_report">
+        <t t-foreach="docs" t-as="task">
+            <t t-call="web.html_container">
+                <t t-call="image_in_pdf_report.demo_image_report_layout">
+                    <t t-call="image_in_pdf_report.demo_image_report_document"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_print_pdf_with_image" model="report.paperformat">
+        <field name="name">Print Main in pdf</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_print_pdf_with_image" model="ir.actions.report">
+        <field name="name">Print Main in pdf</field>
+        <field name="model">project.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">image_in_pdf_report.demo_image_report</field>
+        <field name="report_file">image_in_pdf_report.demo_image_report</field>
+        <field name="print_report_name">(object.job_code or 'Main Image').replace('/','')</field>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="image_in_pdf_report.paperformat_print_pdf_with_image"/>
+    </record>
+</odoo>

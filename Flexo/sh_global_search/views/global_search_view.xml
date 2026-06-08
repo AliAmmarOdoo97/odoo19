@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sh_enable_menu_search_res_config_settings" model="ir.ui.view">
+            <field name="name">enable.menu.search</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//app[@name='general_settings']" position="inside">
+                    <block title="Global Search" name="sh_global_search_settings">
+                        <setting id="sh_enable_menu_search_setting" string="Enable Menu Global Search" help="Show the global search box in the menu bar for internal users.">
+                            <field name="enable_menu_search"/>
+                        </setting>
+                        <setting id="sh_start_search_after_letter_setting" string="Search start after N letters" help="If you enter 3, search starts after 3 characters. If 0 or 1, search starts from the first letter.">
+                            <field name="start_search_after_letter"/>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sh_o2m_global_search_form" model="ir.ui.view">
+            <field name="name">sh.dynamic.action.fields.form</field>
+            <field name="model">global.search.fields</field>
+            <field name="arch" type="xml">
+                <form string="Global Search O2M Action">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="related_model_id" readonly="1" />
+                                <field name="model_id" invisible="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Fields">
+                                <field name="field_ids">
+                                    <list editable="bottom">
+                                        <field name="sequence" widget="handle" />
+                                        <field name="field_id" options="{'no_create':True,'no_create_edit':True}" required="1" domain="[('model_id','=',parent.model_id)]" />
+                                        <field name="model_id" invisible="1" />
+                                        <field name="related_model_id" />
+                                        <field name="name" />
+                                        <field name="ttype" />
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="sh_m2o_global_search_form" model="ir.ui.view">
+            <field name="name">sh.global.search.fields.form</field>
+            <field name="model">global.search.fields</field>
+            <field name="arch" type="xml">
+                <form string="Global Search M2O Action">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="related_model_id" readonly="1" />
+                                <field name="model_id" invisible="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Fields">
+                                <field name="field_ids">
+                                    <list editable="bottom">
+                                        <field name="sequence" widget="handle" />
+                                        <field
+                                            name="field_id"
+                                            options="{'no_create':True,'no_create_edit':True}"
+                                            required="1"
+                                            domain="[('model_id','=',parent.model_id),('ttype','in',['many2one','char','boolean','date','datetime','text','float','integer','selection','monetary'])]"
+                                        />
+                                        <field name="name" />
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="sh_o2m_dynamic_action_form" model="ir.ui.view">
+            <field name="name">sh.dynamic.action.fields.form</field>
+            <field name="model">global.search</field>
+            <field name="arch" type="xml">
+                <form string="Global Search Configuration">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="model_id" />
+                                <field name="main_field_id" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Fields">
+                                <field name="global_field_ids">
+                                    <list editable="bottom">
+                                        <field name="sequence" widget="handle" />
+                                        <field name="field_id" options="{'no_create':True,'no_create_edit':True}" required="1" domain="[('model_id','=',parent.model_id)]" />
+                                        <field name="related_model_id" />
+                                        <field name="name" />
+                                        <field name="ttype" />
+                                        <field name="model_id" invisible="1" />
+                                        <button name="sh_o2m_dynamic_action_action" string="Open Relation Fields" type="object" icon="fa-list" invisible="ttype not in ['one2many']" options='{"warn": true}' />
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="sh_dynamic_action_tree" model="ir.ui.view">
+            <field name="name">sh.dynamic.action.tree</field>
+            <field name="model">global.search</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="model_id" />
+                </list>
+            </field>
+        </record>
+        <record id="sh_dynamic_action_action" model="ir.actions.act_window">
+            <field name="name">Global Search Configuration</field>
+            <field name="res_model">global.search</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="sh_dynamic_action_action_menu" name="Global Search Configuration" sequence="15" action="sh_dynamic_action_action" web_icon="sh_global_search,static/description/icon.png" groups="sh_global_search.group_global_search" />
+    </data>
+</odoo>

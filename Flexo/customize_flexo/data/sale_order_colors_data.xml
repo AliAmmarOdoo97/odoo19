@@ -1,0 +1,24 @@
+<odoo>
+    <data noupdate="1">
+        <record id="sale_order_color_c" model="sale.order.color">
+            <field name="name">C</field>
+            <field name="value">#00a5eb;</field>
+        </record>
+        <record id="sale_order_color_m" model="sale.order.color">
+            <field name="name">M</field>
+            <field name="value">#e20075;</field>
+        </record>
+        <record id="sale_order_color_y" model="sale.order.color">
+            <field name="name">Y</field>
+            <field name="value">#f8f400;</field>
+        </record>
+        <record id="sale_order_color_k" model="sale.order.color">
+            <field name="name">K</field>
+            <field name="value">#000000;</field>
+        </record>
+        <record id="sale_order_color_w" model="sale.order.color">
+            <field name="name">W</field>
+            <field name="value">#ffffff;</field>
+        </record>
+    </data>
+</odoo>

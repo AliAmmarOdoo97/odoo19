@@ -1,0 +1,142 @@
+<odoo>
+    <template id="report_customize_flexo_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='origin']" position="replace"/>
+        <xpath expr="//div[@name='customer_code']" position="replace"/>
+
+        <xpath expr="//div[@name='due_date']" position="after">
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.job_code" name="job_code">
+                <strong>Job Code:</strong>
+                <p class="m-0" t-field="o.job_code"/>
+            </div>
+
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.job_name" name="job_name">
+                <strong>Job Name:</strong>
+                <p class="m-0" t-field="o.job_name"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//t[@t-set='display_discount']" position="before">
+            <t t-if="o.job_code">
+                <t t-set="invoice_lines"
+                   t-value="o.invoice_line_ids.filtered(lambda l:not l.sale_line_ids.machine_id)"/>
+            </t>
+            <t t-else="">
+                <t t-set="invoice_lines" t-value="o.invoice_line_ids"/>
+            </t>
+            <t t-set="display_discount" t-value="any(l.discount for l in o.invoice_line_ids)"/>
+            <t t-set="display_taxes" t-value="any(l.tax_ids for l in invoice_lines)"/>
+        </xpath>
+
+        <xpath expr="//t[@t-set='display_discount']" position="attributes">
+            <attribute name="t-value">any(l.discount for l in invoice_lines)</attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-set='lines']" position="attributes">
+            <attribute name="t-value">invoice_lines.sorted(key=lambda l: (-l.sequence, l.date,
+                l.move_name,-l.id),reverse=True)
+            </attribute>
+        </xpath>
+
+        <xpath expr="//th[@name='th_taxes']" position="attributes">
+            <attribute name="t-if">display_taxes</attribute>
+        </xpath>
+
+        <xpath expr="//span[@id='line_tax_ids']/.." position="attributes">
+            <attribute name="t-if">display_taxes</attribute>
+        </xpath>
+
+        <xpath expr="//td[hasclass('o_price_total')]" position="replace">
+            <td class="text-end o_price_total">
+                <t t-if="o.partner_id.invoice_without_currency_symbol">
+                    <span class="text-nowrap" t-field="line.price_subtotal"
+                          t-options="{'widget': 'float', 'precision': 2}"
+                          groups="account.group_show_line_subtotals_tax_excluded"/>
+                    <span class="text-nowrap" t-field="line.price_total" t-options="{'widget': 'float', 'precision': 2}"
+                          groups="account.group_show_line_subtotals_tax_included"/>
+                </t>
+                <t t-else="">
+                    <span class="text-nowrap" t-field="line.price_subtotal"
+                          groups="account.group_show_line_subtotals_tax_excluded"/>
+                    <span class="text-nowrap" t-field="line.price_total"
+                          groups="account.group_show_line_subtotals_tax_included"/>
+                </t>
+            </td>
+        </xpath>
+
+        <xpath expr="//t[@t-call='account.document_tax_totals']" position="replace">
+            <t t-if="o.partner_id.invoice_without_currency_symbol">
+                <t t-call="customize_flexo.document_tax_totals_without_currency_symbol"/>
+            </t>
+            <t t-else="">
+                <t t-call="account.document_tax_totals"/>
+            </t>
+        </xpath>
+    </template>
+
+
+    <template id="document_tax_totals_without_currency_symbol">
+        <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
+            <tr class="border-black o_subtotal">
+                <td>
+                    <strong t-esc="subtotal['name']"/>
+                </td>
+
+                <td class="text-end">
+                    <span t-att-class="oe_subtotal_footer_separator"
+                          t-esc="subtotal['amount']" t-options="{'widget': 'float', 'precision': 2}"/>
+                </td>
+            </tr>
+
+            <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
+            <t t-call="customize_flexo.tax_groups_totals_without_currency_symbol"/>
+        </t>
+
+        <t t-if="'rounding_amount' in tax_totals and tax_totals['rounding_amount'] != 0">
+            <td>Rounding</td>
+            <td class="text-end">
+                <span t-esc="tax_totals['rounding_amount']" t-options="{'widget': 'float', 'precision': 2}"/>
+            </td>
+        </t>
+
+        <!--Total amount with all taxes-->
+        <tr class="border-black o_total">
+            <td>
+                <strong>Total</strong>
+            </td>
+            <td class="text-end">
+                <span t-esc="tax_totals['amount_total_rounded']" t-options="{'widget': 'float', 'precision': 2}"
+                      t-if="'amount_total_rounded' in tax_totals"/>
+                <span t-esc="tax_totals['amount_total']" t-options="{'widget': 'float', 'precision': 2}" t-else=""/>
+            </td>
+        </tr>
+    </template>
+
+    <template id="tax_groups_totals_without_currency_symbol">
+        <t t-foreach="tax_totals['groups_by_subtotal'][subtotal_to_show]" t-as="amount_by_group">
+            <tr>
+                <t t-if="tax_totals['display_tax_base']">
+                    <td>
+                        <span t-esc="amount_by_group['tax_group_name']"/>
+                        <span class="text-nowrap">on
+                            <t t-esc="amount_by_group['tax_group_base_amount']"
+                               t-options="{'widget': 'float', 'precision': 2}"/>
+                        </span>
+                    </td>
+                    <td class="text-end o_price_total">
+                        <span class="text-nowrap" t-esc="amount_by_group['tax_group_amount']"
+                              t-options="{'widget': 'float', 'precision': 2}"/>
+                    </td>
+                </t>
+                <t t-else="">
+                    <td>
+                        <span class="text-nowrap" t-esc="amount_by_group['tax_group_name']"/>
+                    </td>
+                    <td class="text-end o_price_total">
+                        <span class="text-nowrap" t-esc="amount_by_group['tax_group_amount']"
+                              t-options="{'widget': 'float', 'precision': 2}"/>
+                    </td>
+                </t>
+            </tr>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_task_type_time_tracking_form" model="ir.ui.view">
+        <field name="name">view.project.task.type.time.tracking.form</field>
+        <field name="model">project.task.type.time.tracking</field>
+        <field name="arch" type="xml">
+            <form string="Task Stage Time Tracking">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_stage_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="to_stage_id" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="duration_display"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stage_time_tracking_task_form" model="ir.ui.view">
+        <field name="name">view.stage.time.tracking.task.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra_info']" position="after">
+                <page name="stage_time_tracking" string="Time Tracking"
+                      groups="task_stage_time_tracking.group_manage_task_stage_time_tracking">
+                    <field name="stage_time_tracking_ids">
+                        <list string="Task Stage Time Tracking">
+                            <field name="from_stage_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="to_stage_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="start_date" optional="show"/>
+                            <field name="end_date" optional="show"/>
+                            <field name="duration_display" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

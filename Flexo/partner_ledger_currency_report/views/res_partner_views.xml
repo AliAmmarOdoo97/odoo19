@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_partner_ledger_currency_partner_form" model="ir.ui.view">
+        <field name="name">view.partner.ledger.currency.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        groups="account.group_account_invoice,account.group_account_readonly"
+                        class="oe_stat_button"
+                        icon="fa-pencil-square-o"
+                        name="open_partner_ledger_currency">
+                    <span class="o_stat_text">Partner Ledger Currency</span>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="#E0F7FA"/>
+  
+  <!-- Coffee cup -->
+  <path d="M35 50C35 45 37 42 40 42H80C83 42 85 45 85 50V70C85 75 80 80 75 80H45C40 80 35 75 35 70V50Z" fill="white" stroke="#20B0A5" stroke-width="3"/>
+  
+  <!-- Cup handle -->
+  <path d="M85 55C85 55 90 55 92 57C94 59 94 63 92 65C90 67 85 67 85 67" stroke="#20B0A5" stroke-width="3" stroke-linecap="round" fill="none"/>
+  
+  <!-- Coffee steam -->
+  <path d="M48 35C48 35 48 30 50 28C52 26 54 28 54 30" stroke="#20B0A5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M58 35C58 35 58 28 60 26C62 24 64 26 64 30" stroke="#20B0A5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M68 35C68 35 68 30 70 28C72 26 74 28 74 30" stroke="#20B0A5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  
+  <!-- Coffee level -->
+  <ellipse cx="60" cy="60" rx="22" ry="8" fill="#20B0A5" opacity="0.3"/>
+  
+  <!-- Plate/saucer -->
+  <ellipse cx="60" cy="82" rx="30" ry="6" fill="#20B0A5" opacity="0.5"/>
+  
+  <!-- Fork and knife crossed -->
+  <path d="M25 70L30 85M27 70L27 85M29 70L29 85" stroke="#20B0A5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 70L90 85M88 72L92 72" stroke="#20B0A5" stroke-width="2" stroke-linecap="round"/>
+</svg>

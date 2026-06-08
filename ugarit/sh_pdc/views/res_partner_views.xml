@@ -1,0 +1,29 @@
+<odoo>
+    <record id="view_sh_pdc_res_partner_form" model="ir.ui.view">
+        <field name="name">view.sh.pdc.res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pdc_payments"
+                        class="oe_stat_button"
+                        type="object"
+                        icon="fa-credit-card"
+                        invisible="pdc_count == 0"
+                        groups="account.group_account_invoice,account.group_account_readonly">
+                    <field name="pdc_count" widget="statinfo" string="PDC Payments"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='credit_limits']" position="after">
+                <group string="PDC Payments" name="pdc_payments"
+                       groups="account.group_account_invoice,account.group_account_readonly">
+                    <field name="total_outstanding_pdc"/>
+                </group>
+                <group string="Deposit Accounts" name="deposit_accounts" groups="account.group_account_readonly">
+                    <field name="deposit_receivable_account_id"/>
+                    <field name="deposit_payable_account_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

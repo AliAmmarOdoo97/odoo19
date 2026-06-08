@@ -1,0 +1,64 @@
+<odoo>
+    <template id="customer_reject_task_form" name="Reject Task">
+        <t t-call="web.frontend_layout">
+            <div class="container mb64" style="margin-top: 75px;">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h4>
+                                        <span>Reject</span>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <form string="Reject Form"
+                                  class="o_customer_reject_task_editor_form js_website_submit_form row" role="form"
+                                  method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <div class="form-group row form-field o_website_form_custom">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="reject_reason">Reason</label>
+                                    </div>
+                                    <div class="col-lg-7 col-md-8">
+                                        <textarea class="form-control o_wysiwyg_loader" name="reject_reason"
+                                                  required="required"/>
+                                    </div>
+
+                                </div>
+                                <div class="form-group row form-field o_website_form_custom">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="reject_reason_file">File</label>
+                                    </div>
+                                    <div class="col-lg-7 col-md-8">
+                                        <input name="reject_reason_file" class="form-control" type="file"/>
+                                    </div>
+                                </div>
+
+                                <p class="text-center" style="margin: 25px;">
+                                    <button type="submit" class="btn btn-primary">Apply</button>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="customer_approve_reject_task" name="Approve or Reject">
+        <t t-call="web.frontend_layout">
+            <div class="container pt-5">
+                <div class="oe_structure"/>
+                <div class="text-center mt-5 pt-5">
+                    <h3 class="d-inline" t-esc="message"/>
+                </div>
+                <div class="text-center">
+                    <a role="button" t-att-href="web_base_url" class="btn btn-primary my-5">Go back to Tasks</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_partner_ledger_currency_account_move_line_filter" model="ir.ui.view">
+        <field name="name">view.partner.ledger.currency.account.move.line.filter</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="currency_id" groups="base.group_multi_currency"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

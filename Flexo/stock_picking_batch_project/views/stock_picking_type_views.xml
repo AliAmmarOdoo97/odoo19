@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_stock_picking_batch_project_product_template_form" model="ir.ui.view">
+        <field name="name">view.stock.picking.batch.project.picking.type.form</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock_picking_batch.view_picking_type_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='batch_auto_confirm']" position="after">
+                <field name="create_task_batch_transfers"/>
+                <field name="project_batch_transfers_id" options="{'no_open':True,'no_create':True}"
+                       invisible="not create_task_batch_transfers" required="create_task_batch_transfers"/>
+                <field name="stage_task_batch_transfers_id" options="{'no_open':True,'no_create':True}"
+                       invisible="not create_task_batch_transfers" required="create_task_batch_transfers"/>
+                <field name="done_stage_task_batch_transfers_id" options="{'no_open':True,'no_create':True}"
+                       invisible="not create_task_batch_transfers" required="create_task_batch_transfers"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

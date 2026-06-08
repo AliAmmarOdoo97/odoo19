@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_change_product_variant_sale_task_form" model="ir.ui.view">
+        <field name="name">view.change.product.variant.sale.task.form</field>
+        <field name="model">change.product.variant.sale.task</field>
+        <field name="arch" type="xml">
+            <form string="Change Product Variant Sale Order Task">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_variant_line_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_variant_vendor_pricelist_id"
+                                   options="{'no_open':True,'no_create':True}"/>
+                            <field name="machine_id" invisible="1"/>
+                            <field name="machine_product_variant_line_ids" invisible="1"/>
+                            <field name="product_variant_id" invisible="1"/>
+                        </group>
+                        <group/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_change_product_variant_sale_task_wizard" model="ir.actions.act_window">
+        <field name="name">Change Product Variant</field>
+        <field name="res_model">change.product.variant.sale.task</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="customize_flexo.view_change_product_variant_sale_task_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

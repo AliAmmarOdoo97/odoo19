@@ -1,0 +1,2233 @@
+<odoo>
+    <template id="portal_customize_flexo_my_home_menu_sale" name="Portal layout : sales menu entries"
+              inherit_id="sale.portal_my_home_menu_sale">
+        <xpath expr="//span[@t-field='sale_order.type_name']/.." position="after">
+            <li t-if="quotation_create" class="breadcrumb-item active">New</li>
+        </xpath>
+    </template>
+
+    <template id="portal_customize_flexo_my_quotations" name="My Quotations Flexo"
+              inherit_id="sale.portal_my_quotations">
+        <xpath expr="//t[@t-if='quotations']" position="before">
+            <ol class="o_portal_submenu breadcrumb mb-0 py-2 flex-grow-1">
+                <li>
+                    <a t-if="request.env.user.orders_access" href="/my/quotes/create" title="New Quotation">
+                        <button type="button" class="btn btn-primary o_default_snippet_text">Create</button>
+                    </a>
+                </li>
+            </ol>
+        </xpath>
+
+        <xpath expr="//thead/tr/th[last()]" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//span[contains(@t-field, 'quotation.amount_total')]/.." position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+    </template>
+
+    <template id="portal_customize_flexo_my_orders" name="My Sales Orders Flexo" inherit_id="sale.portal_my_orders">
+        <xpath expr="//thead/tr/th[last()]" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//span[contains(@t-field, 'order.amount_total')]/.." position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <xpath expr="//thead/tr/th[last()]" position="after">
+            <th class="text-center"/>
+        </xpath>
+
+        <xpath expr="///tr/td[last()]" position="after">
+            <td>
+                <a t-if="request.env.user.orders_access" t-attf-href="/my/quotes/reorder?token={{order.access_token}}"
+                   title="Re-order">
+                    <button type="button" class="btn btn-primary o_default_snippet_text">Re-order</button>
+                </a>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="customize_flexo_sale_order_portal_content" name="Sales Order Portal Content Flexo"
+              inherit_id="sale.sale_order_portal_content">
+        <xpath expr="//table[@id='sales_order_table']//thead/tr/th[3]" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//table[@id='sales_order_table']//thead/tr/th[4]" position="attributes">
+            <attribute name="t-if">display_discount and request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//table[@id='sales_order_table']//thead/tr/th[5]" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//table[@id='sales_order_table']//thead/tr/th[6]" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <xpath expr="//div[contains(@t-field, 'line.price_unit')]/.." position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <xpath expr="//td[contains(@t-if, 'display_discount')]" position="attributes">
+            <attribute name="t-if">display_discount and request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <xpath expr="//span[contains(@t-out, 'line.tax_ids')]/.." position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <!-- Odoo 19: section subtotal is td_section_price (replaces current_subtotal). -->
+        <xpath expr="//td[@name='td_section_price']" position="attributes">
+            <attribute name="t-if">show_section_total and request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_section_group_total']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_combo_subtotal']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_product_subtotal']" position="attributes">
+            <attribute name="t-if">not line.is_downpayment and request.env.user.invoices_access</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='total']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+    </template>
+
+    <template id="customize_flexo_sale_order_portal_template" name="Sales Order Portal Template Flexo"
+              inherit_id="sale.sale_order_portal_template">
+        <!-- Odoo 19: amount in sidebar h2/h4, not in b tags. -->
+        <xpath expr="//h2[@t-field='sale_order.amount_total']" position="replace">
+            <h2 t-else="" t-if="request.env.user.invoices_access" t-field="sale_order.amount_total" class="mb-0 text-break"/>
+        </xpath>
+        <xpath expr="//h4[@t-field='sale_order.amount_total']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//span[@data-id='total_amount']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//h4[@data-id='total_untaxed']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+        <xpath expr="//b[@data-id='amount_undiscounted']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+    </template>
+
+    <template id="customize_flexo_sale_order_portal_sign_modal" name="Sales Order Portal Sign Modal Flexo"
+              inherit_id="sale.sale_order_portal_sign_modal">
+        <xpath expr="//b[@data-id='total_amount']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+    </template>
+
+    <template id="customize_flexo_sale_order_portal_pay_modal" name="Sales Order Portal Pay Modal Flexo"
+              inherit_id="sale.sale_order_portal_pay_modal">
+        <xpath expr="//b[@data-id='total_amount']" position="attributes">
+            <attribute name="t-if">request.env.user.invoices_access</attribute>
+        </xpath>
+    </template>
+
+    <template id="portal_quotation_create" name="Create Quotation">
+        <t t-call="portal.portal_layout">
+            <div class="portal-form-container-style">
+                <ol class="o_portal_submenu breadcrumb mb-0 py-2 flex-grow-1"
+                    style="justify-content: space-between !important;">
+                    <li style="margin: 0 5px;">
+                        <button type="button" class="btn btn-primary o_default_snippet_text"
+                                onclick="onclick_quotation_discard()">Discard
+                        </button>
+                    </li>
+                    <div style="overflow:auto;margin-top: 15px;">
+                        <div style="float:right;">
+                            <button type="button" class="btn btn-primary o_default_snippet_text" id="prevBtn"
+                                    onclick="nextPrev(-1)" style="display:none">Previous
+                            </button>
+                            <button type="button" class="btn btn-primary o_default_snippet_text" id="nextBtn"
+                                    onclick="nextPrev(1)">Next
+                            </button>
+
+                            <button type="button" class="btn btn-primary o_default_snippet_text" id="custom_next"
+                                    onclick="over_review()" style="display:none">Next
+                            </button>
+
+                            <button type="button" id="create-quotation" class="btn btn-primary o_default_snippet_text"
+                                    onclick="onclick_quotation_create()" style="display:none">Create
+                            </button>
+                        </div>
+                    </div>
+                </ol>
+
+                <div class="container mb64">
+                    <form id="quotation-form" action="">
+                        <div class="quotation-tab">
+                            <h4>Order Info:</h4>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="job_name">Job Name</label>
+                                </div>
+                                <div class="col-lg-9 col-md-8">
+                                    <input id="job_name" class="form-control" placeholder="Job Name" type="text"/>
+                                </div>
+                            </div>
+
+                            <div t-if="agent_partner"
+                                 class="form-group row form-field o_website_form_custom s_website_form_required"
+                                 style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="sub_customer_id">Sub Customer</label>
+                                </div>
+
+                                <div class="col-lg-9 col-md-8">
+                                    <select class="form-control" id="sub_customer_id" name="sub_customer_id"
+                                            onchange="sub_customer_change()">
+                                        <option value="">Select Sub Customer</option>
+                                        <t t-foreach="sub_customers" t-as="sub_customer">
+                                            <option t-attf-value="#{sub_customer.id}"
+                                                    t-att-selected="default_sub_customer_id == sub_customer.id and 'selected'">
+                                                <t t-esc="sub_customer.display_name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom s_website_form_required"
+                                 style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="machine_id">Machine</label>
+                                </div>
+
+                                <div class="col-lg-9 col-md-8">
+                                    <select class="form-control" id="machine_id" name="machine_id"
+                                            onchange="machine_change()">
+                                        <option value="" data="{[]}">Select Machine</option>
+                                        <t t-foreach="machines" t-as="machine">
+                                            <option t-attf-value="#{machine['id']}" t-attf-data="#{[machine]}"
+                                                    t-attf-partner_id="#{machine['partner_id']}"
+                                                    t-att-selected="default_machine_id == machine['id'] and 'selected'">
+                                                <t t-esc="machine['name']"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="partner_id" t-att-value="partner_id"/>
+                            <input type="hidden" id="agent_partner" t-att-value="agent_partner"/>
+                            <input type="hidden" id="reorder_of" t-att-value="reorder_of"/>
+                            <input type="hidden" id="copy_order_data" t-attf-value="#{[copy_order_data]}"/>
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+                            <h4>Info:</h4>
+                            <div id="print_side_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="print_side">Print Side</label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input" name="print_side"
+                                               value="surface" id="surface">Surface
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input" name="print_side"
+                                               value="reverse" id="reverse">Reverse
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="print_material_kind_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="print_material_kind">Print Material Kind
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="print_material_kind" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="print_material_kind" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="print_material_kind" value="metalize" id="metalize">Metalize
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="lamination_material_kind_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="lamination_material_kind">Lamination Material
+                                            Kind
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="lamination_material_kind" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="lamination_material_kind" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="lamination_material_kind" value="metalize" id="metalize">Metalize
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="left_photocell_option_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="left_photocell">Left photocell</label>
+                                    </div>
+                                    <div class="col-lg-9 col-md-8">
+                                        <input id="left_photocell" class="form-check-input ms-2" type="checkbox"
+                                               onchange="left_photocell_change()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:none;" id="left_photocell_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="left_photocell_mark">Left Photocell Mark
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_mark" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_mark" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_mark" value="metalize" id="metalize">Metalize
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_mark" value="colored" id="colored">Colored
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_mark" value="black" id="black">Black
+                                        </input>
+                                    </div>
+                                </div>
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="left_photocell_path">Left Photocell Path
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_path" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_path" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_path" value="metalize" id="metalize">Metalize
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_path" value="colored" id="colored">Colored
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="left_photocell_path" value="black" id="black">Black
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="right_photocell_option_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="right_photocell">Right photocell</label>
+                                    </div>
+                                    <div class="col-lg-9 col-md-8">
+                                        <input id="right_photocell" class="form-check-input ms-2" type="checkbox"
+                                               onchange="right_photocell_change()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:none;" id="right_photocell_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="right_photocell_mark">Right Photocell
+                                            Mark
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_mark" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_mark" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_mark" value="metalize" id="metalize">Metalize
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_mark" value="colored" id="colored">Colored
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_mark" value="black" id="black">Black
+                                        </input>
+                                    </div>
+                                </div>
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="right_photocell_path">Right Photocell
+                                            Path
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_path" value="transparent" id="transparent">
+                                            Transparent
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_path" value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_path" value="metalize" id="metalize">Metalize
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_path" value="colored" id="colored">Colored
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="right_photocell_path" value="black" id="black">Black
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="barcode_option_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="barcode">Barcode</label>
+                                    </div>
+                                    <div class="col-lg-9 col-md-8">
+                                        <input id="barcode" class="form-check-input ms-2" type="checkbox"
+                                               onchange="barcode_change()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:none;" id="barcode_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="barcode_number">Barcode Number</label>
+                                    </div>
+                                    <div class="col-lg-9 col-md-8">
+                                        <input id="barcode_number" class="form-control" placeholder="Barcode Number"
+                                               type="text"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="material_color_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="material_color">Material Color</label>
+                                    </div>
+
+                                    <div class="col-lg-9 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input" name="material_color"
+                                               value="white" id="white">White
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input" name="material_color"
+                                               value="brown" id="brown">Brown
+                                        </input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+                            <h4>Colors:</h4>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-12 col-md-8">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th style="display:none;"/>
+                                                <th>Color</th>
+                                                <th>Color Value</th>
+                                                <th>Checked</th>
+                                                <th id="color_width">Width</th>
+                                                <th id="color_height">Height</th>
+                                                <th id="color_cm2">CM 2</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody id="tbody_colors">
+                                            <tr t-attf-id="color_#{colors['color_c_id']}">
+                                                <td t-esc="colors['color_c_id']" style="display:none;"/>
+                                                <td>C</td>
+                                                <td>
+                                                    <div class="color-value-circle" style="background-color: #00a5eb;"/>
+                                                </td>
+
+                                                <td contenteditable="false">
+                                                    <input class="form-check-input color_handler ms-2" type="checkbox"
+                                                           onchange="color_count_change(this)"/>
+                                                </td>
+
+                                                <td id="td_color_width" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_width_mm"
+                                                           name="color_width_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_height" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_height_mm"
+                                                           name="color_height_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_cm2" style="display:none;" contenteditable="false">
+                                                    0.00
+                                                </td>
+                                            </tr>
+                                            <tr t-attf-id="color_#{colors['color_m_id']}">
+                                                <td t-esc="colors['color_m_id']" style="display:none;"/>
+                                                <td>M</td>
+                                                <td>
+                                                    <div class="color-value-circle" style="background-color: #e20075;"/>
+                                                </td>
+
+                                                <td contenteditable="false">
+                                                    <input class="form-check-input color_handler ms-2" type="checkbox"
+                                                           onchange="color_count_change(this)"/>
+                                                </td>
+                                                <td id="td_color_width" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_width_mm"
+                                                           name="color_width_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_height" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_height_mm"
+                                                           name="color_height_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_cm2" style="display:none;" contenteditable="false">
+                                                    0.00
+                                                </td>
+                                            </tr>
+                                            <tr t-attf-id="color_#{colors['color_y_id']}">
+                                                <td t-esc="colors['color_y_id']" style="display:none;"/>
+                                                <td>Y</td>
+                                                <td>
+                                                    <div class="color-value-circle" style="background-color: #f8f400;"/>
+                                                </td>
+
+                                                <td contenteditable="false">
+                                                    <input class="form-check-input color_handler ms-2" type="checkbox"
+                                                           onchange="color_count_change(this)"/>
+                                                </td>
+                                                <td id="td_color_width" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_width_mm"
+                                                           name="color_width_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_height" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_height_mm"
+                                                           name="color_height_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_cm2" style="display:none;" contenteditable="false">
+                                                    0.00
+                                                </td>
+                                            </tr>
+                                            <tr t-attf-id="color_#{colors['color_k_id']}">
+                                                <td t-esc="colors['color_k_id']" style="display:none;"/>
+                                                <td>K</td>
+                                                <td>
+                                                    <div class="color-value-circle" style="background-color: #000000;"/>
+                                                </td>
+
+                                                <td contenteditable="false">
+                                                    <input class="form-check-input color_handler ms-2" type="checkbox"
+                                                           onchange="color_count_change(this)"/>
+                                                </td>
+                                                <td id="td_color_width" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_width_mm"
+                                                           name="color_width_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_height" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_height_mm"
+                                                           name="color_height_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_cm2" style="display:none;" contenteditable="false">
+                                                    0.00
+                                                </td>
+                                            </tr>
+                                            <tr t-attf-id="color_#{colors['color_w_id']}">
+                                                <td t-esc="colors['color_w_id']" style="display:none;"/>
+                                                <td>W</td>
+                                                <td>
+                                                    <div class="color-value-circle" style="background-color: #ffffff;"/>
+                                                </td>
+
+                                                <td contenteditable="false">
+                                                    <input class="form-check-input color_handler ms-2" type="checkbox"
+                                                           onchange="color_count_change(this)"/>
+                                                </td>
+                                                <td id="td_color_width" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_width_mm"
+                                                           name="color_width_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_height" style="display:none;" contenteditable="false">
+                                                    <input type="number" step="0.01" id="color_height_mm"
+                                                           name="color_height_mm" onchange="compute_color_cm2(this)"/>
+                                                </td>
+                                                <td id="td_color_cm2" style="display:none;" contenteditable="false">
+                                                    0.00
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-2 col-md-4">
+                                    <label class="col-form-label" for="color_pantone">Pantone</label>
+                                </div>
+                                <div class="col-lg-2 col-md-4"/>
+                                <div class="col-lg-2 col-md-8" style="margin: auto;">
+                                    <input id="color_pantone" class="form-check-input ms-2" type="checkbox"
+                                           onchange="color_pantone_change()"/>
+                                </div>
+
+                                <div class="col-lg-2 col-md-4">
+                                    <label class="col-form-label" for="color_count">Color Count</label>
+                                </div>
+                                <div class="col-lg-4 col-md-8" style="margin: auto;">
+                                    <span id="color_count"/>
+                                </div>
+                            </div>
+
+                            <div id="no_copies_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="no_copies">No. of Copies</label>
+                                    </div>
+                                    <div class="col-lg-9 col-md-8">
+                                        <input id="no_copies" class="form-control" placeholder="No. of Copies"
+                                               type="number" onchange="compute_total_cm()"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="pantone_colors_info" class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none;">
+                                <h5 class="pantone_color_title" style="margin: 2rem 0 1rem auto;">Pantone Colors:</h5>
+                                <div class="col-lg-12 col-md-8 table-pantone-colors-container">
+                                    <table id="table_pantone_colors" class="table-pantone-colors">
+                                        <thead>
+                                            <tr>
+                                                <th>Color</th>
+                                                <th>Color Value</th>
+                                                <th id="pantone_color_width">Width</th>
+                                                <th id="pantone_color_height">Height</th>
+                                                <th id="pantone_color_cm2">CM 2</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody_pantone_colors" style="background: white;">
+                                        </tbody>
+                                    </table>
+                                    <a id="add_pantone_color" onclick="onclick_add_pantone_color()">Add Color</a>
+                                </div>
+                            </div>
+                            <div id="selectElementContainer">
+                                <select id="pantone_color_select_element" name="pantone_color_select_element"
+                                        style="display:none;">
+                                    <option value="">Select Pantone Color</option>
+                                    <t t-foreach="pantone_colors" t-as="pantone_color">
+                                        <option t-att-value="pantone_color['id']" t-att-color="pantone_color['value']">
+                                            <t t-esc="pantone_color['name']"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+                            <h4>Dimensions:</h4>
+                            <div id="print_material_size_cylinder_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="print_material_size">Print Material Size
+                                            (mm)
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="print_material_size" class="form-control"
+                                               placeholder="Print Material Size (mm)" type="number" step="0.01"/>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="cylinder_line_id">Cylinder</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <select class="form-control" id="cylinder_line_id" name="cylinder_line_id"
+                                                onchange="compute_row_height()">
+                                            <option value="">Select Cylinder</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="line_cylinder_repeat_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="line_repeat">Line Repeat</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="line_repeat" class="form-control" placeholder="Line Repeat"
+                                               type="number" step="0.01" onchange="compute_print_width()"/>
+                                    </div>
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="cylinder_repeat">Cylinder Repeat</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="cylinder_repeat" class="form-control" placeholder="Cylinder Repeat"
+                                               type="number" step="0.01" onchange="compute_row_height()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="label_width_height_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="label_width">Label Width</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="label_width" class="form-control" placeholder="Label Width"
+                                               type="number" step="0.01"/>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="label_height">Label Height</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="label_height" class="form-control" placeholder="Label Height"
+                                               type="number" step="0.01"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="line_width_row_height_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="line_width" id="line_width_digital_info">Line
+                                            Width (mm)
+                                        </label>
+                                        <label class="col-form-label" for="line_width" id="line_width_label_info">Label
+                                            Width + Gap
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="line_width" class="form-control" placeholder="Line Width (mm)"
+                                               type="number" step="0.01" onchange="compute_print_width()"/>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="row_height" id="row_height_digital_info">Row
+                                            Height (mm)
+                                        </label>
+                                        <label class="col-form-label" for="row_height" id="row_height_label_info">Label
+                                            Height + Gap
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <span id="row_height"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="print_width_plate_height_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="print_width">Print Width (mm)</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <span id="print_width"/>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="plate_height">Plate Height (mm)</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <span id="plate_height"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none;">
+                                <div class="col-lg-3 col-md-4" style="display:none;">
+                                    <label class="col-form-label" for="full_print_width">Full Print Width (mm)</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8" style="display:none;">
+                                    <span id="full_print_width"/>
+                                </div>
+
+                                <div class="col-lg-3 col-md-4" style="display:none;">
+                                    <label class="col-form-label" for="full_print_height">Full Print Height (mm)</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8" style="display:none;">
+                                    <span id="full_print_height"/>
+                                </div>
+                            </div>
+                            <div id="length_mm_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="length_mm">Length (mm)</label>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="length_mm" class="form-control" placeholder="Length (mm)"
+                                               type="number" step="0.01"/>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-8"/>
+
+                                </div>
+                            </div>
+                            <div id="width_mm_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="width_mm">Width (mm)</label>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="width_mm" class="form-control" placeholder="Width (mm)" type="number"
+                                               step="0.01"/>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-8"/>
+
+                                </div>
+                            </div>
+                            <div id="height_mm_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="height_mm">Height (mm)</label>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="height_mm" class="form-control" placeholder="Height (mm)"
+                                               type="number" step="0.01"/>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-8"/>
+
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="total_cm">Total CM</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="total_cm"/>
+                                </div>
+
+                                <div class="col-lg-6 col-md-8"/>
+                            </div>
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+
+                            <h4>Machine Info:</h4>
+                            <span id="project_type" style="display: none;"/>
+                            <span id="margin_length" style="display:none;"/>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="delivery_city">Delivery City</label>
+                                </div>
+
+                                <div class="col-lg-3 col-md-8" style="margin-top: auto;">
+                                    <input type="radio" class="form-check-input o_radio_input" name="delivery_city"
+                                           value="istanbul" id="istanbul">Istanbul
+                                    </input>
+                                    <input type="radio" class="form-check-input o_radio_input" name="delivery_city"
+                                           value="gazi_antep" id="gazi_antep">Gazi Antep
+                                    </input>
+                                    <input type="radio" class="form-check-input o_radio_input" name="delivery_city"
+                                           value="erbil" id="erbil">Erbil
+                                    </input>
+                                    <input type="radio" class="form-check-input o_radio_input" name="delivery_city"
+                                           value="cairo" id="cairo">Cairo
+                                    </input>
+                                </div>
+                            </div>
+                            <div id="displacement_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="displacement_type">Displacement Type</label>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-8" style="margin-top: auto;">
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="displacement_type" value="none" id="none"
+                                               onchange="displacement_type_change()">None
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="displacement_type" value="gradual" id="gradual"
+                                               onchange="displacement_type_change()">
+                                            Gradual
+                                        </input>
+                                        <input type="radio" class="form-check-input o_radio_input"
+                                               name="displacement_type" value="serial" id="serial"
+                                               onchange="displacement_type_change()">Serial
+                                        </input>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-4" id="displacement_value_label_info"
+                                         style="display:none;">
+                                        <label class="col-form-label" for="displacement_value_id">Displacement Value
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8" id="displacement_value_info" style="display:none;">
+                                        <select class="form-control" id="displacement_value_id"
+                                                name="displacement_value_id" onchange="compute_full_print_height()">
+                                            <option value="">Select Displacement value</option>
+                                            <t t-foreach="displacement_values" t-as="displacement_value">
+                                                <option t-attf-value="#{displacement_value.id}">
+                                                    <t t-esc="displacement_value.value"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="product_variant_line_id">Plate Kind</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <select class="form-control" id="product_variant_line_id"
+                                            name="product_variant_line_id">
+                                        <option value="">Select Plate Kind</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="thickness">Machine's Thickness</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="thickness"/>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="machine_print_width">Machine's Print Width
+                                    </label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="machine_print_width"/>
+                                </div>
+
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="machine_color_count">Machine's Color Count
+                                    </label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="machine_color_count"/>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="distortion">Distortion</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="distortion"/>
+                                </div>
+
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="lpi_line_id">LPI</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <select class="form-control" id="lpi_line_id" name="lpi_line_id">
+                                        <option value="">Select LPI</option>
+                                    </select>
+
+                                    <input id="lpi_value" class="form-control" placeholder="LPI" type="number"
+                                           step="0.01"/>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="microdot">Microdot</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <input id="microdot" class="form-check-input ms-2" type="checkbox"/>
+                                </div>
+                            </div>
+                            <div id="logo_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="logo">Logo</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="logo" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="prova_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="prova">Prova</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="prova" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="silicon_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="silicon">Silicon</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="silicon" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="acetate_height_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="acetate_height">Acetate Height</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="acetate_height" type="number" step="0.01"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="cut_mask">Cut Mask</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <input id="cut_mask" class="form-check-input ms-2" type="checkbox"/>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="cut_line">Cut Line</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <input id="cut_line" class="form-check-input ms-2" type="checkbox"/>
+                                </div>
+                            </div>
+                            <div id="separation_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="separation">Separation</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="separation" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="cromalin_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="cromalin">Cromalin</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="cromalin" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="web_guide_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="web_guide">Web Guide</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <input id="web_guide" class="form-check-input ms-2" type="checkbox"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="edge_bead_info">
+                                <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                    <div class="col-lg-3 col-md-4">
+                                        <label class="col-form-label" for="edge_bead_id">Edge Bead</label>
+                                    </div>
+                                    <div class="col-lg-3 col-md-8">
+                                        <select class="form-control" id="edge_bead_id" name="edge_bead_id">
+                                            <option value="">Select Edge Bead</option>
+                                            <t t-foreach="edge_beads" t-as="edge_bead">
+                                                <option t-attf-value="#{edge_bead.id}">
+                                                    <t t-esc="edge_bead.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row form-field o_website_form_custom"
+                                 style="margin: auto auto;display:none">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="machine_notes">Machine's Notes</label>
+                                </div>
+                                <div class="col-lg-3 col-md-8">
+                                    <span id="machine_notes"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+
+                            <h4>Attachments:</h4>
+                            <div class="form-group row form-field o_website_form_custom">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="quotation_attachments">Attachments</label>
+                                </div>
+                                <div class="col-lg-9 col-md-8">
+                                    <input id="quotation_attachments" class="form-control" type="file" multiple="1"/>
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="form-group row form-field o_website_form_custom">
+                                <div class="col-lg-3 col-md-4">
+                                    <label class="col-form-label" for="attachment_link">Attachment Link</label>
+                                </div>
+                                <div class="col-lg-9 col-md-8">
+                                    <input id="attachment_link" class="form-control" type="url"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quotation-tab" style="display: none;">
+
+                            <h4>Order Notes:</h4>
+                            <div class="form-group row form-field o_website_form_custom" style="margin: auto auto;">
+                                <div class="col-lg-12 col-md-8">
+                                    <textarea id="customer_notes" class="form-control" placeholder="Order Notes"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quotation-tab" id="overReview" style="display: none;">
+                            <h2 class="mb-5">Overview:</h2>
+
+                            <div id="order_info_div" class="form-group  row form-field o_website_form_custom"
+                                 style="margin: auto auto;">
+                                <h4 class="p-0 mb-3">Order Info :</h4>
+                                <div id="job_name" class="col-6 col-md-6">
+                                    <strong>Job Name :</strong>
+                                    <span class="job_name"></span>
+                                </div>
+                                <div id="machine_name" class="col-6 col-md-6 ">
+                                    <strong>Machine :</strong>
+                                    <span class="machine_name"></span>
+                                </div>
+                            </div>
+
+
+                            <div id="infoo" class="form-group  row form-field o_website_form_custom"
+                                 style="margin: auto auto;">
+                                <h4 class="p-0 mb-3">Info</h4>
+                                <div id="material__color" class="col-6 col-md-6">
+                                    <strong>Material Color :</strong>
+                                    <span class="material__color"></span>
+                                </div>
+                                <div id="print__side" class="col-6 col-md-6">
+                                    <strong>Print Side :</strong>
+                                    <span class="print__side"></span>
+                                </div>
+                                <div id="print__material_kind" class="col-6 col-md-6">
+                                    <strong>Print Material Kind :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="lamination__material" class="col-6 col-md-6">
+                                    <strong>Lamination Material Kind :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="left__photocell" class="col-6 col-md-6">
+                                    <strong>Left photocell :</strong>
+                                    <span class="fa fa-check-square" aria-hidden="true"></span>
+                                    <span class="fa fa-square-o" aria-hidden="true"></span>
+                                </div>
+                                <div id="left__photocell_mark" class="col-6 col-md-6">
+                                    <strong>Left Photocell Mark :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="left__photocell_path" class="col-6 col-md-6">
+                                    <strong>Left Photocell Path :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="right__photocell" class="col-6 col-md-6">
+                                    <strong>Right photocell :</strong>
+                                    <span class="fa fa-check-square" aria-hidden="true"></span>
+                                    <span class="fa fa-square-o" aria-hidden="true"></span>
+                                </div>
+                                <div id="right__photocell_mark" class="col-6 col-md-6">
+                                    <strong>Right Photocell Mark :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="right__photocell_path" class="col-6 col-md-6">
+                                    <strong>Right Photocell Path :</strong>
+                                    <span></span>
+                                </div>
+                                <div id="bare__code" class="col-6 col-md-6">
+                                    <strong>Barcode :</strong>
+                                    <span class="fa fa-check-square" aria-hidden="true"></span>
+                                    <span class="fa fa-square-o" aria-hidden="true"></span>
+                                </div>
+                                <div id="bare__code_number" class="col-6 col-md-6">
+                                    <strong>Barcode Number :</strong>
+                                    <span></span>
+                                </div>
+
+                            </div>
+                            <div id="sales_order_colors" class="form-group  row form-field o_website_form_custom">
+                                <h4 class="p-0 mb-3">Colors</h4>
+                                <div class="row container">
+                                    <div class="col-12">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Color</th>
+                                                    <th>Color Value</th>
+                                                    <th>Checked</th>
+                                                    <th id="width__mm">Width(mm)</th>
+                                                    <th id="height__mm">Height(mm)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="custom_colors_tbody">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div id="overview_pantones" class="col-12">
+                                        <h4>Pantones</h4>
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Color Name</th>
+                                                    <th>Color Value</th>
+                                                    <th id="pantone__width_mm">Width</th>
+                                                    <th id="pantone__height_mm">Height</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="custom_pantone_tbody">
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="sales_order_dimensions" class="form-group  row form-field o_website_form_custom">
+                                <h4 class="p-0 mb-3">Dimensions</h4>
+                                <div class="row container">
+                                    <div id="print__material_size" class="col-6 col-md-6">
+                                        <strong>Print Material Size (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="dim__cylinder" class="col-6 col-md-6">
+                                        <strong>Cylinder :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="line__repeat" class="col-6 col-md-6">
+                                        <strong>Line Repeat :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="cylinder__repeat" class="col-6 col-md-6">
+                                        <strong>Cylinder Repeat :</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div id="label__width" class="col-6 col-md-6">
+                                        <strong>Label Width :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="label__height" class="col-6 col-md-6">
+                                        <strong>Label Height :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="line__width" class="col-6 col-md-6">
+                                        <strong>Line Width (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="row__height" class="col-6 col-md-6">
+                                        <strong>Row Height (mm) :</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div id="print__width" class="col-6 col-md-6">
+                                        <strong>Print Width (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="plate__height" class="col-6 col-md-6">
+                                        <strong>Plate Height (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="cust__length" class="col-6 col-md-6">
+                                        <strong>Length (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="cust__width" class="col-6 col-md-6">
+                                        <strong>Width (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="cust__height" class="col-6 col-md-6">
+                                        <strong>Height (mm) :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="total__cm" class="col-6 col-md-6">
+                                        <strong>Total CM :</strong>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="sales_order_machine" class="form-group  row form-field o_website_form_custom">
+                                <h4 class="p-0 mb-3">Machine</h4>
+                                <div class="row mb-4 container" style="margin-top: 10px;">
+                                    <div id="displacement__type" class="col-6 col-md-6">
+                                        <strong>Displacement Type :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="displacement__value" class="col-6 col-md-6">
+                                        <strong>Displacement Value :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="plate__kind" class="col-6 col-md-6">
+                                        <strong>Plate Kind :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="machine_thickness" class="col-6 col-md-6">
+                                        <strong>Machine's Thickness :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="machine__printwidth" class="col-6 col-md-6">
+                                        <strong>Machine's Print Width :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="machine_color__count" class="col-6 col-md-6">
+                                        <strong>Machine's Color Count :</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div id="machine__distortion" class="col-6 col-md-6">
+                                        <strong>Distortion :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="machine__lpi" class="col-6 col-md-6">
+                                        <strong>LPI :</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div id="web__guide" class="col-6 col-md-6">
+                                        <strong>Web Guide :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+                                    <div id="machine__logo" class="col-6 col-md-6">
+                                        <strong>Logo :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+                                    <div id="machine__prova" class="col-6 col-md-6">
+                                        <strong>Prova :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+                                    <div id="machine__silicon" class="col-6 col-md-6">
+                                        <strong>Silicon :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+                                    <div id="acitate__height" class="col-6 col-md-6">
+                                        <strong>Acetate Height :</strong>
+                                        <span></span>
+                                    </div>
+                                    <div id="machine__separation" class="col-6 col-md-6">
+                                        <strong>Separation :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+                                    <div id="machine__cromalin" class="col-6 col-md-6">
+                                        <strong>Cromalin :</strong>
+                                        <span class="fa fa-check-square" aria-hidden="true"></span>
+                                        <span class="fa fa-square-o" aria-hidden="true"></span>
+                                    </div>
+
+                                    <div id="edge__bead" class="col-6 col-md-6">
+                                        <strong>Edge Bead :</strong>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span id="s_website_form_result"/>
+
+                        <div style="text-align:center;margin-top:40px;">
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                            <span class="quotation-step"/>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_quotation_create_success" name="Quotation Created Success">
+        <t t-call="portal.portal_layout">
+            <p>Quotation has been sent successfully,Back to
+                <a href="/my/quotes" title="Quotations">Quotations</a>
+            </p>
+        </t>
+    </template>
+
+    <template id="portal_my_task_customize_flexo" name="My Task" inherit_id="project.portal_my_task">
+        <xpath expr="//div[contains(@t-if,'project_accessible')]/../.." position="replace"/>
+        <xpath expr="//div[contains(@t-if,'task.description or task.attachment_ids')]" position="after">
+            <div class="row" t-if="task.sale_line_id">
+                <div id="technical_info">
+                    <strong>Technical info</strong>
+                    <div class="row mb-4 container" style="margin-top: 10px;">
+                        <div class="col-6 col-md-6">
+                            <strong>Print Side:</strong>
+                            <span t-field="task.print_side"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Left photocell:</strong>
+                            <t t-if="task.left_photocell">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Print Material Kind:</strong>
+                            <span t-field="task.print_material_kind"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Right photocell:</strong>
+                            <t t-if="task.right_photocell">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Print Material Size (mm):</strong>
+                            <span t-field="task.print_material_size"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.left_photocell">Left Photocell Mark:</strong>
+                            <span t-if="task.left_photocell" t-field="task.left_photocell_mark"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Lamination Material Kind:</strong>
+                            <span t-field="task.lamination_material_kind"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.left_photocell">Left Photocell Path:</strong>
+                            <span t-if="task.left_photocell" t-field="task.left_photocell_path"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Barcode:</strong>
+                            <t t-if="task.barcode">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.right_photocell">Right Photocell Mark:</strong>
+                            <span t-if="task.right_photocell" t-field="task.right_photocell_mark"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.barcode">Barcode Number:</strong>
+                            <span t-if="task.barcode" t-field="task.barcode_number"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.right_photocell">Right Photocell Path:</strong>
+                            <span t-if="task.right_photocell" t-field="task.right_photocell_path"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Cromalin:</strong>
+                            <t t-if="task.cromalin">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sales_order_dimensions">
+                    <strong>Dimensions</strong>
+                    <div class="row mb-4 container" style="margin-top: 10px;">
+                        <div class="col-6 col-md-6">
+                            <strong>Job Name:</strong>
+                            <span t-field="task.job_name"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Line Width (mm):</strong>
+                            <span t-field="task.line_width"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Line Repeat:</strong>
+                            <span t-field="task.line_repeat"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>CM Discount:</strong>
+                            <t t-if="task.cm_discount">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Print Width (mm):</strong>
+                            <span t-field="task.print_width"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.cm_discount">Discount Value (CM):</strong>
+                            <span t-if="task.cm_discount" t-field="task.discount_value"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Cylinder:</strong>
+                            <span t-field="task.cylinder_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Total CM:</strong>
+                            <span t-field="task.total_cm"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Cylinder Repeat:</strong>
+                            <span t-field="task.cylinder_repeat"/>
+                        </div>
+                        <div class="col-6 col-md-6"/>
+                        <div class="col-6 col-md-6">
+                            <strong>Row Height (mm):</strong>
+                            <span t-field="task.row_height"/>
+                        </div>
+                        <div class="col-6 col-md-6"/>
+                        <div class="col-6 col-md-6">
+                            <strong>Plate Height (mm):</strong>
+                            <span t-field="task.plate_height"/>
+                        </div>
+                        <div class="col-6 col-md-6"/>
+                    </div>
+                </div>
+
+                <div id="sales_order_colors">
+                    <strong>Colors</strong>
+                    <div class="row mb-4 container" style="margin-top: 10px;">
+                        <div class="col-12">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Color</th>
+                                        <th>Color Value</th>
+                                        <th>Checked</th>
+                                    </tr>
+                                </thead>
+                                <tr t-foreach="task.color_line_ids" t-as="color_line">
+                                    <td>
+                                        <span t-field="color_line.color_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-attf-style="width: 100%;height: 25px;display: inline-block;border: 1px solid black;background:{{color_line.color_value}}"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="color_line.is_checked">
+                                            <span class="fa fa-check-square" aria-hidden="true"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="fa fa-square-o" aria-hidden="true"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Pantone:</strong>
+                            <t t-if="task.color_pantone">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Color Count:</strong>
+                            <span t-field="task.color_count"/>
+                        </div>
+
+                        <t t-if="task.color_pantone">
+                            <div class="col-12">
+                                <span>Pantone Lines</span>
+
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Color</th>
+                                            <th>Color Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tr t-foreach="task.pantone_line_ids" t-as="pantone_line">
+                                        <td>
+                                            <span t-field="pantone_line.color_id"/>
+                                        </td>
+                                        <td>
+                                            <span t-attf-style="width: 100%;height: 25px;display: inline-block;border: 1px solid black;background:{{pantone_line.color_value}}"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="sales_order_machine" t-if="task.machine_id">
+                    <strong>Machine</strong>
+
+                    <div class="row mb-4 container" style="margin-top: 10px;">
+                        <div class="col-6 col-md-6">
+                            <strong>Machine's Name:</strong>
+                            <span t-field="task.machine_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Delivery City:</strong>
+                            <span t-field="task.delivery_city"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Project Type:</strong>
+                            <span t-field="task.project_type_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Machine's Print Width:</strong>
+                            <span t-field="task.machine_print_width"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Machine's Thickness:</strong>
+                            <span t-esc="task.machine_thickness_id.name"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Machine's Color Count:</strong>
+                            <span t-field="task.machine_color_count"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Product Variant:</strong>
+                            <span t-field="task.product_variant_line_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Distortion:</strong>
+                            <span t-field="task.distortion"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>LPI:</strong>
+                            <span t-field="task.lpi_line_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Microdot:</strong>
+                            <t t-if="task.microdot">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Displacement Type:</strong>
+                            <span t-field="task.displacement_type"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Logo:</strong>
+                            <t t-if="task.logo">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong t-if="task.displacement_type != 'none'">Displacement value:</strong>
+                            <span t-if="task.displacement_type != 'none'" t-field="task.displacement_value_id"/>
+                        </div>
+                        <div class="col-6 col-md-6">
+                            <strong>Cut Mask:</strong>
+                            <t t-if="task.cut_mask">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Machine's Notes:</strong>
+                            <span t-field="task.machine_notes"/>
+                        </div>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Cut Line:</strong>
+                            <t t-if="task.cut_line">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+
+                        <div class="col-6 col-md-6"/>
+
+                        <div class="col-6 col-md-6">
+                            <strong>Separation:</strong>
+                            <t t-if="task.separation">
+                                <span class="fa fa-check-square" aria-hidden="true"/>
+                            </t>
+                            <t t-else="">
+                                <span class="fa fa-square-o" aria-hidden="true"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='task-nav']" position="replace"/>
+        <xpath expr="//div[@t-if='task.user_ids or task.partner_id']" position="attributes">
+            <attribute name="style">display:none;</attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-foreach='task_link_section']//a" position="replace">
+            <a class="nav-link ps-3" t-att-href="task_link['access_url']" target="_blank">
+                <button type="button" class="btn btn-secondary o_default_snippet_text" style="width: 100%;">
+                    <t t-out="task_link['title']"/>
+                </button>
+            </a>
+        </xpath>
+    </template>
+
+    <template id="portal_my_tasks_customize_flexo" name="My Tasks" inherit_id="project.portal_my_tasks">
+        <!-- <xpath expr="//t[@t-call='portal.portal_searchbar']" position="after">
+            
+        </xpath> -->
+        <xpath expr="//t[@t-call='project.portal_tasks_list']" position="replace">
+            <t t-if="request.env.user.show_tasks_as_vendor">
+                <t t-call="customize_flexo.portal_tasks_list_vendor"/>
+            </t>
+            <t t-else="">
+                <t t-call="customize_flexo.portal_tasks_list_flexo"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_record_sidebar_customize_flexo" name="My Portal Record Sidebar"
+              inherit_id="portal.portal_record_sidebar">
+        <!-- Odoo 16: card-footer; Odoo 19: "Powered by" footer inside #sidebar_content -->
+        <xpath expr="//div[@id='sidebar_content']/div[hasclass('text-muted')]" position="replace"/>
+    </template>
+
+    <template id="portal_tasks_list_vendor" name="Tasks List Vendor">
+        <t t-if="grouped_tasks">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Job Code</th>
+                        <th>Thickness</th>
+                        <th>Color Count</th>
+                        <th>Plate Kind</th>
+                        <th>Date</th>
+                        <th/>
+                        <th/>
+                    </tr>
+                </thead>
+
+                <t t-foreach="grouped_tasks" t-as="tasks">
+                    <tbody t-if="tasks">
+                        <tr t-if="not groupby == 'none'" class="table-light">
+                            <th t-if="groupby == 'project'" colspan="99">
+                                <div name="project_name" class="d-flex w-100 align-items-center">
+                                    <span t-field="tasks[0].sudo().project_id.name"/>
+                                </div>
+                            </th>
+                            <th t-if="groupby == 'milestone'" colspan="99">
+                                <span t-if="tasks[0].sudo().milestone_id and tasks[0].sudo().allow_milestones"
+                                      class="text-truncate" t-field="tasks[0].sudo().milestone_id.name"/>
+                                <span t-else="">No Milestone</span>
+                            </th>
+                            <th t-if="groupby == 'stage'" colspan="99">
+                                <span class="text-truncate" t-field="tasks[0].sudo().stage_id.name"/>
+                            </th>
+                            <th t-if="groupby == 'priority'" colspan="99">
+                                <span class="text-truncate" t-field="tasks[0].sudo().priority"/>
+                            </th>
+                            <th t-if="groupby == 'status'" colspan="99">
+                                <span class="text-truncate" t-field="tasks[0].sudo().state"/>
+                            </th>
+                            <th t-if="groupby == 'customer'" colspan="99">
+                                <span class="text-truncate" t-field="tasks[0].sudo().partner_id.name"/>
+                            </th>
+                        </tr>
+                    </tbody>
+                    <tbody t-if="tasks">
+                        <t t-foreach="tasks" t-as="task">
+                            <tr>
+                                <td>
+                                    <span t-field="task.job_code"/>
+                                </td>
+                                <td>
+                                    <span t-esc="task.machine_thickness_id.name"/>
+                                </td>
+                                <td>
+                                    <span t-field="task.color_count"/>
+                                </td>
+                                <td>
+                                    <span t-esc="task.product_variant_line_id.product_variant_id.product_template_attribute_value_ids.filtered(lambda pta: pta.attribute_id.is_plate_kind).product_attribute_value_id.name"/>
+                                </td>
+                                <td>
+                                    <span t-esc="task.create_date.date()"/>
+                                </td>
+
+                                <td>
+                                    <t t-if="task.show_download_package_vendor()">
+                                        <a t-attf-href="/task/download/package?token=#{task.access_token}"
+                                           title="Download">
+                                            <button type="button" class="btn btn-secondary o_default_snippet_text">
+                                                Download
+                                            </button>
+                                        </a>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-if="task.show_done_processing_vendor()">
+                                        <a t-attf-href="/task/processed?token=#{task.access_token}" title="Done">
+                                            <button type="button" class="btn btn-primary o_default_snippet_text">
+                                                Done
+                                            </button>
+                                        </a>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="turkish_card_data_table">
+        <table class="table" style="font-size: 24px;font-weight: bold;">
+            <tr class="text-center">
+                <td colspan="3" t-esc="vendor_name"/>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Kod:</td>
+                <td t-esc="job_code"/>
+                <td t-translation="off">Code</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Adı:</td>
+                <td t-esc="job_name"/>
+                <td t-translation="off">Name</td>
+            </tr>
+            <tr class="text-center" t-if="project_type == 'montage'">
+                <td t-translation="off">Prova:</td>
+                <td t-esc="prova"/>
+                <td t-translation="off">Prova</td>
+            </tr>
+            <tr class="text-center" t-if="project_type != 'montage'">
+                <td t-translation="off">Baskı Türü:</td>
+                <td t-esc="print_side"/>
+                <td t-translation="off">Print side</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Klişe Bilgisi:</td>
+                <td t-esc="product_variant_name"/>
+                <td t-translation="off">Plate kind</td>
+            </tr>
+            <tr class="text-center" t-if="project_type != 'montage'">
+                <td t-translation="off">Kesim Şekli:</td>
+                <td t-esc="cut_mask"/>
+                <td t-translation="off">Cut</td>
+            </tr>
+
+            <tr class="text-center" t-if="project_type == 'montage'">
+                <td t-translation="off">Silikon:</td>
+                <td t-esc="silicon"/>
+                <td t-translation="off">Silicon</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Tram:</td>
+                <td t-esc="lpi_name"/>
+                <td t-translation="off">LPI</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Renk Sayısı:</td>
+                <td t-esc="color_count"/>
+                <td t-translation="off">Color count</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Renkler:</td>
+                <td t-esc="colors"/>
+                <td t-translation="off">Colors</td>
+            </tr>
+            <tr class="text-center">
+                <td t-translation="off">Teslimat Yeri:</td>
+                <td t-esc="delivery_city"/>
+                <td t-translation="off">City</td>
+            </tr>
+            <tr class="text-center" t-if="project_type != 'montage'">
+                <td t-translation="off">Cromoline:</td>
+                <td t-esc="cromalin"/>
+                <td t-translation="off">Cromoline</td>
+            </tr>
+            <tr class="text-center" t-if="project_type != 'montage'">
+                <td t-translation="off">Not:</td>
+                <td/>
+                <td t-translation="off">Note</td>
+            </tr>
+
+            <tr class="text-center" t-if="project_type == 'montage'">
+                <td t-translation="off">Asetat Y:</td>
+                <td t-esc="acetate_height"/>
+                <td t-translation="off">Acetate Height</td>
+            </tr>
+            <tr class="text-center" t-if="project_type == 'montage'">
+                <td t-translation="off">Çita Bilgisi:</td>
+                <td t-esc="edge_bead"/>
+                <td t-translation="off">Edge Bead</td>
+            </tr>
+        </table>
+    </template>
+
+    <!-- picking batches -->
+    <template id="customize_flex_portal_my_home_menu" name="Portal layout : Flex menu entries"
+              inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'shipment' or picking_batch"
+                t-attf-class="breadcrumb-item #{'active ' if not picking_batch else ''}">
+                <a t-if="picking_batch" t-attf-href="/my/shipments?{{ keep_query() }}">My Shipments</a>
+                <t t-else="">My Shipments</t>
+            </li>
+            <li t-if="picking_batch" class="breadcrumb-item active">
+                <t t-out="picking_batch.name"/>
+            </li>
+
+            <li t-if="page_name == 'Account Statements'" class="breadcrumb-item active">Account Statements</li>
+        </xpath>
+    </template>
+
+    <template id="customize_flex_portal_my_home" name="Show Flex Menus" customize_show="True"
+              inherit_id="portal.portal_my_home" priority="60">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry" t-if="request.env.user.shipments_access">
+                <t t-set="title">My Shipments</t>
+                <t t-set="url" t-value="'/my/shipments'"/>
+                <t t-set="placeholder_count" t-value="'picking_batch_count'"/>
+            </t>
+
+            <t t-call="portal.portal_docs_entry" t-if="request.env.user.account_statements_access">
+                <t t-set="title">Account Statements</t>
+                <t t-set="url" t-value="'/my/account_statements'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_stock_picking_batches" name="My Shipments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Shipments</t>
+            </t>
+
+            <t t-if="not picking_batches">
+                <div class="alert alert-warning mt8" role="alert">
+                    There are no shipments.
+                </div>
+            </t>
+            <t t-else="">
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Orders in batch</th>
+                            <th>Order Count</th>
+                            <th>Date Created</th>
+                            <th>Delivery Status</th>
+                            <th t-if="request.env.user.tracking_shipments_access">Shipper Name</th>
+                            <th t-if="request.env.user.tracking_shipments_access">Tracking Link</th>
+                        </tr>
+                    </thead>
+
+                    <tbody t-foreach="picking_batches" t-as="picking_batch">
+                        <tr>
+                            <td class="text-start">
+                                <a t-attf-href="/my/shipments/#{picking_batch.id}?{{ keep_query() }}">
+                                    <span t-field="picking_batch.name"/>
+                                </a>
+                            </td>
+                            <td>
+                                <t t-foreach="picking_batch.picking_ids" t-as="picking">
+                                    <span t-field="picking.job_code"/>
+                                    <br/>
+                                </t>
+                            </td>
+                            <td>
+                                <span t-esc="len(picking_batch.picking_ids)"/>
+                            </td>
+                            <td>
+                                <span t-esc="picking_batch.create_date.date()"/>
+                            </td>
+                            <td>
+                                <span t-field="picking_batch.state"/>
+                            </td>
+                            <td t-if="request.env.user.tracking_shipments_access">
+                                <span t-field="picking_batch.carrier_id"/>
+                            </td>
+                            <td t-if="request.env.user.tracking_shipments_access">
+                                <a t-if="picking_batch.carrier_tracking_url"
+                                   t-att-href="picking_batch.carrier_tracking_url">
+                                    <span t-field="picking_batch.carrier_tracking_ref"/>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_stock_picking_batch_shipment" name="My Shipment">
+        <t t-call="portal.portal_layout">
+            <t t-set="o_portal_fullwidth_alert" groups="stock.group_stock_user">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url"
+                       t-value="'/web#model=stock.picking.batch&amp;id=%s&amp;action=%s&amp;view_type=form' % (picking_batch.id, picking_batch.env.ref('stock_picking_batch.stock_picking_batch_action').id)"/>
+                </t>
+            </t>
+
+            <t t-call="portal.portal_record_layout">
+                <t t-set="card_header">
+                    <div class="row no-gutters">
+                        <div class="col-12">
+                            <h5 class="d-flex mb-1 mb-md-0 row">
+                                <div class="col-9">
+                                    <span t-field="picking_batch.display_name" class="text-truncate"/>
+                                    <small class="text-muted d-none d-md-inline">(#
+                                        <span t-field="picking_batch.id"/>
+                                        )
+                                    </small>
+                                </div>
+                            </h5>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-set="card_body">
+                    <div class="row mb-4 container">
+                        <div class="col-12 col-md-6" t-if="request.env.user.tracking_shipments_access">
+                            <div>
+                                <strong>Shipper Name:</strong>
+                                <span t-field="picking_batch.carrier_id"/>
+                            </div>
+                            <div>
+                                <strong>Tracking Link:</strong>
+                                <a t-if="picking_batch.carrier_tracking_url"
+                                   t-att-href="picking_batch.carrier_tracking_url">
+                                    <span t-field="picking_batch.carrier_tracking_ref"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="transfers" class="mt32">
+                        <h3 id="details">Transfers</h3>
+                        <div class="table-responsive">
+                            <table t-att-data-picking_batch-id="picking_batch.id"
+                                   t-att-data-token="picking_batch.access_token" class="table table-sm"
+                                   id="picking_batch_transfers_table">
+                                <thead class="bg-100">
+                                    <tr>
+                                        <th class="text-start">Job Code</th>
+                                        <th class="text-start">Job Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="picking_batch.picking_ids" t-as="picking">
+                                        <tr>
+                                            <td>
+                                                <t t-set="tasks" t-value="picking.sale_id.tasks_ids"/>
+                                                <t t-if="tasks">
+                                                    <a t-attf-href="/my/tasks/{{tasks[0].id}}?access_token={{tasks[0].access_token}}"
+                                                       t-att-title="picking.job_code">
+                                                        <span t-field="picking.job_code"/>
+                                                    </a>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="picking.job_code"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <span t-field="picking.job_name"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+            <div class="mt32" id="picking_batch_chat" data-anchor="true">
+                <h4>
+                    <strong>Message and communication history</strong>
+                </h4>
+                <t t-call="portal.message_thread">
+                    <t t-set="object" t-value="picking_batch"/>
+                    <t t-set="token" t-value="picking_batch.access_token"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="customize_flexo_portal_layout" name="Portal Layout" inherit_id="portal.portal_layout">
+        <!-- Odoo 16: o_my_sidebar row; Odoo 19: o_portal_content + side_content row -->
+        <xpath expr="//div[@class='row justify-content-between']" position="replace">
+            <div class="row justify-content-between mt-4">
+                <div t-attf-class="col-12 col-md">
+                    <t t-out="0"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="account_statements_filter_report" name="Account Statements">
+        <t t-call="portal.portal_layout">
+            <div class="container mb64" style="margin-top: 75px;">
+                <div class="container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-lg-12 text-center">
+                                    <h4>
+                                        <span>Print Account Statements</span>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="container mb64">
+                                <form class="o_account_statements_report_editor_form js_website_submit_form row"
+                                      role="form" method="post">
+
+                                    <div class="form-group row form-field o_website_form_custom">
+                                        <div class="col-lg-3 col-md-4">
+                                            <label class="col-form-label" for="start_date">Start Date</label>
+                                        </div>
+                                        <div class="col-lg-7 col-md-8">
+                                            <input type="date" class="form-control" name="start_date"
+                                                   required="required"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row form-field o_website_form_custom">
+                                        <div class="col-lg-3 col-md-4">
+                                            <label class="col-form-label" for="end_date">End Date</label>
+                                        </div>
+                                        <div class="col-lg-7 col-md-8">
+                                            <input type="date" class="form-control" name="end_date"
+                                                   required="required"/>
+                                        </div>
+                                    </div>
+
+                                    <input type="hidden" name="print_type" value="pdf"/>
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="col">
+                                        <button name="o_print_pdf_button" type="button" class="btn btn-primary">PDF
+                                        </button>
+                                        <button name="o_print_excel_button" type="button" class="btn btn-primary">
+                                            Excel
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_customize_flexo_my_invoices" name="My Invoices and Payments Flexo"
+              inherit_id="account.portal_my_invoices">
+        <!-- Hide Due Date and Status; keep Amount Due (column order changed in Odoo 19) -->
+        <xpath expr="//th[@name='due_date']" position="replace"/>
+        <xpath expr="//th[@name='status']" position="replace"/>
+        <xpath expr="//span[@t-field='invoice.invoice_date_due']/.." position="replace"/>
+        <xpath expr="//td[@name='invoice_status']" position="replace"/>
+
+        <xpath expr="//th[@name='invoice_date']" position="after">
+            <th>Job Name</th>
+            <th>Job Code</th>
+        </xpath>
+
+        <xpath expr="//tbody/t/tr/td[2]" position="after">
+            <td>
+                <span t-field="invoice.job_name"/>
+            </td>
+            <td>
+                <span t-field="invoice.job_code"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="portal_customize_flexo_invoice_page" name="My Invoices and Payments Flexo"
+              inherit_id="account.portal_invoice_page">
+        <!-- Odoo 16: li; Odoo 19: div with portal_my_contact -->
+        <xpath expr="//div[@t-if='invoice.invoice_user_id']" position="replace"/>
+    </template>
+
+    <template id="portal_customize_flexo_invoice_page_payment" name="My Invoices and Payments Flexo Payment"
+              inherit_id="account_payment.portal_invoice_page_inherit_payment">
+        <xpath expr="//a[@data-bs-target='#pay_with']" position="replace"/>
+    </template>
+</odoo>

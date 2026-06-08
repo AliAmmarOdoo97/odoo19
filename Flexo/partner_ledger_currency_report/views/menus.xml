@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="menu_account_report_partner_ledger_currency"
+              name="Partner Ledger by Currency"
+              action="action_account_report_partner_ledger_currency"
+              parent="account.account_reports_partners_reports_menu"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+</odoo>

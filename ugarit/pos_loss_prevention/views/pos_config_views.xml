@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_pos_config_form_inherit_discount_control" model="ir.ui.view">
+        <field name="name">pos.config.form.inherit.discount.control</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add discount control settings before the closing div of settings -->
+            <xpath expr="//div[@groups='base.group_system']" position="before">
+                <setting string="Discount Control &amp; Loss Prevention" 
+                         help="Control discount permissions per role to prevent unauthorized discounts">
+                    <div class="content-group">
+                        <h4>Cashier Role Permissions</h4>
+                        <div class="row mt16">
+                            <label string="Allow Manual Discount" for="discount_allow_cashier" class="col-lg-5 o_light_label"/>
+                            <div class="col-lg-7">
+                                <field name="discount_allow_cashier"/>
+                            </div>
+                        </div>
+                        <div class="row mt16" invisible="not discount_allow_cashier">
+                            <label string="Max Discount %" for="discount_max_cashier" class="col-lg-5 o_light_label"/>
+                            <div class="col-lg-7">
+                                <field name="discount_max_cashier" required="discount_allow_cashier"/>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mt-4">Manager Role Permissions</h4>
+                        <div class="row mt16">
+                            <label string="Allow Manual Discount" for="discount_allow_manager" class="col-lg-5 o_light_label"/>
+                            <div class="col-lg-7">
+                                <field name="discount_allow_manager"/>
+                            </div>
+                        </div>
+                        <div class="row mt16" invisible="not discount_allow_manager">
+                            <label string="Max Discount %" for="discount_max_manager" class="col-lg-5 o_light_label"/>
+                            <div class="col-lg-7">
+                                <field name="discount_max_manager" required="discount_allow_manager"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

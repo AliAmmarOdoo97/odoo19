@@ -1,0 +1,450 @@
+<odoo>
+    <record id="view_customize_flexo_project_task_filter" model="ir.ui.view">
+        <field name="name">view.customize.flexo.project.task.filter</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="vendor_designer_id"/>
+                <field name="vendor_production_id"/>
+                <field name="po_vendor_id"/>
+                <separator/>
+                <filter string="Done Tasks" name="tasks_is_done" domain="[('is_task_done', '=', True)]"/>
+                <filter string="Not Done Tasks" name="tasks_is_not_done" domain="[('is_task_done', '=', False)]"/>
+                <filter string="On Last 7 Days" name="on_last_7_days"
+                        domain="[('processing_date', '>', datetime.datetime.now() - relativedelta(days=7))]"/>
+            </xpath>
+
+            <xpath expr="//filter[@name='create_date']" position="after">
+                <separator/>
+                <filter name="group_by_po_vendor" string="Vendor" domain="[]" context="{'group_by': 'po_vendor_id'}"/>
+                <filter name="group_by_vendor_designer" string="Vendor Designer" domain="[]"
+                        context="{'group_by': 'vendor_designer_id'}"/>
+                <filter name="group_by_vendor_production" string="Vendor Production" domain="[]"
+                        context="{'group_by': 'vendor_production_id'}"/>
+                <filter string="Group By Processing Day" name="group_by_processing_date_day"
+                        context="{'group_by':'processing_date:day'}"
+                />
+                <filter string="City" name="filter_delivery_city" context="{'group_by': 'delivery_city'}"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_project_task_tree" model="ir.ui.view">
+        <field name="name">view.customize.flexo.project.task.tree</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_project_task_kanban" model="ir.ui.view">
+        <field name="name">view.customize.flexo.project.task.kanban</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']/../.." position="after">
+                <br/>
+                <span t-if="record.sub_customer_id.value">
+                    <field name="sub_customer_id"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_customize_flexo_project_task_form" model="ir.ui.view">
+        <field name="name">view.customize.flexo.project.task.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_upload_main_image']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_upload_separation_document']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_upload_package_document']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_reject']" position="attributes">
+                <attribute name="invisible">not show_approve_reject_buttons</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <field name="show_change_product_variant_button" invisible="1"/>
+                <button name="action_upload_cromalin_document" string="Cromalin Document" type="object"
+                        class="oe_highlight" groups="project.group_project_user"
+                        invisible="picking_batch_id"/>
+
+                <button name="action_add_services_sale" string="Add Services" type="object" class="oe_highlight"
+                        invisible="not sale_line_id"/>
+                <button name="action_change_product_variant" string="Change Product Variant" type="object"
+                        class="oe_highlight" invisible="not show_change_product_variant_button"/>
+            </xpath>
+
+            <xpath expr="//field[@name='tag_ids']/.." position="replace">
+                <group>
+                    <field name="main_image" widget="image" nolabel="1" colspan="2" style="width: auto;float: right;"
+                           options="{'size': [350, 200],'zoom': true, 'zoom_delay': 1000}"/>
+                </group>
+            </xpath>
+
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="job_name" invisible="not machine_id"/>
+                <field name="processing_date" readonly="1"/>
+                <field name="partner_id" widget="res_partner_many2one" class="o_task_customer_field" readonly="1"/>
+                <field name="sub_customer_id" widget="res_partner_many2one"
+                       invisible="not sub_customer_id"/>
+                <field name="partner_phone" widget="phone" invisible="True"/>
+                <field name="sale_order_id" invisible="True" groups="sales_team.group_sale_salesman"/>
+                <field name="sale_line_id" groups="!sales_team.group_sale_salesman" string="Sales Order Item"
+                       options='{"no_open": True}' readonly="1"
+                       context="{'create': False, 'edit': False, 'delete': False}"/>
+                <field name="sale_line_id" groups="sales_team.group_sale_salesman" string="Sales Order Item"
+                       options='{"no_create": True}' readonly="1"
+                       context="{'create': False, 'edit': False, 'delete': False, 'with_price_unit': True}"/>
+                <field name="date_deadline" invisible="1"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"
+                       context="{'project_id': project_id}" invisible="1"/>
+                <field name="attachment_link" widget="url"/>
+                <field name="job_document_folder_id" invisible="1"/>
+                <field name="documents_folder_id" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <field name="job_code" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='task_properties']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='sub_tasks_page']" position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <xpath expr="//page[@name='description_page']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='checklist']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='separation_documents']" position="attributes">
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='extra_info']" position="attributes">
+                <attribute name="groups">base.group_system</attribute>
+                <attribute name="invisible">picking_batch_id</attribute>
+            </xpath>
+
+            <xpath expr="//page[@id='timesheets_tab']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='extra_info']" position="after">
+                <page string="Technical info" name="sales_order_technical_info"
+                      invisible="not machine_id">
+                    <group>
+                        <group>
+                            <field name="print_side" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['label', 'montage']"/>
+                            <field name="print_material_kind" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="print_material_size"
+                                   invisible="project_type in ['label', 'analog', 'montage']"/>
+                            <field name="lamination_material_kind" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type in ['label', 'analog', 'montage']"/>
+                            <field name="barcode" invisible="project_type in ['analog', 'montage']"/>
+                            <field name="barcode_number"
+                                   invisible="(not barcode or project_type in ['analog', 'montage'])"/>
+                            <field name="material_color" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type != 'montage'"/>
+                        </group>
+                        <group>
+                            <field name="left_photocell"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="right_photocell"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="left_photocell_mark" widget="radio" options="{'horizontal': true}"
+                                   invisible="(not left_photocell or project_type in ['analog', 'montage'])"/>
+                            <field name="left_photocell_path" widget="radio" options="{'horizontal': true}"
+                                   invisible="(not left_photocell or project_type in ['analog', 'montage'])"/>
+                            <field name="right_photocell_mark" widget="radio" options="{'horizontal': true}"
+                                   invisible="(not right_photocell or project_type in ['analog', 'montage'])"/>
+                            <field name="right_photocell_path" widget="radio" options="{'horizontal': true}"
+                                   invisible="(not right_photocell or project_type in ['analog', 'montage'])"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Dimensions" name="sales_order_dimensions"
+                      invisible="not machine_id">
+                    <group>
+                        <group>
+                            <field name="print_material_size" invisible="project_type != 'label'"/>
+                            <field name="label_width" invisible="project_type != 'label'"/>
+                            <label for="line_width" string="Label Width + Gap"
+                                   invisible="project_type != 'label'"/>
+                            <label for="line_width" invisible="project_type != 'digital'"/>
+                            <div class="o_row" invisible="project_type in ['analog', 'montage']">
+                                <field name="line_width"/>
+                            </div>
+                            <field name="line_repeat"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="print_width"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="cylinder_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="cylinder_repeat"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <label for="row_height" string="Label Height + Gap"
+                                   invisible="project_type != 'label'"/>
+                            <label for="row_height" invisible="project_type != 'digital'"/>
+                            <div class="o_row" invisible="project_type in ['analog', 'montage']">
+                                <field name="row_height"/>
+                            </div>
+                            <field name="plate_height"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="length_mm" invisible="project_type != 'montage'"/>
+                            <field name="width_mm"
+                                   invisible="project_type not in ['analog', 'montage']"/>
+                            <field name="height_mm" invisible="project_type != 'montage'"/>
+                        </group>
+                        <group>
+                            <field name="label_height" invisible="project_type != 'label'"/>
+                            <field name="full_print_width"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="full_print_height"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="height_mm" invisible="project_type != 'analog'"/>
+                            <field name="cm_discount"/>
+                            <field name="discount_value" invisible="not cm_discount"/>
+                            <field name="total_cm"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Colors" name="sales_order_colors" invisible="not machine_id">
+                    <field name="color_line_ids">
+                        <list string="Color Lines">
+                            <field name="color_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="color_value" widget="color" optional="show"/>
+                            <field name="is_checked"/>
+                            <field name="width_mm"
+                                   column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                            <field name="height_mm"
+                                   column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                            <field name="cm2"
+                                   column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                        </list>
+                    </field>
+
+                    <group>
+                        <field name="color_pantone" string="Pantone"/>
+                        <field name="no_copies" invisible="project_type != 'analog'"/>
+                    </group>
+                    <group>
+                        <field name="color_count"/>
+                    </group>
+
+
+                    <group invisible="not color_pantone">
+                        <field name="pantone_line_ids">
+                            <list string="Pantone Lines">
+                                <field name="sequence" widget="handle"/>
+                                <field name="color_id" options="{'no_open':True,'no_create':True}"
+                                       context="{'tree_view_ref': 'customize_flexo.view_sale_order_pantone_color_readonly_tree'}"/>
+                                <field name="color_value" widget="color" optional="show"/>
+                                <field name="width_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="height_mm"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                                <field name="cm2"
+                                       column_invisible="parent.project_type not in ['analog', 'montage']"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+
+                <page string="Machine" name="sales_order_machine" invisible="not machine_id">
+                    <group>
+                        <group>
+                            <field name="machine_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="project_type_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="machine_thickness_name"/>
+                            <field name="machine_thickness_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="1"/>
+                            <field name="product_variant_line_id" options="{'no_open':True,'no_create':True}"/>
+                            <field name="product_plate_kind_value"/>
+                            <field name="product_variant_vendor_pricelist_id"
+                                   options="{'no_open':True,'no_create':True}"/>
+                            <field name="lpi_line_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type in ['label', 'montage']"/>
+                            <field name="lpi_value"
+                                   invisible="project_type not in ['label', 'montage']"/>
+                            <field name="displacement_type" invisible="project_type != 'digital'"/>
+                            <field name="displacement_value_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="(displacement_type == 'none' or project_type != 'digital')"/>
+                            <field name="machine_notes"/>
+                            <field name="project_type" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="print_side" widget="radio" options="{'horizontal': true}"
+                                   invisible="project_type != 'label'"/>
+                            <field name="delivery_city"/>
+                            <field name="machine_print_width"/>
+                            <field name="machine_color_count"/>
+                            <field name="distortion"/>
+                            <field name="microdot" invisible="project_type != 'digital'"/>
+                            <field name="logo" invisible="project_type == 'label'"/>
+                            <field name="prova" invisible="project_type != 'montage'"/>
+                            <field name="silicon" invisible="project_type != 'montage'"/>
+                            <field name="cut_mask" invisible="project_type in ['montage', 'analog']"/>
+                            <field name="cut_line" invisible="project_type != 'digital'"/>
+                            <field name="separation"/>
+                            <field name="cromalin" invisible="project_type in ['label', 'montage']"/>
+                            <field name="web_guide"
+                                   invisible="project_type in ['analog', 'montage']"/>
+                            <field name="acetate_height" invisible="project_type != 'montage'"/>
+                            <field name="edge_bead_id" options="{'no_open':True,'no_create':True}"
+                                   invisible="project_type != 'montage'"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Turkish Print Card" name="turkish_print_card"
+                      invisible="picking_batch_id">
+                    <field name="turkish_print_card" options="{'collaborative': true, 'resizable': false}"
+                           placeholder="Turkish Print Card..."/>
+                </page>
+            </xpath>
+
+            <xpath expr="//span[@id='end_button_box']" position="before">
+                <button name="%(documents_project.action_view_documents_project_task)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        groups="documents.group_documents_user"
+                        invisible="not project_use_documents or (not job_document_folder_id and not documents_folder_id)">
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//button[@name='%(documents_project.action_view_documents_project_task)d']"
+                   position="attributes">
+                <attribute name="context">{
+                    'default_partner_id': partner_id,
+                    'searchpanel_default_user_folder_id': job_document_folder_id and str(job_document_folder_id) or (documents_folder_id and str(documents_folder_id) or False),
+                }</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <record id="menuitem_action_print_daily_tasks_gazi_antep" model="ir.actions.server">
+        <field name="name">Print Daily Tasks Report Gaziantep</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.print_daily_all_tasks_report("gaziantep")
+        </field>
+    </record>
+    <record id="menuitem_action_print_daily_tasks_istanbul" model="ir.actions.server">
+        <field name="name">Print Daily Tasks Report Istanbul</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.print_daily_all_tasks_report("istanbul")
+        </field>
+    </record>
+    <record id="menuitem_action_print_daily_tasks_erbil" model="ir.actions.server">
+        <field name="name">Print Daily Tasks Report Erbil</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.print_daily_all_tasks_report("erbil")
+        </field>
+    </record>
+    <record id="menuitem_action_print_daily_tasks_cairo" model="ir.actions.server">
+        <field name="name">Print Daily Tasks Report Cairo</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.print_daily_all_tasks_report("cairo")
+        </field>
+    </record>
+    <record id="menuitem_action_print_daily_tasks" model="ir.actions.server">
+        <field name="name">Print Daily Tasks Report</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.print_daily_all_tasks_report()</field>
+    </record>
+
+    <record id="action_project_task_user_tree" model="ir.actions.act_window">
+        <field name="name">Tasks Report</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+        <field name="context">{'all_task':0,'search_default_on_last_7_days':1,
+            'search_default_filter_delivery_city':1}
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No data yet!
+            </p>
+            <p>
+                Analyze the progress of your projects and the performance of your employees.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="menuitem_print_daily_tasks" name="Daily Tasks Report" parent="project.menu_project_report"
+              action="customize_flexo.menuitem_action_print_daily_tasks"
+              groups="project.group_project_manager"
+              sequence="12"/>
+    <menuitem id="menuitem_print_daily_tasks_istanbul" name="Istanbul Daily Report" parent="project.menu_project_report"
+              action="customize_flexo.menuitem_action_print_daily_tasks_istanbul"
+              groups="customize_flexo.group_see_istanbul_daily_reports"
+              sequence="13"/>
+    <menuitem id="menuitem_print_daily_tasks_gazi_antep" name="Gaziantep Daily Report"
+              parent="project.menu_project_report"
+              action="customize_flexo.menuitem_action_print_daily_tasks_gazi_antep"
+              groups="customize_flexo.group_see_gazi_antep_daily_reports"
+              sequence="14"/>
+    <menuitem id="menuitem_print_daily_tasks_erbil" name="Erbil Daily Report"
+              parent="project.menu_project_report"
+              action="customize_flexo.menuitem_action_print_daily_tasks_erbil"
+              groups="customize_flexo.group_see_erbil_daily_reports"
+              sequence="15"/>
+    <menuitem id="menuitem_print_daily_tasks_cairo" name="Cairo Daily Report"
+              parent="project.menu_project_report"
+              action="customize_flexo.menuitem_action_print_daily_tasks_cairo"
+              groups="customize_flexo.group_see_cairo_daily_reports"
+              sequence="16"/>
+    <!--    <menuitem id="menu_project_report_task"-->
+    <!--              name="Tasks Report"-->
+    <!--              action="customize_flexo.action_project_task_user_tree"-->
+    <!--              parent="project.menu_project_report"-->
+    <!--              groups="project.group_project_manager"-->
+    <!--              sequence="11"/>-->
+
+    <record id="action_recompute_delivery_city_project_task_server" model="ir.actions.server">
+        <field name="name">Recompute delivery City</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.recompute_delivery_city()</field>
+    </record>
+
+    <record id="project.action_view_all_task" model="ir.actions.act_window">
+        <field name="context">{'search_default_my_tasks': 1, 'search_default_open_tasks':
+            1,'search_default_tasks_is_not_done': 1 ,'all_task': 0, 'default_user_ids': [(4, uid)]}
+        </field>
+    </record>
+</odoo>

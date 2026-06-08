@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>POS Restriction | Description</title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet" />
+  <!-- Bootstrap 5 CSS cdn -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .card-header .card-title img {
+      transform: rotate(180deg);
+    }
+
+    .card-header.collapsed .card-title img {
+      transform: rotate(0deg);
+    }
+  </style>
+</head>
+
+<body>
+  <section>
+    <div class="container shadow px-0" style="border-radius: 8px">
+      <!-- header -->
+      <div class="px-md-5 p-2" style="border-radius: 20px; font-family: 'Inter', sans-serif; background-color: #effffd">
+        <div
+          class="pt-4 d-flex position-relative justify-content-lg-between justify-content-center align-items-center pb-1 z-2"
+          style="z-index: 10">
+          <!-- logo -->
+          <div class="d-lg-flex d-none align-items-center">
+            <div class="me-1">
+              <img height="44" width="80" src="./img/logo_limafac.png" alt="" />
+            </div>
+          </div>
+          <!-- phone number-->
+          <a class="d-lg-flex d-none align-items-center justif-content-center px-4 py-3 text-center"
+            href="tel:+51966867023" style="
+                padding: 12px 15px !important;
+                font-family: 'Inter', sans-serif;
+                text-decoration: none;
+                background-color: #20B0A5;
+                border-radius: 8px;
+                font-style: normal;
+                font-weight: 600;
+                font-size: 14px;
+                line-height: 18.6px;
+                text-transform: capitalize;
+                color: #fff;
+              ">
+            <img class="me-2" width="14" height="14" src="./img/call.png" alt="" />
+            +51 966 867 023
+          </a>
+        </div>
+      </div>
+      <!-- content -->
+      <div class="mb-4" style="border-radius: 20px; font-family: 'Inter', sans-serif">
+        <div class="tab-content py-2" id="myTabContent">
+          <!-- overview -->
+          <div aria-labelledby="overview-tab" class="tab-pane fade active show" id="overview" role="tabpanel"
+            style="background-color: #effffe">
+            <div class="row position-relative justify-content-center">
+              <h1 class="mb-2 col-12" style="
+                      font-weight: 700;
+                      font-size: 36px;
+                      line-height: 60px;
+                      text-align: center;
+                      color: #171618;
+                    ">
+                <span style="color: #20B0A5">POS Restriction </span>
+                Per User
+              </h1>
+              <p style="
+                      text-align: center;
+                      font-weight: 400;
+                      font-size: 16px;
+                      line-height: 25px;
+                      color: #171618;
+                    " class="mb-4 col-lg-7 col-12">
+                Restrict access to Point of Sale terminals based on user assignment. Simple, secure, and effective.
+              </p>
+              <div class="d-flex flex-row flex-wrap justify-content-center align-items-center col-12 mb-lg-2 mb-3">
+                <!-- button community-->
+                <a class="d-flex align-items-center justify-content-center px-4 py-3 text-center m-2" href="#"
+                  target="_blank" style="
+                        padding: 10px 25px !important;
+                        font-family: 'Inter', sans-serif;
+                        text-decoration: none;
+                        background-color: #20B0A5;
+                        border-radius: 8px;
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 18.6px;
+                        text-transform: capitalize;
+                        color: #ffffff;
+                        border: 2px solid #20B0A5;
+                      ">
+                  <img alt="" height="24" width="24" class="me-2" loading="lazy" src="./img/icons-svg/community.svg" />
+                  Community
+                </a>
+                <!-- button enterprise-->
+                <a class="d-flex align-items-center justify-content-center px-4 py-3 text-center m-2" target="_blank"
+                  href="#" style="
+                        padding: 10px 25px !important;
+                        font-family: 'Inter', sans-serif;
+                        text-decoration: none;
+                        background-color: #20B0A5;
+                        border-radius: 8px;
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 18.6px;
+                        text-transform: capitalize;
+                        color: #ffffff;
+                        border: 2px solid #20B0A5;
+                      ">
+                  <img alt="" height="24" width="24" class="me-2" loading="lazy" src="./img/icons-svg/enterprise.svg" />
+                  Enterprise
+                </a>
+                <!-- button odoo.sh-->
+                <a class="d-flex align-items-center justify-content-center px-4 py-3 text-center m-2" target="_blank"
+                  href="#" style="
+                        padding: 10px 25px !important;
+                        font-family: 'Inter', sans-serif;
+                        text-decoration: none;
+                        background-color: #20B0A5;
+                        border-radius: 8px;
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 18.6px;
+                        text-transform: capitalize;
+                        color: #ffffff;
+                        border: 2px solid #20B0A5;
+                      ">
+                  <img alt="" height="24" width="24" class="me-2" loading="lazy" src="./img/icons-svg/odoo-sh.svg" />
+                  Odoo.sh
+                </a>
+                <!-- button multi-language-->
+                <a class="d-flex align-items-center justify-content-center px-4 py-3 text-center m-2" target="_blank"
+                  href="#" style="
+                        padding: 10px 25px !important;
+                        font-family: 'Inter', sans-serif;
+                        text-decoration: none;
+                        background-color: #20B0A5;
+                        border-radius: 8px;
+                        font-style: normal;
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 18.6px;
+                        text-transform: capitalize;
+                        color: #ffffff;
+                        border: 2px solid #20B0A5;
+                      ">
+                  <img alt="" height="24" width="24" class="me-2" loading="lazy"
+                    src="./img/icons-svg/multi-language.svg" />
+                  Multi-language
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Description -->
+          <div class="row mx-auto px-md-5 py-lg-5 p-2" style="background-color: #ffeffa">
+            <div class="col-md-12">
+              <div style="
+                      font-family: 'Inter', sans-serif;
+                      font-style: normal;
+                      font-weight: 700;
+                      line-height: 120%;
+                      text-align: center;
+                      text-transform: capitalize;
+                      font-size: 28px;
+                      margin-bottom: 8px;
+                      margin-top: 20px;
+                    ">
+                <span style="color: #0b0d0e; font-size: 28px">Security & Control Features</span>
+              </div>
+              <p style="
+                      font-family: 'Inter', sans-serif;
+                      font-style: normal;
+                      font-weight: 400;
+                      font-size: 16px;
+                      line-height: 26px;
+                      text-align: center;
+                      color: #838696;
+                      margin-bottom: 40px;
+                    ">
+                Restrict user access to specific Point of Sale configurations directly from the user form.
+              </p>
+            </div>
+            <!-- 1 -->
+            <div class="col-xl-4 h-100 mb-3 col-lg-6 col-12" style="min-height: 164px">
+              <div class="d-flex flex-column gap-3 p-3" style="
+                      border: 2px solid #e5e7eb;
+                      border-radius: 22px;
+                      min-height: 160px;
+                      background-color: #fafafa;
+                    ">
+                <div class="d-flex align-items-center gap-2" style="">
+                  <div style="
+                          border: 1px solid rgb(229, 231, 235);
+                          height: 61px;
+                          width: 61px;
+                          display: flex;
+                          border-radius: 10px;
+                          background-color: #ffffff;
+                        " class="d-flex justify-content-center align-items-center">
+                    <img alt="" src="./img/icons-svg/retail.svg" style="" />
+                  </div>
+                  <div style="
+                          font-weight: 600;
+                          font-size: 16px;
+                          color: rgb(23, 22, 24);
+                        ">
+                    Automatic Restriction
+                  </div>
+                </div>
+                <ul style="
+                        font-weight: 400;
+                        font-size: 12px;
+                        color: #838696;
+                        margin-bottom: 0px;
+                        padding-left: 20px;
+                        line-height: 20px;
+                      ">
+                  <li>
+                    Simply assign "Allowed POS" in the user settings and the restriction is applied automatically.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- 3 -->
+            <div class="col-xl-4 h-100 mb-3 col-lg-6 col-12" style="min-height: 164px">
+              <div class="d-flex flex-column gap-3 p-3" style="
+                      border-radius: 22px;
+                      min-height: 160px;
+                      background-color: #fafafa;
+                      border: 2px solid #e5e7eb;
+                    ">
+                <div class="d-flex align-items-center gap-2" style="">
+                  <div style="
+                          border: 1px solid rgb(229, 231, 235);
+                          height: 61px;
+                          width: 61px;
+                          display: flex;
+                          border-radius: 10px;
+                          background-color: #ffffff;
+                        " class="d-flex justify-content-center align-items-center">
+                    <img src="./img/icons-svg/easy-install.svg" alt="" style="" />
+                  </div>
+                  <div style="
+                          font-weight: 600;
+                          font-size: 16px;
+                          color: rgb(23, 22, 24);
+                        ">
+                    Easy Configuration
+                  </div>
+                </div>
+                <ul style="
+                        font-weight: 400;
+                        font-size: 12px;
+                        color: #838696;
+                        margin-bottom: 0px;
+                        padding-left: 20px;
+                        line-height: 20px;
+                      ">
+                  <li>
+                    No complex rules. Just select the allowed POS from the dropdown in User settings.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- 4 -->
+            <div class="col-xl-4 h-100 mb-3 col-lg-6 col-12" style="min-height: 164px">
+              <div class="d-flex flex-column gap-3 p-3" style="
+                      border-radius: 22px;
+                      min-height: 160px;
+                      background-color: #fafafa;
+                      border: 2px solid #e5e7eb;
+                    ">
+                <div class="d-flex align-items-center gap-2" style="">
+                  <div style="
+                          border: 1px solid rgb(229, 231, 235);
+                          height: 61px;
+                          width: 61px;
+                          display: flex;
+                          border-radius: 10px;
+                          background-color: #ffffff;
+                        " class="d-flex justify-content-center align-items-center">
+                    <img src="./img/icons-svg/multi-language-color.svg" alt="" style="" />
+                  </div>
+                  <div style="
+                          font-weight: 600;
+                          font-size: 16px;
+                          color: rgb(23, 22, 24);
+                        ">
+                    Multi-language Support
+                  </div>
+                </div>
+                <ul style="
+                        font-weight: 400;
+                        font-size: 12px;
+                        color: #838696;
+                        margin-bottom: 0px;
+                        padding-left: 20px;
+                        line-height: 20px;
+                      ">
+                  <li>English and Spanish out-of-the-box with easy translation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- Features -->
+          <div class="row pt-5 justify-content-center mx-auto">
+            <div class="col-12 d-flex flex-column justify-content-center align-items-center">
+              <h1 class="mb-2 col-12" style="
+                      font-weight: 700;
+                      font-size: 28px;
+                      line-height: 60px;
+                      text-align: center;
+                      color: #171618;
+                    ">
+                <span style="color: #20B0A5">How It Works </span>
+              </h1>
+              <!-- Screenshots Section -->
+              <section class="container" style="max-width: 1200px; margin: 0 auto; padding: 10px;">
+                <div id="my-tab-content" class="tab-content">
+                  <div class="tab-pane active" id="odoo_pos_restriction">
+                    <section class="container" style="max-width: 1200px; margin: 0 auto; padding: 10px;">
+                      <div class="">
+                        <div class=''>
+                          <div class="card"
+                            style="background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); margin-bottom: 15px; overflow: hidden;">
+                            <div class="card-header" style="padding: 10px;">
+                              <h3 style="font-size: 18px; font-weight: 500; color: #333; margin: 0;"><i
+                                  class="fa fa-desktop" /></i><b>Configuration Workflow</b></h3>
+                            </div>
+                            <div class="card-body" style="padding: 10px;">
+
+                              <!-- Step 1: User Settings -->
+                              <section class="container lead"
+                                style="max-width: 1200px; margin: 0 auto; padding: 10px; font-size: 14px; line-height: 1.4;">
+                                <div class="card-header alert alert-success"
+                                  style="padding: 10px; border-radius: 6px; margin-bottom: 10px; background: linear-gradient(135deg, #0F817B 0%, #20B0A5 50%, #7EE6DB 100%); color: white; border: none;">
+                                  <i class="fa fa-hand-o-right"></i><b>Step 1: Go to User Settings</b>
+                                </div>
+                                <p style="font-size:14px">
+                                  <em>Navigate to Settings > Users > Access Rights tab. Locate the "Allowed POS"
+                                    field.</em>
+                                </p>
+                                <p style="padding:8px;"><img src="one.png" alt="User Settings"
+                                    style="width: 100%; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; padding: 4px; background-color: #fff;" />
+                                </p>
+                              </section>
+
+                              <!-- Step 2: Assign POS -->
+                              <section class="container lead"
+                                style="max-width: 1200px; margin: 0 auto; padding: 10px; font-size: 14px; line-height: 1.4;">
+                                <div class="card-header alert alert-success"
+                                  style="padding: 10px; border-radius: 6px; margin-bottom: 10px; background: linear-gradient(135deg, #0F817B 0%, #20B0A5 50%, #7EE6DB 100%); color: white; border: none;">
+                                  <i class="fa fa-hand-o-right"></i><b>Step 2: Assign Specific POS</b>
+                                </div>
+                                <p style="font-size:14px">
+                                  <em>Select the POS configurations this user is allowed to access. Leave empty if you
+                                    want them to access all POS.</em>
+                                </p>
+                                <p style="padding:8px;"><img src="two.png" alt="Assign POS"
+                                    style="width: 100%; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; padding: 4px; background-color: #fff;" />
+                                </p>
+                              </section>
+
+                              <!-- Step 3: Verify -->
+                              <div class="card-header" style="padding: 10px;">
+                                <h3 style="font-size: 18px; font-weight: 500; color: #333; margin: 0;"><i
+                                    class="fa fa-check-circle"></i><b>Step 3: Verify</b></h3>
+                              </div>
+                              <section class="container lead"
+                                style="max-width: 1200px; margin: 0 auto; padding: 10px; font-size: 14px; line-height: 1.4;">
+                                <div class="card-header alert alert-success"
+                                  style="padding: 10px; border-radius: 6px; margin-bottom: 10px; background: linear-gradient(135deg, #0F817B 0%, #20B0A5 50%, #7EE6DB 100%); color: white; border: none;">
+                                  <i class="fa fa-hand-o-right"></i><b>Restricted Access</b>
+                                </div>
+                                <p style="font-size:14px">When the user logs in, they will only see the Point of Sale
+                                  assigned to them.</p>
+                                <div style="text-align: center;">
+                                  <p style="width: 80%; margin: 0 auto;"><img src="tree.png" alt="Restricted View"
+                                      style="width: 100%; max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; padding: 4px; background-color: #fff;" />
+                                  </p>
+                                </div>
+                                <br />
+                              </section>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Installation & Setup -->
+          <div class="row mx-auto px-md-5 py-lg-5 p-2" style="background-color: #f2ffef">
+            <div class="col-md-12">
+              <div style="
+                      font-family: 'Inter', sans-serif;
+                      font-style: normal;
+                      font-weight: 700;
+                      line-height: 120%;
+                      text-align: center;
+                      text-transform: capitalize;
+                      font-size: 28px;
+                      margin-bottom: 8px;
+                      margin-top: 20px;
+                    ">
+                Get started in minutes
+                <span style="color: #4ECDC4">Installation &amp; Setup</span>
+              </div>
+              <p style="
+                      font-family: 'Inter', sans-serif;
+                      font-style: normal;
+                      font-weight: 400;
+                      font-size: 16px;
+                      line-height: 26px;
+                      text-align: center;
+                      color: #838696;
+                      margin-bottom: 40px;
+                    ">
+                Installing POS Restriction is simple and straightforward.
+              </p>
+            </div>
+
+            <div class="col-xl-6 h-100 mb-6 col-lg-6 col-6 mx-auto" style="min-height: 164px">
+              <div class="d-flex flex-column gap-3 p-3" style="
+                      border-radius: 22px;
+                      min-height: 214px;
+                      background-color: #fafafa;
+                      border: 2px solid #e5e7eb;
+                    ">
+                <div class="d-flex align-items-center gap-2" style="">
+                  <div style="
+                          border: 1px solid rgb(229, 231, 235);
+                          height: 61px;
+                          width: 61px;
+                          display: flex;
+                          border-radius: 10px;
+                          background-color: #ffffff;
+                        " class="d-flex justify-content-center align-items-center">
+                    <img alt="" src="./img/icons-svg/easy-install.svg" style="" />
+                  </div>
+                  <div style="
+                          font-weight: 600;
+                          font-size: 16px;
+                          color: rgb(23, 22, 24);
+                        ">
+                    Quick Installation
+                  </div>
+                </div>
+                <ul style="
+                        font-weight: 400;
+                        font-size: 12px;
+                        color: #838696;
+                        margin-bottom: 0px;
+                        padding-left: 20px;
+                        line-height: 20px;
+                      ">
+                  <li>Download the module from the Odoo App Store.</li>
+                  <li>Install it in your Odoo instance (Apps → Search "POS Restriction" → Install)</li>
+                  <li>The module automatically adds the "Allowed POS" field to users.</li>
+                  <li>Start assigning POS to users immediately.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ideal for -->
+          <div class="col-md-12 pt-3 pb-md-5 pb-2 text-center" style="background-color: #fafafa">
+            <a class="d-inline-block px-4 pb-5 pt-4 text-center" href="#features" style="
+                        font-family: 'Inter', sans-serif;
+                        text-decoration: none;
+                        border-radius: 5px;
+                        font-style: normal;
+                        font-weight: 600;
+                        font-size: 28px;
+                        line-height: 45px;
+                        text-transform: capitalize;
+                        color: #171618;
+                      ">
+              Ideal for
+              <span style="color: #20B0A5">Multiple Industries</span>
+            </a>
+
+            <div class="row px-md-4 px-2 justify-content-center" style="row-gap: 24px">
+              <!-- industry-1 -->
+              <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+                <div class="d-flex flex-column overflow-hidden" style="
+                                  box-shadow: 0px 3.71px 22.23px 0px #00000005;
+                                  border-radius: 16px;
+                                  overflow: hidden;
+                                ">
+                  <div class="d-flex justify-content-center align-items-center" style="
+                                    height: 100px;
+                                    background-color: #F0FFFE;
+                                    padding: 15px;
+                                  ">
+                    <img src="./img/icons-svg/industry-retail.svg" class="img-fluid" height="70" width="70"
+                      alt="Retail Stores" />
+                  </div>
+                  <div class="bg-white text-center" style="
+                                    height: 70px;
+                                    padding: 15px 10px;
+                                    font-family: 'Inter', sans-serif;
+                                    color: #000000;
+                                    font-size: 14px;
+                                    line-height: 24px;
+                                    font-weight: 500;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  ">
+                    Retail Stores
+                  </div>
+                </div>
+              </div>
+              <!-- industry-2 -->
+              <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+                <div class="d-flex flex-column overflow-hidden" style="
+                                  box-shadow: 0px 3.71px 22.23px 0px #00000005;
+                                  border-radius: 16px;
+                                  overflow: hidden;
+                                ">
+                  <div class="d-flex justify-content-center align-items-center" style="
+                                    height: 100px;
+                                    background-color: #F0FFFE;
+                                    padding: 15px;
+                                  ">
+                    <img src="./img/icons-svg/industry-restaurant.svg" class="img-fluid" height="70" width="70"
+                      alt="Restaurants & Cafes" />
+                  </div>
+                  <div class="bg-white text-center" style="
+                                    height: 70px;
+                                    padding: 15px 10px;
+                                    font-family: 'Inter', sans-serif;
+                                    color: #000000;
+                                    font-size: 14px;
+                                    line-height: 24px;
+                                    font-weight: 500;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  ">
+                    Restaurants & Cafes
+                  </div>
+                </div>
+              </div>
+              <!-- industry-3 -->
+              <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+                <div class="d-flex flex-column overflow-hidden" style="
+                                  box-shadow: 0px 3.71px 22.23px 0px #00000005;
+                                  border-radius: 16px;
+                                  overflow: hidden;
+                                ">
+                  <div class="d-flex justify-content-center align-items-center" style="
+                                    height: 100px;
+                                    background-color: #F0FFFE;
+                                    padding: 15px;
+                                  ">
+                    <img src="./img/icons-svg/industry-services.svg" class="img-fluid" height="70" width="70"
+                      alt="Service Businesses" />
+                  </div>
+                  <div class="bg-white text-center" style="
+                                    height: 70px;
+                                    padding: 15px 10px;
+                                    font-family: 'Inter', sans-serif;
+                                    color: #000000;
+                                    font-size: 14px;
+                                    line-height: 24px;
+                                    font-weight: 500;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  ">
+                    Service Businesses
+                  </div>
+                </div>
+              </div>
+              <!-- industry-4 -->
+              <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+                <div class="d-flex flex-column overflow-hidden" style="
+                                  box-shadow: 0px 3.71px 22.23px 0px #00000005;
+                                  border-radius: 16px;
+                                  overflow: hidden;
+                                ">
+                  <div class="d-flex justify-content-center align-items-center" style="
+                                    height: 100px;
+                                    background-color: #F0FFFE;
+                                    padding: 15px;
+                                  ">
+                    <img src="./img/icons-svg/industry-factory.svg" class="img-fluid" height="70" width="70"
+                      alt="Manufacturing" />
+                  </div>
+                  <div class="bg-white text-center" style="
+                                    height: 70px;
+                                    padding: 15px 10px;
+                                    font-family: 'Inter', sans-serif;
+                                    color: #000000;
+                                    font-size: 14px;
+                                    line-height: 24px;
+                                    font-weight: 500;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                  ">
+                    Manufacturing
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>

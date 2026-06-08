@@ -1,0 +1,78 @@
+<odoo>
+    <data noupdate="0">
+        <function name="write" model="ir.model.data">
+            <value model="ir.model.data"
+                   search="[('module', '=', 'project'), ('name', '=', 'project_public_members_rule')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <function name="write" model="ir.model.data">
+            <value model="ir.model.data" search="[('module', '=', 'project'), ('name', '=', 'task_visibility_rule')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <function name="write" model="ir.model.data">
+            <value model="ir.model.data" search="[('module', '=', 'project'), ('name', '=', 'ir_rule_private_task')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <function name="write" model="ir.model.data">
+            <value model="ir.model.data"
+                   search="[('module', '=', 'project'), ('name', '=', 'task_type_own_write_rule')]"/>
+            <value eval="{'noupdate': False}"/>
+        </function>
+
+        <record id="project.project_public_members_rule" model="ir.rule">
+            <field name="domain_force">[('id','in',user.allowed_project_ids.ids)]</field>
+        </record>
+
+        <record id="project.task_visibility_rule" model="ir.rule">
+            <field name="domain_force">
+                [('project_id','in',user.allowed_project_ids.ids),('stage_id','in',user.allowed_stage_ids.ids),
+                ('stage_id.is_not_visible_users','=',False),('is_hold','=',False),
+                '|',('stage_id.is_shipment','=',False),('delivery_city','in',user.delivery_cities.split(","))]
+            </field>
+        </record>
+
+        <record id="project.ir_rule_private_task" model="ir.rule">
+            <field name="domain_force">
+                [('project_id','in',user.allowed_project_ids.ids),('stage_id','in',user.allowed_stage_ids.ids),
+                ('stage_id.is_not_visible_users','=',False),('is_hold','=',False),
+                '|',('stage_id.is_shipment','=',False),('delivery_city','in',user.delivery_cities.split(","))]
+            </field>
+        </record>
+
+        <record id="project.task_type_own_write_rule" model="ir.rule">
+            <field name="domain_force">
+                ['|',('user_id', '=', user.id),('id','in',user.allowed_stage_ids.ids)]
+            </field>
+            <field name="perm_read" eval="True"/>
+        </record>
+
+        <record model="res.groups" id="group_see_gazi_antep_daily_reports">
+            <field name="name">Can See Gaziantep Reports</field>
+            <field name="implied_ids" eval="[(4, ref('project.group_project_user'))]"/>
+        </record>
+        <record model="res.groups" id="group_see_istanbul_daily_reports">
+            <field name="name">Can See Istanbul Reports</field>
+            <field name="implied_ids" eval="[(4, ref('project.group_project_user'))]"/>
+        </record>
+
+        <record model="res.groups" id="group_see_erbil_daily_reports">
+            <field name="name">Can See Erbil Reports</field>
+            <field name="implied_ids" eval="[(4, ref('project.group_project_user'))]"/>
+        </record>
+
+        <record model="res.groups" id="group_see_cairo_daily_reports">
+            <field name="name">Can See Cairo Reports</field>
+            <field name="implied_ids" eval="[(4, ref('project.group_project_user'))]"/>
+        </record>
+
+        <record id="stock_picking_employees_customer_rule_portal" model="ir.rule">
+            <field name="name">Portal Transfers: Employees Customer</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain_force">[('partner_id','=',user.partner_id.parent_id.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+    </data>
+</odoo>

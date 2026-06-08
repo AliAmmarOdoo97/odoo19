@@ -1,0 +1,648 @@
+.table-pantone-colors-container table,
+tr,
+td,
+th {
+    border-left: 1px solid #ddd;
+    padding: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.table-pantone-colors-container a {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#pantone_colors_info {
+    margin-left: auto !important;
+    margin-bottom: 3rem !important;
+}
+
+.color-value-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.table-pantone-colors-container .color-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.table-pantone-colors-container table {
+    border-collapse: collapse;
+    width: 400px;
+    margin-bottom: 20px;
+}
+
+.table-pantone-colors-container th {
+    background-color: #f2f2f2;
+    text-align: left;
+    padding: 8px;
+    color: #35979C;
+}
+
+.table-pantone-colors-container tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.table-pantone-colors-container td {
+    border-left: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.table-pantone-colors-container .remove-pantone-line {
+    background-color: transparent;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.table-pantone-colors-container .remove-pantone-line i {
+    pointer-events: none;
+    color: red;
+}
+
+.table-pantone-colors-container #add_pantone_color {
+    background-color: #35979C;
+    color: #fff !important;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.table-pantone-colors-container .color-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.table-pantone-colors-container td:empty::before {
+    content: "Select a color";
+    color: #aaa;
+}
+
+.table-pantone-colors-container .tr:last-child {
+    border: none !important;
+    outline: none !important;
+}
+
+.table-pantone-colors-container select {
+    width: 100%;
+    outline: none;
+    padding: 0.5rem;
+    border: none;
+    background-color: transparent;
+}
+
+/* Trash Icon */
+.table-pantone-colors-container .gg-trash {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    transform: scale(var(--ggs, 1));
+    width: 10px;
+    height: 12px;
+    border: 2px solid transparent;
+    box-shadow:
+        0 0 0 2px,
+        inset -2px 0 0,
+        inset 2px 0 0;
+    border-bottom-left-radius: 1px;
+    border-bottom-right-radius: 1px;
+    margin-top: 4px
+}
+
+.table-pantone-colors-container .gg-trash::after,
+.table-pantone-colors-container .gg-trash::before {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    position: absolute
+}
+
+.table-pantone-colors-container .gg-trash::after {
+    background: currentColor;
+    border-radius: 3px;
+    width: 16px;
+    height: 2px;
+    top: -4px;
+    left: -5px
+}
+
+.table-pantone-colors-container .gg-trash::before {
+    width: 10px;
+    height: 4px;
+    border: 2px solid;
+    border-bottom: transparent;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    top: -7px;
+    left: -2px
+}
+
+.pantone_colors_info {
+    margin: 2rem 0 1rem auto;
+}
+
+/* style from the odoo editor */
+.portal-form-container-style {
+    background-image: url(../images/My\ Website.png);
+    background-size: 35%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#quotation-form {
+    background-color: #ffffff;
+    padding: 40px;
+}
+
+.quotation-tab {
+    display: none;
+}
+
+.quotation-step {
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbbbbb;
+    border: none;
+    border-radius: 50%;
+    display: inline-block;
+    opacity: 0.5;
+}
+
+.quotation-step.active {
+    opacity: 1;
+}
+
+.quotation-step.finish {
+    background-color: #04AA6D;
+}
+
+.o_portal_submenu {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.o_portal_submenu.breadcrumb {
+    justify-content: flex-start !important;
+}
+
+
+/* .header {
+    background: url("/web/image/668-a2c40a02/bg-089.jpg?height=256");
+    max-height: 260px;
+    padding: 2rem 2rem;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.header img {
+    width: 150px;
+    cursor: pointer;
+}
+
+.header .nav-bar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.header .nav-bar ul {
+    list-style: none;
+    color: white;
+    display: flex;
+}
+
+.header .nav-bar ul li {
+    margin: .5rem;
+}
+
+.header .nav-bar ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.header .search-input {
+    display: flex ;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+}
+
+.header .search-input h1 {
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+}
+
+.header .search-input input {
+    padding: .7rem;
+    width: 500px;
+    border-radius: 50px 0px 0 50px ;
+    outline: none !important;
+    border: none;
+    margin-right: -10px;
+}
+
+.header .search-input button {
+    background-color: #0D2B43;
+    border: none;
+    outline: none;
+    padding: 0.8rem;
+    color: white;
+    border-radius: 0px 50px 50px 0px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.links-container {
+    padding: 2rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.links-container .container {
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.link-card {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    width: 26%;
+    margin: 1rem;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.link-card img {
+    width: 70px;
+}
+
+.link-card h2 {
+    width: 70px;
+    margin-top: 1.5rem;
+    margin-bottom: .7rem;
+    width: 100%;
+    font-size: 25px;
+}
+
+.link-card p {
+    color: gray;
+}
+
+@media screen and (max-width: 768px) {
+    .header .search-input input {
+        width: 200px;
+    }
+    .links-container .container {
+        width: 100%;
+        flex-direction: column;
+    }
+    .links-container .container .link-card {
+        width: 80%;
+        margin: 1rem 0;
+    }
+    .nav-bar {
+        margin-bottom: 1rem;
+    }
+    .nav-bar a {
+        font-size: 12px;
+    }
+} */
+
+#quotation-form {
+    box-shadow: rgb(0, 255, 255) 0px 0px 0px 3px, rgb(255, 0, 255) 0px 0px 0px 6px, rgb(255, 255, 0) 0px 0px 0px 9px, rgba(0, 0, 0, 0.8) 0px 0px 0px 12px;
+    color: white;
+    border-radius: 10px;
+    margin-top: 1rem;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+    backdrop-filter: blur(14px) !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+#quotation-form input[type="radio"] {
+    margin-right: 5px !important;
+}
+
+.quotation-step {
+    background-color: black !important;
+}
+
+#quotation-form {
+    color: black !important;
+}
+
+.form-group.row.form-field.o_website_form_custom {
+    margin-bottom: 1rem !important;
+}
+
+input[type=file] {
+    max-width: 100%;
+    color: #444;
+    padding: 5px;
+    background: #fff;
+    border-radius: 10px;
+    border: 2px dashed #555;
+}
+
+input[type=file]::file-selector-button {
+    margin-right: 20px;
+    border: none;
+    background: #35979C;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+}
+
+.o_portal>div {
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    margin-bottom: .5rem !important;
+}
+
+.navbar.o_portal_navbar {
+    margin-bottom: 2rem !important;
+    box-shadow: none !important;
+}
+
+.table-responsive.border.rounded.border-top-0 tr {
+    border-bottom: 1px solid #35979C !important;
+    padding: 2rem !important;
+    margin: 1rem !important;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.table-responsive.border.rounded.border-top-0 tr td {
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+#portal_searchbar_sortby {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+#portal_searchbar_sortby:hover {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+#portal_searchbar_sortby:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.collapse.navbar-collapse {
+    padding: .5rem;
+}
+
+#portal_searchbar_groupby {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+#portal_searchbar_groupby:hover {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+#portal_searchbar_groupby:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary.dropdown-toggle {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary.dropdown-toggle:hover {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary.dropdown-toggle:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary:hover {
+    background-color: #019BAC !important;
+    border-color: #019BAC !important;
+    box-shadow: none !important;
+}
+
+.btn.btn-secondary:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.row.mt16.o_project_portal_sidebar #task_content #card {
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+    border-radius: 15px;
+}
+
+.row.mt16.o_project_portal_sidebar #sidebar_content {
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+    border-radius: 15px;
+}
+
+.o_portal_sidebar #sidebar_content.card>ul {
+    background-color: white;
+}
+
+.o_portal_sidebar #sidebar_content.card>ul>li:last-of-type {
+    background-color: #35979C;
+    padding: 1rem;
+    color: white;
+}
+
+.o_portal_sidebar #sidebar_content.card>ul>li:last-of-type a {
+    color: white !important;
+}
+
+#technical_info,
+#sales_order_dimensions,
+#sales_order_colors,
+#sales_order_machine {
+    margin: 2rem 0;
+    box-shadow: rgba(0, 0, 0, 0.45) 0px 25px 20px -20px;
+    padding: .5rem 1rem;
+}
+
+#overReview #technical_info,
+#overReview #sales_order_dimensions,
+#overReview #sales_order_colors,
+#overReview #sales_order_machine {
+    margin: 0;
+    box-shadow: unset;
+    padding: 0;
+}
+
+strong {
+    color: #35979C;
+}
+
+.row.mt16.o_portal_invoice_sidebar .card.bg-white.mb-4.sticky-top {
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+    border-radius: 15px;
+}
+
+.small .text-muted {
+    color: white !important;
+}
+
+.o_portal_sidebar .o_portal_html_view {
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px;
+    border-radius: 15px;
+}
+
+.o_portal_sidebar .o_portal_html_view iframe#invoice_html {
+    min-height: 100vh !important;
+}
+
+#total div {
+    width: 100% !important;
+}
+
+article.o_report_layout_standard.o_company_1_layout {
+    background-color: red !important;
+}
+
+@media (max-width: 1024px) {
+    #pantone_colors_info {
+        width: 100% !important;
+        margin: auto !important;
+    }
+
+    #pantone_colors_info>div {
+        width: 100% !important;
+    }
+
+    .table-pantone-colors-container table {
+        width: 100% !important;
+    }
+
+    .pantone_colors_info {
+        width: 100% !important;
+        margin: 2rem 0 1rem 0 !important;
+    }
+}
+
+.form-check-input {
+    background-color: #06183994 !important;
+}
+
+/* design for my orders page */
+
+button#portal_searchbar_sortby.btn.btn-secondary.btn-sm.dropdown-toggle,
+button#portal_searchbar_filters.btn.btn-secondary.btn-sm.dropdown-toggle,
+button#portal_searchbar_groupby.btn.btn-secondary.btn-sm.dropdown-toggle {
+    padding: 0.4rem 1.5rem !important;
+    background-color: white !important;
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em !important;
+    border: none !important;
+    border-radius: 10px !important;
+}
+
+.collapse.navbar-collapse .small.me-1.navbar-text {
+    color: #35979C !important;
+    font-weight: 600 !important;
+}
+
+.o_portal_search_panel .input-group .btn.btn-secondary {
+    padding: 0.4rem 1rem !important;
+    background-color: white !important;
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em !important;
+    border: none !important;
+    border-radius: 0px 10px 10px 0px !important;
+}
+
+.o_portal_search_panel .input-group .btn.btn-secondary.dropdown-toggle {
+    padding: 0.4rem 1rem !important;
+    background-color: white !important;
+    box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em !important;
+    border: none !important;
+    border-radius: 10px 0px 0px 10px !important;
+}
+
+.o_portal_search_panel .input-group .form-control {
+    padding: 0.4rem !important;
+}
+
+.navbar.navbar-light.navbar-expand-lg {
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px !important;
+}
+
+.table-light th:first-of-type {
+    background-color: #ababab63 !important;
+    border-bottom: 3px solid !important;
+}
+
+.table-responsive table th {
+    color: #35979C !important;
+}
+
+.table-responsive table tr:nth-child(even) {
+    background-color: #fcc73e57 !important;
+}
+
+.badge.rounded-pill.text-bg-info.mw-100.text-truncate {
+    padding: .3rem .8rem !important;
+}
+
+.table-responsive td a button {
+    padding: 0.4rem 1.5rem !important;
+    background-color: #019BAC !important;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 0.0625em 0.0625em, rgba(0, 0, 0, 0.25) 0px 0.125em 0.5em, rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+    border: none !important;
+    border-radius: 5px !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#overReview #infoo .col-6,
+#overReview #sales_order_dimensions .col-6,
+#overReview #sales_order_machine .col-6,
+#overReview #sales_order_machine .col-6 {
+    display: none;
+}
+
+#overReview #order_info_div .col-6 {
+    display: block !important;
+}
+
+

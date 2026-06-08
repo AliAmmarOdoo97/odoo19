@@ -1,0 +1,254 @@
+<odoo>
+    <data noupdate="0">
+        <record id="email_template_task_download_package_vendors" model="mail.template">
+            <field name="name">Download Package Vendors (Designer and Production)</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="email_from">{{ object.company_id.email_from_download_package_vendors }}</field>
+            <field name="partner_to">{{ object.get_vendors_task() or '' }}</field>
+            <field name="subject">{{ object.name }}</field>
+            <field name="description">Sent to vendors to download package</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <a t-att-href="object.get_download_package_url()" title="Download" download="">
+                        <t t-esc="object.get_download_package_url()"/>
+                    </a>
+                </div>
+            </field>
+        </record>
+
+
+        <record id="email_template_task_separation_ready" model="mail.template">
+            <field name="name">Separation Ready</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div class="wrapper" style="text-align: center; max-width: 700px; width: 100%; margin: auto; font-family: Arial, Helvetica, sans-serif; padding: 0; box-sizing: border-box;">
+                    <header style="background-color: #141F35; padding: 28px; display: flex; justify-content: start !important;">
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37697" alt="logo" style="width: 200px;"/>
+                    </header>
+                    <article style="padding: 36px 50px; background-color: #fff;">
+                        <a t-attf-href="my/tasks/{{object.id}}">
+                            <h4 style="color: #141F35; font-size: 36px; margin: 0;">
+                                <t t-esc="object.name"/>
+                            </h4>
+                        </a>
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37691" alt="approved" style="width: 150px; margin-bottom: 18px; margin-top: 8px;"/>
+                        <h4 style="color: #141F35; font-size: 36px; min-height: 84px; display: flex; align-items: center; justify-content: center; margin: 0;">
+                            Your separation file is ready.
+                        </h4>
+                        <div class="separator" style="width: 70%; height: 2px; background-color: #BEBEBE; margin: 36px auto;"></div>
+                        <p class="contact" style="color: #141F35; font-size: 20px; font-weight: 600; margin: 0;">Do you
+                            have a problem?
+                            <a href="contactus" style="color: #0EA0B0;">Contact us
+                            </a>
+                        </p>
+                    </article>
+
+                    <footer class="email_footer" style="padding: 0 0 36px 0; display: flex; flex-direction: column; gap: 8px;">
+                        <div class="social" style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+                            <a href="https://www.linkedin.com/in/flexo-star-6b6b8023a?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37694" alt="linkedin" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://t.me/+905395149177" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37693" alt="telegram" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://www.facebook.com/flexostargroup?mibextid=LQQJ4d" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37696" alt="facebook" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://instagram.com/flexostargroup?igshid=OGQ5ZDc2ODk2ZA==" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37695" alt="instagram" style="width: 30px; height: 30px;"/>
+                            </a>
+                        </div>
+                        <p style="color: #141F35; font-size: 18px; margin: 0;">© 2023 All Rights Reserved</p>
+                        <p style="color: #141F35; font-size: 18px; margin: 0;">
+                            <a href="{{ unsubscribe_link }}" style="color: #141F35; text-decoration: none;">Unsubscribe
+                            </a>
+                        </p>
+                    </footer>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_task_not_approved" model="mail.template">
+            <field name="name">Not Approved</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div class="wrapper" style="text-align:center;max-width:700px;width:100%;margin:auto;font-family:Arial,Helvetica,sans-serif;padding:0;box-sizing:border-box;">
+                    <header style="background-color:#141F35;padding:28px;display:flex;justify-content:start !important;">
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37697" alt="logo" style="width: 200px;"/>
+                    </header>
+                    <article style="padding:36px 50px;background-color:#fff;">
+                        <a t-attf-href="my/tasks/{{object.id}}">
+                            <h4 style="color:#141F35;font-size:36px;margin:0;">
+                                <t t-esc="object.name"/>
+                            </h4>
+                        </a>
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37692" alt="Not Approved" style="width:150px;margin-bottom:18px;margin-top:8px;"/>
+                        <h4 style="color:#141F35;font-size:36px;min-height:84px;margin:0;">Your order hasn’t been
+                            approved due to
+                            your credit issues.
+                        </h4>
+                        <div class="separator" style="width:70%;height:2px;background-color:#BEBEBE;margin:36px auto;"></div>
+                        <p class="contact" style="color:#141F35;font-size:20px;font-weight:600;margin:0;">Do you have a
+                            problem?
+                            <a href="contactus" style="color:#0EA0B0;">Contact us
+                            </a>
+                        </p>
+                    </article>
+                    <footer class="email_footer" style="padding:0 0 36px 0;display:flex;flex-direction:column;gap:8px;">
+                        <div class="social" style="display:flex;align-items:center;justify-content:center;gap:4px;">
+                            <a href="https://www.linkedin.com/in/flexo-star-6b6b8023a?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37694" alt="linkedin" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://t.me/+905395149177" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37693" alt="telegram" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://www.facebook.com/flexostargroup?mibextid=LQQJ4d" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37696" alt="facebook" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://instagram.com/flexostargroup?igshid=OGQ5ZDc2ODk2ZA==" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37695" alt="instagram" style="width: 30px; height: 30px;"/>
+                            </a>
+                        </div>
+                        <p style="color:#141F35;font-size:18px; margin: 0;">© 2023 All Rights Reserved</p>
+                        <p style="color:#141F35;font-size:18px; margin: 0;">
+                            <a href="{{ unsubscribe_link }}" style="color:#141F35;text-decoration:none;">Unsubscribe
+                            </a>
+                        </p>
+                    </footer>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_task_invoice_ready" model="mail.template">
+            <field name="name">Invoice Ready</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="email_from">
+                {{ (object.invoice_user_id.email_formatted or object.company_id.email_formatted or user.email_formatted)
+                }}
+            </field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.company_id.name }} Invoice (Ref {{ object.name or 'n/a' }})</field>
+            <field name="body_html" type="html">
+                <div class="wrapper" style="text-align: center; max-width: 700px; width: 100%; margin: auto; font-family: Arial, Helvetica, sans-serif;">
+                    <header style="background-color: #141F35; padding: 28px; display: flex; justify-content: start !important;">
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37697" alt="logo" style="width: 200px;"/>
+                    </header>
+                    <article style="padding: 36px 50px; background-color: #fff;">
+                        <a t-attf-href="my/tasks/{{object.line_ids.sale_line_ids.task_id.id}}">
+                            <h4 style="color: #141F35; font-size: 36px; margin: 0;">
+                                <t t-esc="object.job_code"/>
+                            </h4>
+                        </a>
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37690" alt="ready" style="width: 150px; margin-bottom: 18px; margin-top: 8px;"/>
+                        <h4 style="color: #141F35; font-size: 36px; min-height: 84px; display: flex; align-items: center; justify-content: center; margin: 0;">
+                            Your invoice is ready!
+                        </h4>
+                        <div class="separator" style="width: 70%; height: 2px; background-color: #BEBEBE; margin: 36px auto;"></div>
+                        <div class="actions" style="display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 24px;">
+                            <a t-attf-href="my/invoices/{{object.id}}" style="display: inline-flex; padding: 16px 16px; text-decoration: none !important; background-color: #141F35; color: #fff; font-size: 20px; font-weight: 600; width: 28%; align-items: center; justify-content: center;">
+                                Invoice
+                            </a>
+                        </div>
+                        <p class="contact" style="color: #141F35; font-size: 20px; font-weight: 600;">Do you have a
+                            problem?
+                            <a href="contactus" style="color: #0EA0B0;">Contact us</a>
+                        </p>
+                    </article>
+                    <footer class="email_footer" style="padding: 0 0 36px 0; display: flex; flex-direction: column; gap: 8px;">
+                        <div class="social" style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+                            <a href="https://www.linkedin.com/in/flexo-star-6b6b8023a?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37694" alt="linkedin" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://t.me/+905395149177" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37693" alt="telegram" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://www.facebook.com/flexostargroup?mibextid=LQQJ4d" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37696" alt="facebook" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://instagram.com/flexostargroup?igshid=OGQ5ZDc2ODk2ZA==" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37695" alt="instagram" style="width: 30px; height: 30px;"/>
+                            </a>
+                        </div>
+                        <p style="color: #141F35; font-size: 18px; margin: 0;">© 2023 All Rights Reserved</p>
+                        <p style="color: #141F35; font-size: 18px; margin: 0;">
+                            <a href="{{ unsubscribe_link }}" style="color: #141F35; text-decoration: none;">
+                                Unsubscribe
+                            </a>
+                        </p>
+                    </footer>
+                </div>
+            </field>
+            <field name="report_template_ids" eval="[(4, ref('account.account_invoices'))]"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="email_template_task_order_shipped" model="mail.template">
+            <field name="name">Order Shipped</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div class="wrapper" style="text-align: center; max-width: 700px; width: 100%; margin: auto;font-family: Arial, Helvetica, sans-serif;">
+                    <header style="background-color: #141F35; padding: 28px; display: flex; justify-content: start !important;">
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37697" alt="logo" style="width: 200px;"/>
+                    </header>
+                    <article style="padding: 36px 50px; background-color: #fff;">
+                        <a t-attf-href="my/tasks/{{object.id}}">
+                            <h4 style="color: #141F35; font-size: 36px; margin: 0;">
+                                <t t-esc="object.name"/>
+                            </h4>
+                        </a>
+
+                        <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37689" alt="Shipped" style="width: 150px; margin-bottom: 18px; margin-top: 8px;"/>
+                        <div class="heading" style="min-height: 84px;">
+                            <h4 style="color: #141F35; font-size: 36px; margin: 0;">Your order has been Shipped!</h4>
+                            <small style="font-size: 36px;" t-if="object.parent_id.picking_batch_id.carrier_tracking_url">Your tracking code is
+                                <a t-att-href="object.parent_id.picking_batch_id.carrier_tracking_url" t-esc="object.parent_id.picking_batch_id.carrier_tracking_ref"/>
+                            </small>
+                        </div>
+                        <div class="separator" style="width: 70%; height: 2px; background-color: #BEBEBE; margin: 36px auto;"></div>
+                        <div class="actions" style="display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 24px;">
+                            <a t-att-href="object.parent_id.picking_batch_id.carrier_tracking_url" t-if="object.parent_id.picking_batch_id.carrier_tracking_url" style="display: inline-flex; padding: 16px 16px; text-decoration: none !important; background-color: #141F35; color: #fff; font-size: 18px; font-weight: 600; width: 30%; align-items: center; justify-content: center;">
+                                Track your order
+                            </a>
+                        </div>
+                        <p class="contact" style="color: #141F35; font-size: 20px; font-weight: 600;">Do you have a
+                            problem?
+                            <a href="contactus" style="color: #0EA0B0;">Contact us</a>
+                        </p>
+                    </article>
+                    <footer class="email_footer" style="padding: 0 0 36px 0; display: flex; flex-direction: column; gap: 8px;">
+                        <div class="social" style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+                            <a href="https://www.linkedin.com/in/flexo-star-6b6b8023a?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37694" alt="linkedin" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://t.me/+905395149177" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37693" alt="telegram" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://www.facebook.com/flexostargroup?mibextid=LQQJ4d" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37696" alt="facebook" style="width: 30px; height: 30px;"/>
+                            </a>
+                            <a href="https://instagram.com/flexostargroup?igshid=OGQ5ZDc2ODk2ZA==" target="_blank">
+                                <img src="https://flexostargroup.com/document/download/151/d30a5b3c-37e6-48ea-a05c-95a74ecf30e3/37695" alt="instagram" style="width: 30px; height: 30px;"/>
+                            </a>
+                        </div>
+                        <p style="color: #141F35; font-size: 18px;margin: 0;">© 2023 All Rights Reserved</p>
+                        <p style="color: #141F35; font-size: 18px;margin: 0;">
+                            <a href="{{ unsubscribe_link }}" style="color: #141F35; text-decoration: none;">
+                                Unsubscribe
+                            </a>
+                        </p>
+                    </footer>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>
